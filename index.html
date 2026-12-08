@@ -4132,19 +4132,28 @@
     { name: "Heirloom", minXp: 700, bonus: 2.0, badge: "#eab308" }
   ];
 
+  // The 12 starter flowers you can plant in the garden.
+  // Cozy cleanup (Dec 2026): each flower used to carry battle stats from the old
+  // card-game mode (a "skill", a mana cost, a damage "power", spell text like
+  // "Deal 45 damage to target Pest"). Nothing in the garden uses those anymore,
+  // so each flower now keeps only what the garden needs:
+  //   id    - the key used in saves and by the match board
+  //   name  - what the player sees
+  //   latin - the scientific name shown in the Almanac
+  //   color - the accent colour for its Almanac card and bars
   const FLOWERS = [
-    { id: "sunflower", name: "Sunflower", latin: "Helianthus annuus", role: "Solar", color: "#eab308", skill: "Solar Flare", cardType: "Sorcery", desc: "Sorcery — Deal 45 base damage to target Pest & clear a 3x3 cross.", flavor: "Always facing the sun, never missing a land drop.", manaCost: 12, power: 45 },
-    { id: "red_poppy", name: "Red Poppy", latin: "Papaver rhoeas", role: "Solar", color: "#ef4444", skill: "Crimson Burst", cardType: "Sorcery", desc: "Sorcery — Deal 55 base damage to target Pest & scorch creeping vines.", flavor: "When in doubt, point red petals directly at the face.", manaCost: 14, power: 55 },
-    { id: "hibiscus", name: "Hibiscus", latin: "Hibiscus rosa-sinensis", role: "Solar", color: "#ec4899", skill: "Petal Nova", cardType: "Sorcery", desc: "Sorcery — Deal 60 base damage split across 2 board clusters.", flavor: "Bright, loud, and impossible to ignore on turn four.", manaCost: 15, power: 60 },
-    { id: "marigold", name: "Marigold", latin: "Tagetes erecta", role: "Solar", color: "#f97316", skill: "Sunburst Ray", cardType: "Sorcery", desc: "Sorcery — Deal 50 base damage & boost cascade score.", flavor: "Golden fire woven into humble garden borders.", manaCost: 13, power: 50 },
-    { id: "lavender", name: "Lavender", latin: "Lavandula angustifolia", role: "Root", color: "#a855f7", skill: "Calming Ward", cardType: "Instant", desc: "Instant — Counter target Pest hazard. Cleanse 2 hazard stacks.", flavor: "Breathe deeply. Your spell does not resolve.", manaCost: 11, power: 2 },
-    { id: "bluebell", name: "Bluebell", latin: "Hyacinthoides non-scripta", role: "Root", color: "#3b82f6", skill: "Frost Thaw", cardType: "Instant", desc: "Instant — Untap and thaw up to 3 frozen hazard stacks.", flavor: "No, you may not freeze that tile.", manaCost: 10, power: 3 },
-    { id: "thistle", name: "Thistle", latin: "Cirsium vulgare", role: "Root", color: "#6366f1", skill: "Briar Shield", cardType: "Instant", desc: "Instant — Cleanse 2 hazards & deal 25 reflected damage to target Pest.", flavor: "Greatness, at any prickle.", manaCost: 12, power: 25 },
-    { id: "daisy", name: "White Daisy", latin: "Bellis perennis", role: "Root", color: "#94a3b8", skill: "Pure Ground", cardType: "Instant", desc: "Instant — Exile 2 Weed hazards & stabilize the board.", flavor: "Simple, resilient, and impossible to keep off the board.", manaCost: 10, power: 2 },
-    { id: "chamomile", name: "Chamomile", latin: "Matricaria chamomilla", role: "Nectar", color: "#fde047", skill: "Soothing Brew", cardType: "Sorcery", desc: "Sorcery — Take +3 extra turns during this Campaign encounter.", flavor: "A warm cup of tea buys all the time you need.", manaCost: 14, power: 3 },
-    { id: "jasmine", name: "Jasmine", latin: "Jasminum officinale", role: "Nectar", color: "#f8fafc", skill: "Sweet Nectar", cardType: "Enchantment", desc: "Enchantment — The next Solar spell you cast deals +50% damage.", flavor: "Evening fragrance that doubles the sting of dawn.", manaCost: 12, power: 1.5 },
-    { id: "ghost_orchid", name: "Ghost Orchid", latin: "Dendrophylax lindenii", role: "Nectar", color: "#2dd4bf", skill: "Phantom Pollination", cardType: "Instant", desc: "Instant — Add 6 mana of any color to each flower in your Bouquet.", flavor: "No leaves, no roots in soil—pure swamp mana.", manaCost: 16, power: 6 },
-    { id: "rose", name: "Red Rose", latin: "Rosa rubiginosa", role: "Nectar", color: "#e11d48", skill: "Royal Bouquet", cardType: "Enchantment", desc: "Enchantment — Gain +2 turns and add 4 mana to your Bouquet.", flavor: "Every thorn pays its mana cost.", manaCost: 13, power: 4 }
+    { id: "sunflower", name: "Sunflower", latin: "Helianthus annuus", color: "#eab308" },
+    { id: "red_poppy", name: "Red Poppy", latin: "Papaver rhoeas", color: "#ef4444" },
+    { id: "hibiscus", name: "Hibiscus", latin: "Hibiscus rosa-sinensis", color: "#ec4899" },
+    { id: "marigold", name: "Marigold", latin: "Tagetes erecta", color: "#f97316" },
+    { id: "lavender", name: "Lavender", latin: "Lavandula angustifolia", color: "#a855f7" },
+    { id: "bluebell", name: "Bluebell", latin: "Hyacinthoides non-scripta", color: "#3b82f6" },
+    { id: "thistle", name: "Thistle", latin: "Cirsium vulgare", color: "#6366f1" },
+    { id: "daisy", name: "White Daisy", latin: "Bellis perennis", color: "#94a3b8" },
+    { id: "chamomile", name: "Chamomile", latin: "Matricaria chamomilla", color: "#fde047" },
+    { id: "jasmine", name: "Jasmine", latin: "Jasminum officinale", color: "#f8fafc" },
+    { id: "ghost_orchid", name: "Ghost Orchid", latin: "Dendrophylax lindenii", color: "#2dd4bf" },
+    { id: "rose", name: "Red Rose", latin: "Rosa rubiginosa", color: "#e11d48" }
   ];
 
   const DOSSIERS = [
@@ -4226,7 +4235,14 @@
     chamomile: "A warm cup of tea tastes better with a patch of these nearby.",
     jasmine: "Evening fragrance that makes the porch feel like home.",
     ghost_orchid: "A shy night-bloomer — a real treat to grow.",
-    rose: "Every thorn is worth the first perfect bloom."
+    rose: "Every thorn is worth the first perfect bloom.",
+    // The 6 flowers below come from the Biomes tab (flora-expansion.js).
+    edelweiss: "A woolly little star from the high meadows.",
+    alpine_gentian: "A blue so deep it looks like a mountain lake.",
+    saguaro_blossom: "Opens at night for the bats, closes by afternoon.",
+    desert_marigold: "Sunny gold that doesn't mind a dry spell.",
+    bird_of_paradise: "Looks like a bright bird stopped to rest.",
+    bleeding_heart: "Little hearts on a string, swaying in the shade."
   };
 
   const STAGES = [
@@ -4306,16 +4322,11 @@
       dewdrops: 150,
       goldenSeeds: 10,
       trophies: 0,
-      // legacy fields kept so older modules never crash
-      bouquet: ["sunflower", "lavender", "chamomile", "bluebell", "red_poppy"],
-      masteryXp: {},
-      claimedTrophies: [],
-      relics: [],
-      defeatedBosses: [],
-      hudVisible: false,
-      activeOps: {},
-      dossierProgress: {},
-      weeklyClaimedKey: "",
+      // Cozy cleanup: the battle-only fields (bouquet, relics, defeatedBosses,
+      // activeOps, ...) were removed along with the battle modules. Old saves
+      // may still contain them; they're simply ignored now.
+      masteryXp: {},        // per-flower mastery XP (Almanac ranks)
+      dossierProgress: {},  // how many chapters of each Story you've read
       matchCounter: 0,
       // cozy garden
       gardenXp: 0,
@@ -4681,6 +4692,21 @@
       "@keyframes cgSway{0%,100%{transform:rotate(-1.5deg);}50%{transform:rotate(1.5deg);}}",
       ".cg-visitor{position:absolute;top:6px;right:10px;font-size:34px;cursor:pointer;animation:cgHop 1.4s ease-in-out infinite;background:none;border:none;}",
       "@keyframes cgHop{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}",
+      // Cozy cleanup: the ".fgs-" card styles below used to live in the battle
+      // module (flora-garden-suite.js) and were dark slate. That module is gone,
+      // but the Events tab and the Herbarium cabinet still use these class names,
+      // so they're defined here in the same cream colours as the rest of the panel.
+      ".fgs-card,.fgs-box{background:#fff;border:2px solid #efdcb8;border-radius:14px;padding:10px 12px;margin-bottom:10px;color:#4a3a28;}",
+      ".fgs-title{font-size:13px;font-weight:800;color:#4a3a28;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;}",
+      ".fgs-help{font-size:11px;color:#8a7358;margin:4px 0 8px;line-height:1.38;}",
+      ".fgs-pill{display:inline-flex;align-items:center;gap:4px;background:#f3f8ee;border:1px solid #cfe3c0;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;color:#4c8a3c;}",
+      ".fgs-btn{background:#e9dcc2;color:#4a3a28;border:none;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;}",
+      ".fgs-btn.primary{background:#7fb069;color:#fff;}",
+      ".fgs-btn.gold{background:#f2c35b;color:#4a3a28;}",
+      ".fgs-btn:disabled{opacity:.45;cursor:not-allowed;}",
+      ".fgs-stage{background:#fffaf0;border:1px solid #efdcb8;border-radius:10px;padding:8px 10px;margin-top:6px;}",
+      ".fgs-bar-bg{height:8px;background:#efe3c9;border-radius:999px;overflow:hidden;margin:4px 0;}",
+      ".fgs-bar-fill{height:100%;background:linear-gradient(90deg,#a7d08c,#7fb069);transition:width .2s;}",
       "@media (orientation: landscape) and (max-height: 600px){html,body{height:auto !important;min-height:100dvh !important;overflow-y:auto !important;overflow-x:hidden !important;padding-bottom:calc(52px + env(safe-area-inset-bottom,0px)) !important;}}"
     ].join("");
     document.head.appendChild(style);
@@ -4941,14 +4967,20 @@
     syncCurrencies: function () {
       saveState();
       const curr = document.getElementById("flora-rpg-curr");
-      if (curr) curr.innerHTML = currencyHtml();
+      if (curr) {
+        curr.innerHTML = currencyHtml();
+        // Cozy cleanup: redrawing the header makes a brand-new "Code" button,
+        // so it needs its click handler again (it used to go dead here).
+        const codeBtn = document.getElementById("frpg-fnm-code");
+        if (codeBtn) codeBtn.onclick = redeemCode;
+      }
       renderHud();
     },
-    getMana: function () { return {}; },
     getState: function () { return state; },
     getFlowers: function () { return FLOWERS; },
     recordMatch: recordMatch,
-    castSkill: function () { return false; }, // spells retired — the garden is cozy now
+    // Cozy cleanup: getMana() and castSkill() were empty stubs kept for the old
+    // spell system. Nothing calls them anymore, so they're gone.
     showToast: showToast,
     open: function () {
       const ov = document.getElementById("flora-rpg-overlay");
@@ -5215,16 +5247,26 @@
 (function () {
   const PASS_KEY = "flora_blitz_pass_v1";
 
+  // Themes change two things: "bg" paints the page behind the game, and
+  // "panel" tints the garden panel.
+  // Cozy cleanup: the three paid themes used to paint the panel almost black
+  // (#1c1917, #0d2524, #111026) while every word in the garden stays dark brown,
+  // so the text nearly vanished. The panel now gets a light tint of each theme's
+  // colour instead; the dark page backgrounds are unchanged.
   const THEMES = [
     { id: "emerald", name: "Cozy Cream", cost: 0, bg: "", accent: "#7fb069", panel: "#fffaf0" },
-    { id: "terracotta", name: "Terracotta Sunroom", cost: 60, bg: "radial-gradient(circle at top,#451a03,#1c1917)", accent: "#fb923c", panel: "#1c1917" },
-    { id: "victorian", name: "Victorian Glasshouse", cost: 80, bg: "radial-gradient(circle at top,#134e4a,#0f172a)", accent: "#2dd4bf", panel: "#0d2524" },
-    { id: "midnight", name: "Midnight Bioluminescent", cost: 100, bg: "radial-gradient(circle at top,#1e1b4b,#090d16)", accent: "#c084fc", panel: "#111026" }
+    { id: "terracotta", name: "Terracotta Sunroom", cost: 60, bg: "radial-gradient(circle at top,#451a03,#1c1917)", accent: "#fb923c", panel: "#fdf0e4" },
+    { id: "victorian", name: "Victorian Glasshouse", cost: 80, bg: "radial-gradient(circle at top,#134e4a,#0f172a)", accent: "#2dd4bf", panel: "#eef7f2" },
+    { id: "midnight", name: "Midnight Bioluminescent", cost: 100, bg: "radial-gradient(circle at top,#1e1b4b,#090d16)", accent: "#c084fc", panel: "#f3effa" }
   ];
 
   const DAILY_CONTRACTS = [
     { id: "dc_matches", title: "Morning Pollination", desc: "Make 8 matches in any mode", target: 8, stat: "matches", petals: 45, dew: 60, seeds: 0 },
-    { id: "dc_skills", title: "Spellcaster's Upkeep", desc: "Cast 2 Bloom Skills from your Bouquet", target: 2, stat: "skills", petals: 55, dew: 40, seeds: 5 },
+    // Cozy cleanup: this used to be "Cast 2 Bloom Skills from your Bouquet".
+    // Spells were removed from the game, so nobody could ever finish it.
+    // Now it asks for 2 harvested blooms (the "blooms" stat is worked out in
+    // contractProgress() below from the garden's own harvest counter).
+    { id: "dc_blooms", title: "Afternoon Harvest", desc: "Harvest 2 blooms in your garden", target: 2, stat: "blooms", petals: 55, dew: 40, seeds: 5 },
     { id: "dc_trophies", title: "Botanist's Focus", desc: "Make 15 total matches today", target: 15, stat: "matches", petals: 75, dew: 100, seeds: 8 }
   ];
 
@@ -5255,15 +5297,28 @@
       claimedFree: [],
       claimedPrem: [],
       dailyKey: todayKey(),
-      dailyStats: { matches: 0, skills: 0 },
+      dailyStats: { matches: 0, bloomsAtStart: gardenBloomTotal() },
       dailyClaimed: [],
       ownedThemes: ["emerald"],
-      activeTheme: "emerald",
-      podName: "Friday Night Pod",
-      podGiftDay: "",
-      raidMatches: 12,
-      raidClaimed: []
+      activeTheme: "emerald"
+      // Cozy cleanup: podName / podGiftDay / raidMatches / raidClaimed were for
+      // the removed Pod tab. Old saves may still have them; they're ignored.
     };
+  }
+
+  // How many blooms the garden has harvested, ever (kept by flora-rpg.js).
+  function gardenBloomTotal() {
+    const st = window.FloraRPG && window.FloraRPG.getState ? window.FloraRPG.getState() : null;
+    return st ? (st.totalBlooms || 0) : 0;
+  }
+
+  // Today's progress on one daily contract.
+  // "blooms" = harvests since the day started (total now minus total at midnight).
+  function contractProgress(c) {
+    if (c.stat === "blooms") {
+      return Math.max(0, gardenBloomTotal() - (pState.dailyStats.bloomsAtStart || 0));
+    }
+    return pState.dailyStats[c.stat] || 0;
   }
 
   function loadPassState() {
@@ -5272,9 +5327,12 @@
       const st = raw ? Object.assign(defaultPassState(), JSON.parse(raw)) : defaultPassState();
       if (st.dailyKey !== todayKey()) {
         st.dailyKey = todayKey();
-        st.dailyStats = { matches: 0, skills: 0 };
+        st.dailyStats = { matches: 0, bloomsAtStart: gardenBloomTotal() };
         st.dailyClaimed = [];
       }
+      // Saves from before the cleanup have no harvest starting point yet:
+      // start counting from now.
+      if (typeof st.dailyStats.bloomsAtStart !== "number") st.dailyStats.bloomsAtStart = gardenBloomTotal();
       return st;
     } catch (e) {
       return defaultPassState();
@@ -5301,17 +5359,11 @@
     st.dewdrops = (st.dewdrops || 0) + (dew || 0);
     st.goldenSeeds = (st.goldenSeeds || 0) + (seeds || 0);
     st.trophies = (st.trophies || 0) + (trophies || 0);
-    try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(st)); } catch (e) {}
-    const curr = document.getElementById("flora-rpg-curr");
-    if (curr) {
-      const vip = window.FloraStore && window.FloraStore.isFoundersPassActive && window.FloraStore.isFoundersPassActive();
-      curr.innerHTML =
-        '<span class="frpg-pill">💧 ' + st.dewdrops + '</span>' +
-        '<span class="frpg-pill">🌱 ' + st.goldenSeeds + '</span>' +
-        '<span class="frpg-pill">🏆 ' + st.trophies + '</span>' +
-        '<button class="frpg-pill-btn" id="frpg-fnm-code">🃏 Code</button>' +
-        (vip ? '<span class="frpg-pill" style="border-color:#eab308;color:#fde047;">🌿 Perennial</span>' : '');
-    }
+    // Cozy cleanup: this used to write the header HTML by hand and save to an
+    // old storage key ("flora_blitz_rpg_v1") that the garden no longer reads,
+    // so Pass rewards could vanish on reload. syncCurrencies() saves to the
+    // garden's real save slot and redraws the header the garden's own way.
+    if (window.FloraRPG.syncCurrencies) window.FloraRPG.syncCurrencies();
   }
 
   function toast(msg) {
@@ -5340,22 +5392,14 @@
     if (!window.FloraRPG || window.FloraRPG._passHooked) return;
     window.FloraRPG._passHooked = true;
 
+    // Every match on the board earns 5 Petals and counts toward the daily contracts.
     window.addEventListener("flora:match", function () {
       pState.dailyStats.matches = (pState.dailyStats.matches || 0) + 1;
       pState.petals += 5;
-      pState.raidMatches = (pState.raidMatches || 0) + 1;
       savePassState();
     });
-
-    const origCast = window.FloraRPG.castSkill;
-    if (typeof origCast === "function") {
-      window.FloraRPG.castSkill = function (flowerId) {
-        pState.dailyStats.skills = (pState.dailyStats.skills || 0) + 1;
-        pState.petals += 10;
-        savePassState();
-        return origCast.apply(this, arguments);
-      };
-    }
+    // Cozy cleanup: removed the spell-cast hook (+10 Petals per spell) and the
+    // Pod raid counter; both features are gone.
   }
 
   function renderCustomTab() {
@@ -5369,29 +5413,31 @@
     if (customTab === "pass") {
       const level = Math.min(30, Math.floor(pState.petals / 50));
       const prem = isVipOrPremium();
-      let html = '<div class="frpg-card" style="margin-bottom:10px;border-color:#eab308;background:#1e1b12;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fde047;">🌸 Seasonal Bloom Pass (Tier ' + level + '/30)</strong><span style="font-size:11px;color:#86efac;font-weight:700;">🌸 ' + pState.petals + ' Petals</span></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;">Earn Petals from every match, Bloom Skill, and Daily Contract. ' + (prem ? '<strong style="color:#fde047;">Premium Track Active!</strong>' : 'Unlock Premium in Shop or with the Perennial Pass.') + '</div>' +
+      // Cozy cleanup: colours switched from dark slate (#1e1b12 card, pale grey
+      // and pale yellow text) to the cream / brown / green the garden uses.
+      let html = '<div class="frpg-card" style="margin-bottom:10px;border-color:#e9b949;background:#fff6e0;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#a8741a;">🌸 Seasonal Bloom Pass (Tier ' + level + '/30)</strong><span style="font-size:11px;color:#4c8a3c;font-weight:700;">🌸 ' + pState.petals + ' Petals</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">Earn Petals from every match and Daily Contract. ' + (prem ? '<strong style="color:#a8741a;">Premium Track Active!</strong>' : 'Unlock Premium in the Store or with the Perennial Pass.') + '</div>' +
         '</div>';
 
-      html += '<div style="font-weight:800;font-size:12px;color:#86efac;margin-bottom:6px;">📋 Daily Contracts (Resets Midnight)</div>';
+      html += '<div style="font-weight:800;font-size:12px;color:#4c8a3c;margin-bottom:6px;">📋 Daily Contracts (Resets Midnight)</div>';
       DAILY_CONTRACTS.forEach(function (c) {
-        const cur = Math.min(c.target, pState.dailyStats[c.stat] || 0);
+        const cur = Math.min(c.target, contractProgress(c));
         const claimed = pState.dailyClaimed.indexOf(c.id) !== -1;
         const ready = cur >= c.target && !claimed;
         html += '<div class="frpg-row"><div>' +
           '<div style="font-weight:700;font-size:12px;">' + c.title + ' (' + cur + '/' + c.target + ')</div>' +
-          '<div style="font-size:11px;color:#94a3b8;">' + c.desc + ' · 🌸+' + c.petals + ' 💧+' + c.dew + (c.seeds ? ' 🌱+' + c.seeds : '') + '</div>' +
+          '<div style="font-size:11px;color:#8a7358;">' + c.desc + ' · 🌸+' + c.petals + ' 💧+' + c.dew + (c.seeds ? ' 🌱+' + c.seeds : '') + '</div>' +
           '</div><button class="frpg-btn ' + (ready ? "primary" : "") + '" data-claim-dc="' + c.id + '" ' + (!ready ? "disabled" : "") + '>' + (claimed ? "Done ✅" : ready ? "Claim" : "Active") + '</button></div>';
       });
 
-      html += '<div style="font-weight:800;font-size:12px;color:#fde047;margin:10px 0 6px;">🏆 30-Level Pass Track</div>';
+      html += '<div style="font-weight:800;font-size:12px;color:#a8741a;margin:10px 0 6px;">🏆 30-Level Pass Track</div>';
       PASS_TIERS.slice(0, 12).forEach(function (t) {
         const unlocked = pState.petals >= t.petalsReq;
         const fClaimed = pState.claimedFree.indexOf(t.level) !== -1;
         const pClaimed = pState.claimedPrem.indexOf(t.level) !== -1;
         html += '<div class="frpg-row" style="flex-direction:column;align-items:stretch;gap:6px;">' +
-          '<div style="display:flex;justify-content:space-between;font-size:12px;"><strong>Tier ' + t.level + '</strong><span style="color:#94a3b8;">' + t.petalsReq + ' Petals</span></div>' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;"><strong>Tier ' + t.level + '</strong><span style="color:#8a7358;">' + t.petalsReq + ' Petals</span></div>' +
           '<div style="display:flex;gap:6px;">' +
           '<button class="frpg-btn ' + (unlocked && !fClaimed ? "primary" : "") + '" style="flex:1;margin:0;font-size:11px;" data-claim-free="' + t.level + '" ' + (!unlocked || fClaimed ? "disabled" : "") + '>Free: ' + (fClaimed ? "Claimed ✅" : t.freeLabel) + '</button>' +
           '<button class="frpg-btn ' + (unlocked && prem && !pClaimed ? "gold" : "") + '" style="flex:1;margin:0;font-size:11px;" data-claim-prem="' + t.level + '" ' + (!unlocked || !prem || pClaimed ? "disabled" : "") + '>★ ' + (pClaimed ? "Claimed ✅" : (!prem ? "Locked: " : "") + t.premLabel) + '</button>' +
@@ -5436,36 +5482,39 @@
           renderCustomTab();
         };
       });
-    } else if (customTab === "shop") {
+    } else if (customTab === "store") {
+      // Cozy cleanup: this tab was also called "Shop" with the same tab id as
+      // the garden's decor Shop, so two Shop tabs showed and both lit up when
+      // either was picked. It's now "Store" (real-money items + themes).
       const vip = window.FloraStore && window.FloraStore.isFoundersPassActive && window.FloraStore.isFoundersPassActive();
       const rpgSt = window.FloraRPG ? window.FloraRPG.getState() : { goldenSeeds: 0 };
-      let html = '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">Ethical Conservatory Shop — zero pay-to-win in Classic Blitz, zero forced ads.</div>';
+      let html = '<div style="font-size:12px;color:#8a7358;margin-bottom:10px;">Ethical Conservatory Store — zero pay-to-win in Classic Blitz, zero forced ads.</div>';
 
       html += '<div class="frpg-card" style="margin-bottom:8px;border-color:#eab308;">' +
-        '<div style="display:flex;justify-content:space-between;"><strong>🌿 Perennial Pass</strong><span style="color:#fde047;font-weight:800;">$4.99 (Once)</span></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;">Permanently unlocks all Premium Season Passes, removes future ads, and grants the Perennial leaf emblem.</div>' +
+        '<div style="display:flex;justify-content:space-between;"><strong>🌿 Perennial Pass</strong><span style="color:#a8741a;font-weight:800;">$4.99 (Once)</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">Permanently unlocks all Premium Season Passes, removes future ads, and grants the Perennial leaf emblem.</div>' +
         '<button class="frpg-btn gold" id="shop-buy-founders" ' + (vip ? "disabled" : "") + '>' + (vip ? "Active Perennial 🌿" : "Unlock Perennial Pass") + '</button>' +
         '</div>';
 
       html += '<div class="frpg-card" style="margin-bottom:8px;">' +
-        '<div style="display:flex;justify-content:space-between;"><strong>🌱 Gardener\'s Welcome Kit</strong><span style="color:#4ade80;font-weight:800;">$0.99</span></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;">One-time starter bundle: +250 Golden Seeds, +500 Dewdrops, & Terracotta Theme.</div>' +
+        '<div style="display:flex;justify-content:space-between;"><strong>🌱 Gardener\'s Welcome Kit</strong><span style="color:#4c8a3c;font-weight:800;">$0.99</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">One-time starter bundle: +250 Golden Seeds, +500 Dewdrops, & Terracotta Theme.</div>' +
         '<button class="frpg-btn primary" id="shop-buy-welcome" ' + (pState.welcomeKitBought ? "disabled" : "") + '>' + (pState.welcomeKitBought ? "Owned ✅" : "Get Welcome Kit") + '</button>' +
         '</div>';
 
       html += '<div class="frpg-card" style="margin-bottom:12px;">' +
-        '<div style="display:flex;justify-content:space-between;"><strong>🌸 Seasonal Bloom Pass (Premium)</strong><span style="color:#4ade80;font-weight:800;">$3.99</span></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;">Unlocks all 30 Premium Track levels immediately (included with Perennial Pass).</div>' +
+        '<div style="display:flex;justify-content:space-between;"><strong>🌸 Seasonal Bloom Pass (Premium)</strong><span style="color:#4c8a3c;font-weight:800;">$3.99</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">Unlocks all 30 Premium Track levels immediately (included with Perennial Pass).</div>' +
         '<button class="frpg-btn primary" id="shop-buy-pass" ' + (isVipOrPremium() ? "disabled" : "") + '>' + (isVipOrPremium() ? "Unlocked ✅" : "Unlock Premium Track") + '</button>' +
         '</div>';
 
-      html += '<div style="font-weight:800;font-size:12px;color:#86efac;margin-bottom:6px;">🎨 Conservatory Themes (Earnable with Free Golden Seeds)</div>';
+      html += '<div style="font-weight:800;font-size:12px;color:#4c8a3c;margin-bottom:6px;">🎨 Conservatory Themes (Earnable with Free Golden Seeds)</div>';
       THEMES.forEach(function (t) {
         const owned = pState.ownedThemes.indexOf(t.id) !== -1;
         const active = pState.activeTheme === t.id;
         html += '<div class="frpg-row"><div>' +
           '<div style="font-weight:700;font-size:12px;">' + t.name + '</div>' +
-          '<div style="font-size:11px;color:#94a3b8;">' + (owned ? "Unlocked" : "Cost: 🌱 " + t.cost + " Golden Seeds") + '</div>' +
+          '<div style="font-size:11px;color:#8a7358;">' + (owned ? "Unlocked" : "Cost: 🌱 " + t.cost + " Golden Seeds") + '</div>' +
           '</div><button class="frpg-btn ' + (active ? "" : "primary") + '" data-theme-id="' + t.id + '" ' + (active ? "disabled" : "") + '>' + (active ? "Equipped" : owned ? "Equip" : "Unlock (🌱" + t.cost + ")") + '</button></div>';
       });
 
@@ -5474,7 +5523,7 @@
 
       document.getElementById("shop-buy-founders").onclick = function () {
         if (window.FloraStore && window.FloraStore.getOfferings) {
-          toast("★ Store preview: Use 🃏 Code pill with your secret Perennial Key, or buy via Google Play once live!");
+          toast("★ Store preview: Use the Code pill with your secret Perennial Key, or buy via Google Play once live!");
         }
       };
       document.getElementById("shop-buy-welcome").onclick = function () {
@@ -5519,51 +5568,9 @@
           }
         };
       });
-    } else if (customTab === "pod") {
-      const giftClaimed = pState.podGiftDay === todayKey();
-      const raidPct = Math.min(100, Math.round((pState.raidMatches / 100) * 100));
-      let html = '<div class="frpg-card" style="margin-bottom:10px;border-color:#4ade80;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>🃏 4-Player Pod: ' + pState.podName + '</strong><button class="frpg-btn" id="pod-rename" style="margin:0;padding:4px 8px;font-size:11px;">Rename</button></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Cozy table for your Friday playgroup & family. Send daily Top-Deck Gifts and pool matches for the Weekly Raid!</div>' +
-        '<button class="frpg-btn ' + (giftClaimed ? "" : "primary") + '" id="pod-daily-gift" ' + (giftClaimed ? "disabled" : "") + '>' + (giftClaimed ? "Daily Top-Deck Gift Sent ✅" : "🎁 Claim & Send Daily Top-Deck Gift (+40 💧 · +5 🌱 · +20 🌸)") + '</button>' +
-        '</div>';
-
-      html += '<div class="frpg-card" style="margin-bottom:10px;border-color:#f97316;">' +
-        '<strong>🌲 Weekly Co-op Bloom Raid: The Ancient Redwood</strong>' +
-        '<div style="font-size:11px;color:#cbd5e1;">Pool matches together all week to revive the Ancient Redwood!</div>' +
-        '<div class="frpg-hpbar"><div class="frpg-hpfill" style="width:' + raidPct + '%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>' +
-        '<div style="font-size:11px;color:#86efac;">Pod Progress: ' + pState.raidMatches + ' / 100 Matches (' + raidPct + '%)</div>' +
-        '<button class="frpg-btn ' + (pState.raidMatches >= 100 && pState.raidClaimed.indexOf("r100") === -1 ? "gold" : "") + '" id="pod-claim-raid" ' + (pState.raidMatches < 100 || pState.raidClaimed.indexOf("r100") !== -1 ? "disabled" : "") + '>' + (pState.raidClaimed.indexOf("r100") !== -1 ? "Raid Chest Claimed ✅" : pState.raidMatches >= 100 ? "Claim Raid Chest (+300 💧 · +25 🌱 · +50 🏆)" : "Reach 100 Pod Matches to Claim") + '</button>' +
-        '</div>';
-
-      body.innerHTML = html;
-
-      document.getElementById("pod-rename").onclick = function () {
-        const n = window.prompt("Enter your 4-Player Pod name:", pState.podName);
-        if (n && n.trim()) {
-          pState.podName = n.trim().slice(0, 28);
-          savePassState();
-          renderCustomTab();
-        }
-      };
-      document.getElementById("pod-daily-gift").onclick = function () {
-        if (pState.podGiftDay === todayKey()) return;
-        pState.podGiftDay = todayKey();
-        pState.petals += 20;
-        savePassState();
-        addRpgCurrency(40, 5, 10);
-        toast("🎁 Top-Deck Gift exchanged! (+40 💧, +5 🌱, +20 🌸)");
-        renderCustomTab();
-      };
-      document.getElementById("pod-claim-raid").onclick = function () {
-        if (pState.raidMatches < 100 || pState.raidClaimed.indexOf("r100") !== -1) return;
-        pState.raidClaimed.push("r100");
-        savePassState();
-        addRpgCurrency(300, 25, 50);
-        toast("🌲 Ancient Redwood Revived! (+300 💧, +25 🌱, +50 🏆)");
-        renderCustomTab();
-      };
     }
+    // Cozy cleanup: the "Pod" tab (a pretend 4-player card-game table with
+    // "Top-Deck Gifts" and a weekly co-op raid) was removed here.
   }
 
   function injectTabs() {
@@ -5574,10 +5581,10 @@
       existing.addEventListener("click", function () { customTab = null; });
     });
 
+    // Tabs this module adds to the garden panel. (Pod removed; Shop renamed Store.)
     [
       { id: "pass", label: "Pass" },
-      { id: "shop", label: "Shop" },
-      { id: "pod", label: "Pod" }
+      { id: "store", label: "Store" }
     ].forEach(function (t) {
       const btn = document.createElement("button");
       btn.className = "frpg-tab";
@@ -5612,47 +5619,49 @@
 (function () {
   const EXP_KEY = "flora_blitz_exp_v1";
 
+  // Biome packs: spend Dewdrops to add 2 new flowers each to your seed packets.
+  // Cozy cleanup: each flower here used to carry a battle "skill" (e.g. "Deal
+  // 62 damage to target Pest"), a mana cost and a power number. They now keep
+  // only id / name / latin / color, the same shape as the garden's own flowers
+  // in flora-rpg.js, because unlocking a biome adds them to that same list.
   const BIOMES = [
     {
       id: "biome_alpine",
       name: "Alpine Peaks",
       cost: 150,
-      badge: "#38bdf8",
-      desc: "High-altitude wildflowers forged in snowmelt and granite winds.",
+      badge: "#0284c7",
+      desc: "Hardy high-meadow wildflowers that love snowmelt and cool breezes.",
       flowers: [
-        { id: "edelweiss", name: "Edelweiss", latin: "Leontopodium nivale", role: "Root", color: "#e2e8f0", skill: "Glacier Ward", desc: "Instant — Cleanse 3 hazards & shield your Bouquet. \"Born where the frost gives up.\"", manaCost: 11, power: 3 },
-        { id: "alpine_gentian", name: "Alpine Gentian", latin: "Gentiana acaulis", role: "Solar", color: "#2563eb", skill: "Summit Lance", desc: "Sorcery — Deal 62 damage to target Pest. \"Blue as glacier ice, sharp as summit wind.\"", manaCost: 13, power: 62 }
+        { id: "edelweiss", name: "Edelweiss", latin: "Leontopodium nivale", color: "#e2e8f0" },
+        { id: "alpine_gentian", name: "Alpine Gentian", latin: "Gentiana acaulis", color: "#2563eb" }
       ]
     },
     {
       id: "biome_desert",
       name: "Sunlit Desert",
       cost: 250,
-      badge: "#f59e0b",
-      desc: "Resilient desert succulents that hoard starlight and strike fast.",
+      badge: "#d97706",
+      desc: "Sun-loving desert blooms that open under the stars.",
       flowers: [
-        { id: "saguaro_blossom", name: "Saguaro Blossom", latin: "Carnegiea gigantea", role: "Nectar", color: "#fef08a", skill: "Starlight Bloom", desc: "Enchantment — Surge +5 mana to all flowers. \"Blooms once by starlight; lasts all season.\"", manaCost: 13, power: 5 },
-        { id: "desert_marigold", name: "Desert Marigold", latin: "Baileya multiradiata", role: "Solar", color: "#f97316", skill: "Dune Scorch", desc: "Sorcery — Deal 68 damage across dry tiles. \"Scorched earth still pays tribute.\"", manaCost: 14, power: 68 }
+        { id: "saguaro_blossom", name: "Saguaro Blossom", latin: "Carnegiea gigantea", color: "#fef08a" },
+        { id: "desert_marigold", name: "Desert Marigold", latin: "Baileya multiradiata", color: "#f97316" }
       ]
     },
     {
       id: "biome_rainforest",
       name: "Emerald Rainforest",
       cost: 350,
-      badge: "#10b981",
-      desc: "Rare canopy exotics with explosive mana and board control.",
+      badge: "#059669",
+      desc: "Lush canopy flowers in the brightest colours of the garden.",
       flowers: [
-        { id: "bird_of_paradise", name: "Bird of Paradise", latin: "Strelitzia reginae", role: "Solar", color: "#fb923c", skill: "Canopy Plume", desc: "Sorcery — Deal 75 heavy damage to target Pest. \"Flying, Haste — at least in spirit.\"", manaCost: 15, power: 75 },
-        { id: "bleeding_heart", name: "Bleeding Heart", latin: "Lamprocapnos spectabilis", role: "Root", color: "#f43f5e", skill: "Crimson Counter", desc: "Instant — Cleanse 3 hazards & surge +3 mana. \"A gentle counterspell with teeth.\"", manaCost: 12, power: 3 }
+        { id: "bird_of_paradise", name: "Bird of Paradise", latin: "Strelitzia reginae", color: "#fb923c" },
+        { id: "bleeding_heart", name: "Bleeding Heart", latin: "Lamprocapnos spectabilis", color: "#f43f5e" }
       ]
     }
   ];
 
-  const GAUNTLET_BOSSES = [
-    { id: "gb_40", stage: 40, name: "Alpine Avalanche", mutator: "Double Upkeep: +1 extra hazard every 2 turns", maxHp: 340, turns: 13, rewardDew: 260, rewardSeeds: 20, rewardTrophies: 65 },
-    { id: "gb_50", stage: 50, name: "Scorching Sirocco", mutator: "Solar Burn: Solar skills deal +25% bonus damage", maxHp: 460, turns: 14, rewardDew: 360, rewardSeeds: 30, rewardTrophies: 85 },
-    { id: "gb_60", stage: 60, name: "Canopy Strangler Fig", mutator: "Highlander Pressure: High HP, massive Seed bounty", maxHp: 600, turns: 16, rewardDew: 500, rewardSeeds: 45, rewardTrophies: 120 }
-  ];
+  // Cozy cleanup: GAUNTLET_BOSSES (3 "Biome Bosses" with HP bars, turn limits
+  // and hazards, entered with Conservatory Keys) was removed here.
 
   const QUIZ_BANK = [
     { id: "sunflower", name: "Sunflower", latin: "Helianthus annuus", clue: "Young buds track the sun east-to-west via heliotropism and pack seeds in Fibonacci spirals." },
@@ -5674,10 +5683,8 @@
 
   function defaultExpState() {
     return {
-      unlockedBiomes: [],
-      conservatoryKeys: 2,
-      lastKeyDay: todayKey(),
-      gauntletCleared: [],
+      unlockedBiomes: [],   // ids of biome packs you've bought
+      // (conservatoryKeys / lastKeyDay / gauntletCleared were for the removed boss gauntlet)
       quizStreak: 0,
       quizBest: 0,
       quizAnswered: 0,
@@ -5689,10 +5696,7 @@
     try {
       const raw = localStorage.getItem(EXP_KEY);
       const st = raw ? Object.assign(defaultExpState(), JSON.parse(raw)) : defaultExpState();
-      if (st.lastKeyDay !== todayKey()) {
-        st.lastKeyDay = todayKey();
-        st.conservatoryKeys = Math.min(5, (st.conservatoryKeys || 0) + 1);
-      }
+      // (the daily "+1 Conservatory Key" refill was removed with the gauntlet)
       return st;
     } catch (e) {
       return defaultExpState();
@@ -5701,7 +5705,6 @@
 
   let eState = loadExpState();
   let expTab = null;
-  let activeGauntlet = null;
   let currentQuiz = null;
   let quizFeedback = "";
   let audioCtx = null;
@@ -5766,18 +5769,12 @@
     el._t = setTimeout(function () { el.classList.remove("show"); }, 2500);
   }
 
+  // Redraw the 💧 🌱 ✨ pills at the top of the panel.
+  // Cozy cleanup: this used to build its own header (with a 🗝️ key count and a
+  // 🏆 icon) which also wiped the working "Code" button. The garden module
+  // already knows how to draw its header, so we just ask it to.
   function syncCurrencyHeader() {
-    if (!window.FloraRPG || !window.FloraRPG.getState) return;
-    const st = window.FloraRPG.getState();
-    const curr = document.getElementById("flora-rpg-curr");
-    if (!curr) return;
-    const vip = window.FloraStore && window.FloraStore.isFoundersPassActive && window.FloraStore.isFoundersPassActive();
-    curr.innerHTML =
-      '<span class="frpg-pill">💧 ' + st.dewdrops + '</span>' +
-      '<span class="frpg-pill">🌱 ' + st.goldenSeeds + '</span>' +
-      '<span class="frpg-pill">🏆 ' + st.trophies + '</span>' +
-      '<span class="frpg-pill">🗝️ ' + eState.conservatoryKeys + '</span>' +
-      (vip ? '<span class="frpg-pill" style="border-color:#eab308;color:#fde047;">🌿 Perennial</span>' : '');
+    if (window.FloraRPG && window.FloraRPG.syncCurrencies) window.FloraRPG.syncCurrencies();
   }
 
   function addRpgRewards(dew, seeds, trophies, flowerXpId) {
@@ -5789,7 +5786,8 @@
     if (flowerXpId) {
       st.masteryXp[flowerXpId] = (st.masteryXp[flowerXpId] || 0) + 20;
     }
-    try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(st)); } catch (e) {}
+    // Cozy cleanup: removed a save to the old "flora_blitz_rpg_v1" slot the
+    // garden no longer reads; syncCurrencies() saves to the real one.
     syncCurrencyHeader();
   }
 
@@ -5828,11 +5826,12 @@
     s.textContent = [
       ".fexp-petal{position:fixed;width:11px;height:15px;border-radius:70% 30% 70% 30%;pointer-events:none;z-index:10060;opacity:0.95;animation:fexpFloat 0.9s ease-out forwards;}",
       "@keyframes fexpFloat{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(0.35);opacity:0;}}",
-      "#flora-exp-audio{background:#1e293b;color:#cbd5e1;border:1px solid #475569;border-radius:10px;padding:8px 10px;font:700 12px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap;}",
-      ".fexp-quiz-opt{width:100%;text-align:left;padding:9px 11px;margin-top:6px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font:600 12px system-ui,sans-serif;cursor:pointer;}",
-      ".fexp-quiz-opt:hover{border-color:#4ade80;}",
-      ".fexp-quiz-opt.correct{background:#14532d;border-color:#4ade80;}",
-      ".fexp-quiz-opt.wrong{background:#7f1d1d;border-color:#f87171;}"
+      // Cozy cleanup: these four styles were dark slate; now cream like the panel.
+      "#flora-exp-audio{background:#fff8eb;color:#4a3a28;border:1px solid #e7cfa6;border-radius:10px;padding:8px 10px;font:700 12px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap;}",
+      ".fexp-quiz-opt{width:100%;text-align:left;padding:9px 11px;margin-top:6px;border-radius:10px;border:1px solid #efdcb8;background:#fff;color:#4a3a28;font:600 12px system-ui,sans-serif;cursor:pointer;}",
+      ".fexp-quiz-opt:hover{border-color:#7fb069;}",
+      ".fexp-quiz-opt.correct{background:#e3f2d6;border-color:#7fb069;}",
+      ".fexp-quiz-opt.wrong{background:#fbe3df;border-color:#e08a7a;}"
     ].join("");
     document.head.appendChild(s);
   }
@@ -5848,49 +5847,27 @@
 
     if (expTab === "biomes") {
       const st = window.FloraRPG ? window.FloraRPG.getState() : { dewdrops: 0 };
-      let html = '<div class="frpg-card" style="margin-bottom:10px;border-color:#38bdf8;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>🌍 Biome Expansion Packs</strong><span style="font-size:11px;color:#86efac;font-weight:700;">' + eState.unlockedBiomes.length + '/3 Unlocked</span></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;">Unlock new biomes with free Dewdrops to add 6 Master-level flowers directly into your Bouquet roster!</div>' +
+      // Cozy cleanup: text recoloured from pale grey/green (hard to read on cream)
+      // to the garden's brown and green; "Bouquet roster" wording is now "seed packets".
+      let html = '<div class="frpg-card" style="margin-bottom:10px;border-color:#7cc4e8;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>🌍 Biome Flower Packs</strong><span style="font-size:11px;color:#4c8a3c;font-weight:700;">' + eState.unlockedBiomes.length + '/3 Unlocked</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">Spend Dewdrops on a biome to add its 2 flowers to your seed packets.</div>' +
         '</div>';
 
       BIOMES.forEach(function (b) {
         const owned = eState.unlockedBiomes.indexOf(b.id) !== -1;
-        const flowerNames = b.flowers.map(function (f) { return f.name + " (" + f.role + ")"; }).join(" · ");
-        html += '<div class="frpg-card" style="margin-bottom:8px;border-color:' + (owned ? "#4ade80" : "#334155") + ';">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:' + b.badge + ';">' + b.name + '</strong><span style="font-size:11px;color:#94a3b8;">' + (owned ? "Unlocked ✅" : "💧 " + b.cost) + '</span></div>' +
-          '<div style="font-size:11px;color:#cbd5e1;">' + b.desc + '</div>' +
-          '<div style="font-size:11px;color:#86efac;margin-top:2px;">Adds: ' + flowerNames + '</div>' +
-          '<button class="frpg-btn ' + (owned ? "" : "primary") + '" data-unlock-biome="' + b.id + '" ' + (owned ? "disabled" : "") + '>' + (owned ? "Flowers Added to Bouquet ✅" : "Unlock Biome (💧 " + b.cost + ")") + '</button>' +
+        const flowerNames = b.flowers.map(function (f) { return f.name; }).join(" · ");
+        html += '<div class="frpg-card" style="margin-bottom:8px;border-color:' + (owned ? "#7fb069" : "#efdcb8") + ';">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:' + b.badge + ';">' + b.name + '</strong><span style="font-size:11px;color:#8a7358;">' + (owned ? "Unlocked ✅" : "💧 " + b.cost) + '</span></div>' +
+          '<div style="font-size:11px;color:#6b5640;">' + b.desc + '</div>' +
+          '<div style="font-size:11px;color:#4c8a3c;margin-top:2px;">Adds: ' + flowerNames + '</div>' +
+          '<button class="frpg-btn ' + (owned ? "" : "primary") + '" data-unlock-biome="' + b.id + '" ' + (owned ? "disabled" : "") + '>' + (owned ? "Added to your seed packets ✅" : "Unlock Biome (💧 " + b.cost + ")") + '</button>' +
           '</div>';
       });
 
-      html += '<div class="frpg-card" style="margin-top:12px;border-color:#eab308;background:#1e1b12;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fde047;">🗝️ Conservatory Key Gauntlets</strong><span style="font-size:11px;color:#fde047;font-weight:700;">Keys: 🗝️ ' + eState.conservatoryKeys + '/5</span></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;">Spend 1 Conservatory Key (+1 free daily) to battle Stages 40–60 Biome Bosses for huge Golden Seed payouts.</div>' +
-        '</div>';
-
-      if (activeGauntlet) {
-        const hpPct = Math.round((activeGauntlet.hp / activeGauntlet.maxHp) * 100);
-        html += '<div class="frpg-card" style="margin-top:8px;border-color:#f97316;">' +
-          '<div style="display:flex;justify-content:space-between;"><strong>⚔️ Stage ' + activeGauntlet.stage + ': ' + activeGauntlet.name + '</strong><span style="font-size:12px;color:#fbbf24;">Turns: ' + activeGauntlet.turnsLeft + '</span></div>' +
-          '<div style="font-size:11px;color:#fdba74;">Mutator: ' + activeGauntlet.mutator + '</div>' +
-          '<div class="frpg-hpbar"><div class="frpg-hpfill" style="width:' + hpPct + '%;"></div></div>' +
-          '<div style="font-size:12px;color:#cbd5e1;">HP: ' + activeGauntlet.hp + ' / ' + activeGauntlet.maxHp + ' · Hazards: ' + activeGauntlet.hazards + '</div>' +
-          '<div style="font-size:12px;color:#86efac;margin-top:4px;">' + activeGauntlet.log + '</div>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">' +
-          (!activeGauntlet.done ? '<button class="frpg-btn primary" id="fexp-g-playboard">▶ Play on 8x8 Board</button>' : '') +
-          '<button class="frpg-btn" id="fexp-g-exit">Back</button>' +
-          '</div></div>';
-      } else {
-        GAUNTLET_BOSSES.forEach(function (gb) {
-          const cleared = eState.gauntletCleared.indexOf(gb.id) !== -1;
-          html += '<div class="frpg-row" style="margin-top:8px;"><div>' +
-            '<div style="font-weight:800;font-size:12px;">Stage ' + gb.stage + ': ' + gb.name + (cleared ? ' ✅' : '') + '</div>' +
-            '<div style="font-size:11px;color:#fdba74;">' + gb.mutator + '</div>' +
-            '<div style="font-size:11px;color:#94a3b8;">Reward: 💧' + gb.rewardDew + ' · 🌱' + gb.rewardSeeds + ' · 🏆' + gb.rewardTrophies + '</div>' +
-            '</div><button class="frpg-btn primary" data-start-gb="' + gb.id + '" ' + (eState.conservatoryKeys < 1 ? "disabled" : "") + '>🗝️ Enter</button></div>';
-        });
-      }
+      // Cozy cleanup: the "Conservatory Key Gauntlets" boss section that used to
+      // follow here (boss list, HP bar, "Play on 8x8 Board", strike and cleanse
+      // buttons) was removed.
 
       body.innerHTML = html;
 
@@ -5908,74 +5885,10 @@
           registerUnlockedBiomeFlowers();
           spawnPetals(b.badge);
           playChime(523.25, 0.28);
-          toast("🌍 Unlocked " + b.name + "! 2 new flowers added to Bouquet.");
+          toast("🌍 Unlocked " + b.name + "! 2 new seed packets added.");
           renderExpTab();
         };
       });
-
-      body.querySelectorAll("[data-start-gb]").forEach(function (btn) {
-        btn.onclick = function () {
-          if (eState.conservatoryKeys < 1) return;
-          const gb = GAUNTLET_BOSSES.find(function (x) { return x.id === btn.dataset.startGb; });
-          if (!gb) return;
-          eState.conservatoryKeys -= 1;
-          saveExpState();
-          activeGauntlet = Object.assign({}, gb, { hp: gb.maxHp, turnsLeft: gb.turns, hazards: 2, done: false, log: "Untap. Upkeep. Bloom! Fire volleys or cleanse hazards." });
-          playChime(392, 0.22);
-          renderExpTab();
-        };
-      });
-
-      const pbExp = document.getElementById("fexp-g-playboard"); if (pbExp) pbExp.onclick = function () { if (window.FloraBossBoard && activeGauntlet) window.FloraBossBoard.start(activeGauntlet.id, activeGauntlet.name); }; const gStrike = document.getElementById("fexp-g-strike");
-      if (gStrike) {
-        gStrike.onclick = function () {
-          if (!activeGauntlet || activeGauntlet.done) return;
-          activeGauntlet.turnsLeft -= 1;
-          const mult = activeGauntlet.id === "gb_50" ? 1.25 : 1.0;
-          const pen = activeGauntlet.hazards > 0 ? 0.7 : 1.0;
-          const dmg = Math.round((65 + Math.floor(Math.random() * 25)) * mult * pen);
-          activeGauntlet.hp = Math.max(0, activeGauntlet.hp - dmg);
-          if (activeGauntlet.turnsLeft % 2 === 0 && activeGauntlet.hp > 0) {
-            activeGauntlet.hazards = Math.min(4, activeGauntlet.hazards + (activeGauntlet.id === "gb_40" ? 2 : 1));
-          }
-          spawnPetals("#f97316");
-          playChime(587.33, 0.18);
-          if (activeGauntlet.hp <= 0) {
-            activeGauntlet.done = true;
-            if (eState.gauntletCleared.indexOf(activeGauntlet.id) === -1) eState.gauntletCleared.push(activeGauntlet.id);
-            saveExpState();
-            addRpgRewards(activeGauntlet.rewardDew, activeGauntlet.rewardSeeds, activeGauntlet.rewardTrophies, null);
-            activeGauntlet.log = "🏆 GAUNTLET CLEARED! +" + activeGauntlet.rewardDew + " 💧, +" + activeGauntlet.rewardSeeds + " 🌱, +" + activeGauntlet.rewardTrophies + " 🏆!";
-            toast("🏆 Defeated " + activeGauntlet.name + "!");
-          } else if (activeGauntlet.turnsLeft <= 0) {
-            activeGauntlet.done = true;
-            activeGauntlet.log = "Out of turns! Cleanse hazards early and try again.";
-          } else {
-            activeGauntlet.log = "Bouquet Volley hit for " + dmg + " damage!";
-          }
-          renderExpTab();
-        };
-      }
-
-      const gCleanse = document.getElementById("fexp-g-cleanse");
-      if (gCleanse) {
-        gCleanse.onclick = function () {
-          if (!activeGauntlet || activeGauntlet.done) return;
-          activeGauntlet.turnsLeft -= 1;
-          activeGauntlet.hazards = Math.max(0, activeGauntlet.hazards - 2);
-          spawnPetals("#a855f7");
-          playChime(440, 0.18);
-          activeGauntlet.log = "In response... Root Cleanse removed 2 hazards!";
-          if (activeGauntlet.turnsLeft <= 0) {
-            activeGauntlet.done = true;
-            activeGauntlet.log = "Out of turns! Try again with another Conservatory Key.";
-          }
-          renderExpTab();
-        };
-      }
-
-      const gExit = document.getElementById("fexp-g-exit");
-      if (gExit) gExit.onclick = function () { activeGauntlet = null; renderExpTab(); };
 
     } else if (expTab === "quiz") {
       if (!currentQuiz) generateQuizQuestion();
@@ -5985,13 +5898,13 @@
         : 'Botanical Field Clue: "' + q.target.clue + '"';
 
       let html = '<div class="frpg-card" style="margin-bottom:10px;border-color:#4ade80;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>🎓 Name-Drop Botanical Quiz</strong><span style="font-size:11px;color:#fde047;font-weight:700;">Streak: 🔥 ' + eState.quizStreak + ' (Best: ' + eState.quizBest + ')</span></div>' +
-        '<div style="font-size:11px;color:#cbd5e1;">Every correct answer awards +20 💧 Dewdrops & +20 Species Mastery XP. Every 3-streak awards +5 🌱 Golden Seeds!</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>🎓 Name-Drop Botanical Quiz</strong><span style="font-size:11px;color:#a8741a;font-weight:700;">Streak: 🔥 ' + eState.quizStreak + ' (Best: ' + eState.quizBest + ')</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">Every correct answer awards +20 💧 Dewdrops & +20 Species Mastery XP. Every 3-streak awards +5 🌱 Golden Seeds!</div>' +
         '</div>';
 
       html += '<div class="frpg-card">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
-        '<div style="font-size:13px;line-height:1.45;color:#f8fafc;">' + promptText + '</div>' +
+        '<div style="font-size:13px;line-height:1.45;color:#4a3a28;">' + promptText + '</div>' +
         '<button class="frpg-btn" id="fexp-pronounce" style="margin:0;white-space:nowrap;">🔊 Hear</button>' +
         '</div>';
 
@@ -6002,11 +5915,11 @@
           else if (q.pickedId === opt.id) cls += " wrong";
         }
         html += '<button class="' + cls + '" data-quiz-pick="' + opt.id + '" ' + (q.answered ? "disabled" : "") + '>' +
-          opt.name + ' <span style="color:#94a3b8;font-style:italic;font-weight:400;">(' + opt.latin + ')</span></button>';
+          opt.name + ' <span style="color:#8a7358;font-style:italic;font-weight:400;">(' + opt.latin + ')</span></button>';
       });
 
       if (quizFeedback) {
-        html += '<div style="font-size:12px;color:#86efac;margin-top:8px;">' + quizFeedback + '</div>' +
+        html += '<div style="font-size:12px;color:#4c8a3c;margin-top:8px;">' + quizFeedback + '</div>' +
           '<button class="frpg-btn primary" id="fexp-quiz-next" style="width:100%;margin-top:8px;">Next Botanical Specimen →</button>';
       }
       html += '</div>';
@@ -6054,20 +5967,8 @@
     }
   }
 
-  function hookVisualJuice() {
-    if (!window.FloraRPG || window.FloraRPG._expHooked) return;
-    window.FloraRPG._expHooked = true;
-    const origCast = window.FloraRPG.castSkill;
-    window.FloraRPG.castSkill = function (flowerId) {
-      const fl = window.FloraRPG.getFlowers().find(function (x) { return x.id === flowerId; });
-      const res = origCast.apply(this, arguments);
-      if (fl) {
-        spawnPetals(fl.color);
-        playChime(523.25, 0.24);
-      }
-      return res;
-    };
-  }
+  // Cozy cleanup: hookVisualJuice() (petals + chime whenever a spell was cast)
+  // was removed along with spells.
 
   function mountExpansion() {
     const tabs = document.querySelector(".frpg-tabs");
@@ -6080,7 +5981,6 @@
 
     injectExpStyles();
     registerUnlockedBiomeFlowers();
-    hookVisualJuice();
 
     tabs.addEventListener("click", function (e) {
       const btn = e.target && e.target.closest ? e.target.closest(".frpg-tab") : null;
@@ -6402,68 +6302,8 @@
     saveState();
   }
 
-  function getActiveCladeSummary(bouquetIds) {
-    var ids = Array.isArray(bouquetIds) ? bouquetIds : [];
-    var famCounts = {};
-    ids.forEach(function (id) {
-      var entry = getCatalogEntry(id);
-      if (entry && entry.family) {
-        famCounts[entry.family] = (famCounts[entry.family] || 0) + 1;
-      }
-    });
-
-    var distinctFamilies = Object.keys(famCounts).length;
-    var dmgBonus = 0;
-    var turgorBonus = 0;
-    var parBonus = 0;
-    var opBonus = 0;
-    var labels = [];
-    var notes = [];
-
-    if ((famCounts.Asteraceae || 0) >= 3) {
-      dmgBonus += 0.25;
-      parBonus += 0.15;
-      labels.push("Asteraceae (3+)");
-      notes.push("Composite Capitulum: +25% Power & +15% Sunlight.");
-    } else if ((famCounts.Asteraceae || 0) >= 2) {
-      dmgBonus += 0.15;
-      labels.push("Asteraceae (2)");
-      notes.push("Composite Capitulum: +15% Power.");
-    }
-
-    if ((famCounts.Papaveraceae || 0) >= 2) {
-      turgorBonus += 0.20;
-      labels.push("Papaveraceae (2)");
-      notes.push("Alkaloid Sap Defense: +20% Water defense.");
-    }
-
-    if (ids.length >= 5 && distinctFamilies >= 5) {
-      dmgBonus += 0.12;
-      turgorBonus += 0.12;
-      opBonus += 0.12;
-      labels.push("Polyculture (5 Families)");
-      notes.push("Ecological Polyculture: +12% Power, +12% Turgor & +12% Errand Yield.");
-    }
-
-    var pressedCount = Object.keys(cState.pressedVouchers || {}).length;
-    if (pressedCount > 0) {
-      parBonus += pressedCount * 0.02;
-      dmgBonus += pressedCount * 0.02;
-    }
-
-    return {
-      labels: labels,
-      badge: labels.length > 0 ? labels.join(" · ") : "No Family Bonus Active",
-      desc: notes.length > 0
-        ? notes.join(" ")
-        : "Equip 2+ flowers from the same family (e.g. Asteraceae) OR 5 distinct families for Polyculture Resilience.",
-      pressedCount: pressedCount,
-      dmgBonus: dmgBonus,
-      turgorBonus: turgorBonus,
-      parBonus: parBonus,
-      opBonus: opBonus
-    };
-  }
+  // Cozy cleanup: getActiveCladeSummary() was removed. It turned plant families
+  // in your battle "Bouquet" into +% Power / Turgor bonuses for boss fights.
 
   function pressVoucher(speciesId, onUpdated) {
     var entry = getCatalogEntry(speciesId);
@@ -6471,7 +6311,8 @@
 
     var collected = cState.speciesCounts[entry.id] || 0;
     if (collected < entry.goal) {
-      alert("Collect " + entry.goal + " " + entry.name + " blossoms on the board first (" + collected + "/" + entry.goal + ").");
+      // Cozy cleanup: alert() pop-ups swapped for the garden's gentle toast.
+      say("Match " + entry.goal + " " + entry.name + " on the board first (" + collected + "/" + entry.goal + ").");
       return;
     }
 
@@ -6479,7 +6320,7 @@
     if (!rpg) return;
     var seeds = typeof rpg.goldenSeeds === "number" ? rpg.goldenSeeds : (rpg.seeds || 0);
     if ((rpg.dewdrops || 0) < entry.costDew || seeds < entry.costSeeds) {
-      alert("Need " + entry.costDew + " Dewdrops and " + entry.costSeeds + " Golden Seeds to press this voucher.");
+      say("Pressing this one needs " + entry.costDew + " 💧 and " + entry.costSeeds + " 🌱.");
       return;
     }
 
@@ -6487,7 +6328,7 @@
     if (typeof rpg.goldenSeeds === "number") rpg.goldenSeeds -= entry.costSeeds;
     else rpg.seeds -= entry.costSeeds;
     rpg.trophies = (rpg.trophies || 0) + 25;
-    try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(rpg)); } catch (e) {}
+    // (removed a save to the old "flora_blitz_rpg_v1" slot; syncCurrencies() below saves properly)
     if (window.FloraRPG && typeof window.FloraRPG.syncCurrencies === "function") window.FloraRPG.syncCurrencies();
 
     cState.pressedVouchers[entry.id] = { pressedAt: Date.now(), family: entry.family };
@@ -6509,25 +6350,25 @@
       var ready = !pressed && count >= v.goal;
 
       var actionHtml = pressed
-        ? '<span class="fgs-pill">🏛️ Pressed (+2% Power/Sun)</span>'
+        ? '<span class="fgs-pill">🏛️ Pressed</span>'
         : (ready
           ? '<button class="fgs-btn gold" data-fcl-press="' + v.id + '">Press (' + v.costDew + '💧 ' + v.costSeeds + '🌱)</button>'
           : '<span class="fgs-pill">' + count + '/' + v.goal + '</span>');
 
       return '<div class="fgs-stage">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
-        '  <strong style="font-size:12px;">' + v.name + ' <span style="color:#86efac;font-weight:600;">(' + v.family + ')</span></strong>' +
+        '  <strong style="font-size:12px;">' + v.name + ' <span style="color:#4c8a3c;font-weight:600;">(' + v.family + ')</span></strong>' +
         '  ' + actionHtml +
         '</div>' +
-        '<div style="font-size:10px;color:#94a3b8;font-style:italic;">' + v.latin + '</div>' +
-        '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">' + v.morphology + '</div>' +
+        '<div style="font-size:10px;color:#8a7358;font-style:italic;">' + v.latin + '</div>' +
+        '<div style="font-size:11px;color:#6b5640;margin-top:2px;">' + v.morphology + '</div>' +
         (!pressed ? '<div class="fgs-bar-bg"><div class="fgs-bar-fill" style="width:' + pct + '%;"></div></div>' : '') +
         '</div>';
     }).join("");
 
     box.innerHTML =
-      '<div class="fgs-title"><span>🏛️ Pressed Herbarium Voucher Cabinet</span><span class="fgs-pill">' + pressedTotal + '/' + VOUCHER_CATALOG.length + ' Pressed</span></div>' +
-      '<div class="fgs-help">Match species on the live 8x8 board to collect field specimens, then press permanent museum Vouchers. Each pressed Voucher permanently grants <strong>+2% Power &amp; +2% Sunlight</strong> across every mode.</div>' +
+      '<div class="fgs-title"><span>🏛️ Herbarium Cabinet</span><span class="fgs-pill">' + pressedTotal + '/' + VOUCHER_CATALOG.length + ' Pressed</span></div>' +
+      '<div class="fgs-help">Match a flower on the board enough times and you can press a specimen of it into your herbarium to keep.</div>' +
       rowsHtml;
 
     box.querySelectorAll("[data-fcl-press]").forEach(function (btn) {
@@ -6539,1813 +6380,65 @@
     return box;
   }
 
+  // Show a short message using the garden's toast (falls back to nothing).
+  function say(msg) {
+    if (window.FloraRPG && window.FloraRPG.showToast) window.FloraRPG.showToast(msg);
+  }
+
+  // ---- Self-mount (new in the cozy cleanup) ----
+  // The battle module used to do two jobs for this file: count your matches and
+  // put the cabinet into the Stories tab. With that module gone, we do both here.
+  //
+  // 1) Count every match the board reports (the board fires a "flora:match" event).
+  window.addEventListener("flora:match", function (e) {
+    recordSpeciesMatches(e && e.detail ? e.detail : null);
+  });
+
+  // 2) Add the cabinet under the Stories whenever the Stories tab is showing.
+  //    The garden redraws the panel body by replacing its contents, which
+  //    removes our card. A MutationObserver is a browser tool that calls a
+  //    function whenever an element's children change, so we use it to notice
+  //    each redraw and add the card back to the bottom.
+  function addCabinetIfStories() {
+    var body = document.getElementById("flora-rpg-body");
+    if (!body) return;
+    var storiesShowing = !!document.querySelector('.frpg-tab.active[data-tab="dossiers"]');
+    var existing = document.getElementById("fgs-voucher-cabinet");
+    if (!storiesShowing) return;
+    if (existing) return; // already there; adding again would loop forever
+    body.appendChild(buildVoucherCabinetCard(function (entry) {
+      say("🏛️ Pressed a " + entry.name + " into your herbarium!");
+      var old = document.getElementById("fgs-voucher-cabinet");
+      if (old) old.remove(); // the observer sees this and draws a fresh card
+    }));
+  }
+  function watchPanel() {
+    var body = document.getElementById("flora-rpg-body");
+    if (!body) { setTimeout(watchPanel, 250); return; } // panel not built yet
+    new MutationObserver(addCabinetIfStories).observe(body, { childList: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchPanel);
+  else watchPanel();
+
   window.FloraClades = {
     VOUCHER_CATALOG: VOUCHER_CATALOG,
     recordSpeciesMatches: recordSpeciesMatches,
-    getActiveCladeSummary: getActiveCladeSummary,
     buildVoucherCabinetCard: buildVoucherCabinetCard,
     getState: function () { return cState; }
   };
 })();
 </script>
-  <script>/* inlined: flora-mycorrhiza.js */
-(function () {
-  var STORAGE_KEY = "flora_blitz_myco_v1";
-
-  var NODES = [
-    {
-      id: "hyphal_water",
-      name: "Hyphal Water Transport",
-      latin: "Glomeromycota · Arbuscules",
-      maxRank: 5,
-      baseSpores: 6,
-      baseGlucose: 1,
-      baseDew: 160,
-      science: "Microscopic fungal hyphae expand root water-absorption surface area up to 100x.",
-      effectText: function (r) { return "+" + (r * 6) + "% Water Defense & +" + (r * 4) + "% Water Heal"; }
-    },
-    {
-      id: "phosphorus_exchange",
-      name: "Carbon-Phosphorus Exchange",
-      latin: "Symbiotic ATP Synthesis",
-      maxRank: 5,
-      baseSpores: 8,
-      baseGlucose: 1,
-      baseDew: 200,
-      science: "Plants trade photosynthetic sugars for immobile soil phosphorus needed for ATP energy.",
-      effectText: function (r) { return "+" + (r * 7) + "% Campaign Power"; }
-    },
-    {
-      id: "distress_signaling",
-      name: "Chemical Distress Signaling",
-      latin: "Inter-Plant Hyphal Warning",
-      maxRank: 5,
-      baseSpores: 10,
-      baseGlucose: 2,
-      baseDew: 240,
-      science: "Attacked roots transmit chemical warnings through fungal threads so neighbors prime defenses.",
-      effectText: function (r) { return (r * 12) + "% chance to absorb a Boss hazard & gain +12% Sunlight"; }
-    },
-    {
-      id: "cmn_sharing",
-      name: "Common Mycorrhizal Network",
-      latin: "Subterranean Nutrient Sharing",
-      maxRank: 5,
-      baseSpores: 12,
-      baseGlucose: 2,
-      baseDew: 280,
-      science: "Links multiple species underground, redistributing carbon and minerals across the guild.",
-      effectText: function (r) { return "+" + (r * 10) + "% Errand Yield & +" + (r * 8) + "% Daily Sun"; }
-    }
-  ];
-
-  function defaultState() {
-    return {
-      ranks: {
-        hyphal_water: 0,
-        phosphorus_exchange: 0,
-        distress_signaling: 0,
-        cmn_sharing: 0
-      }
-    };
-  }
-
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      var parsed = JSON.parse(raw) || {};
-      var merged = defaultState();
-      if (parsed.ranks) {
-        Object.keys(merged.ranks).forEach(function (k) {
-          merged.ranks[k] = Math.max(0, Math.min(5, Number(parsed.ranks[k]) || 0));
-        });
-      }
-      return merged;
-    } catch (e) {
-      return defaultState();
-    }
-  }
-
-  var mState = loadState();
-
-  function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mState)); } catch (e) {}
-  }
-
-  function getNodeCost(node, currentRank) {
-    var mult = currentRank + 1;
-    return {
-      spores: node.baseSpores * mult,
-      glucose: node.baseGlucose + Math.floor(currentRank / 2),
-      dew: node.baseDew * mult
-    };
-  }
-
-  function getModifiers() {
-    var r = mState.ranks || {};
-    var hw = r.hyphal_water || 0;
-    var pe = r.phosphorus_exchange || 0;
-    var ds = r.distress_signaling || 0;
-    var cmn = r.cmn_sharing || 0;
-    var totalRanks = hw + pe + ds + cmn;
-    return {
-      totalRanks: totalRanks,
-      turgorDefBonus: hw * 0.06,
-      osmosisHealBonus: hw * 4,
-      vigorDmgBonus: pe * 0.07,
-      hazardInterceptChance: ds * 0.12,
-      opYieldBonus: cmn * 0.10,
-      dliBonus: cmn * 0.08
-    };
-  }
-
-  function upgradeNode(nodeId, onUpdated) {
-    var node = NODES.find(function (n) { return n.id === nodeId; });
-    if (!node) return;
-    var cur = mState.ranks[node.id] || 0;
-    if (cur >= node.maxRank) return;
-
-    var cost = getNodeCost(node, cur);
-    var gState = (window.FloraGardenSuite && typeof window.FloraGardenSuite.getState === "function")
-      ? window.FloraGardenSuite.getState()
-      : null;
-    var rpg = (window.FloraRPG && typeof window.FloraRPG.getState === "function")
-      ? window.FloraRPG.getState()
-      : null;
-
-    if (!gState || !rpg) return;
-
-    if ((gState.spores || 0) < cost.spores || (gState.glucose || 0) < cost.glucose || (rpg.dewdrops || 0) < cost.dew) {
-      if (typeof onUpdated === "function") {
-        onUpdated(null, "Need " + cost.spores + " 🍄, " + cost.glucose + " 🧪 & " + cost.dew + " 💧 to upgrade " + node.name + ".");
-      }
-      return;
-    }
-
-    gState.spores -= cost.spores;
-    gState.glucose -= cost.glucose;
-    rpg.dewdrops -= cost.dew;
-    mState.ranks[node.id] = cur + 1;
-
-    saveState();
-    try { localStorage.setItem("flora_blitz_garden_suite_v1", JSON.stringify(gState)); } catch (e) {}
-    try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(rpg)); } catch (e) {}
-    if (window.FloraRPG && typeof window.FloraRPG.syncCurrencies === "function") window.FloraRPG.syncCurrencies();
-
-    if (typeof onUpdated === "function") {
-      onUpdated(node, "🍄 Upgraded " + node.name + " to Rank " + mState.ranks[node.id] + "/" + node.maxRank + "!");
-    }
-  }
-
-  function buildNetworkCard(onUpdated) {
-    var gState = (window.FloraGardenSuite && typeof window.FloraGardenSuite.getState === "function")
-      ? window.FloraGardenSuite.getState()
-      : { spores: 0, glucose: 0 };
-    var mods = getModifiers();
-
-    var box = document.createElement("div");
-    box.className = "fgs-box";
-    box.id = "fgs-myco-network";
-
-    var nodesHtml = NODES.map(function (n) {
-      var cur = mState.ranks[n.id] || 0;
-      var maxed = cur >= n.maxRank;
-      var cost = getNodeCost(n, cur);
-      var btnHtml = maxed
-        ? '<span class="fgs-pill">✓ MAX RANK</span>'
-        : '<button class="fgs-btn gold" data-fmy-up="' + n.id + '">Upgrade (' + cost.spores + '🍄 ' + cost.glucose + '🧪 ' + cost.dew + '💧)</button>';
-
-      return '<div class="fgs-stage">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
-        '  <strong style="font-size:12px;">🍄 ' + n.name + ' <span style="color:#86efac;">(Lv ' + cur + '/' + n.maxRank + ')</span></strong>' +
-        '  ' + btnHtml +
-        '</div>' +
-        '<div style="font-size:10px;color:#94a3b8;font-style:italic;">' + n.latin + ' — ' + n.science + '</div>' +
-        '<div style="font-size:11px;color:#fde047;margin-top:2px;">Active: ' + n.effectText(cur) + '</div>' +
-        '</div>';
-    }).join("");
-
-    box.innerHTML =
-      '<div class="fgs-title"><span>🕸️ Root Network</span><span class="fgs-pill">Rank ' + mods.totalRanks + '/20 · 🍄 ' + (gState.spores || 0) + ' · 🧪 ' + (gState.glucose || 0) + '</span></div>' +
-      '<div class="fgs-help">Invest <strong>Root Spores</strong> (from Errands &amp; Bosses) and <strong>Stored Glucose</strong> (from Daily Sun) into permanent subterranean root-fungal upgrades.</div>' +
-      nodesHtml;
-
-    box.querySelectorAll("[data-fmy-up]").forEach(function (btn) {
-      btn.onclick = function () {
-        upgradeNode(btn.getAttribute("data-fmy-up"), onUpdated);
-      };
-    });
-
-    return box;
-  }
-
-  window.FloraMycorrhiza = {
-    NODES: NODES,
-    getModifiers: getModifiers,
-    buildNetworkCard: buildNetworkCard,
-    getState: function () { return mState; }
-  };
-})();
-</script>
-  <script>/* inlined: flora-pollination.js */
-(function () {
-  var STORAGE_KEY = "flora_blitz_pollination_v1";
-
-  var SYNDROMES = [
-    {
-      id: "melittophily",
-      name: "Melittophily (Native Bees)",
-      icon: "🐝",
-      costDew: 0,
-      costSeeds: 0,
-      minSpecies: 2,
-      species: ["sunflower", "lavender", "marigold", "chamomile", "thistle", "daisy", "bluebell", "alpine_gentian", "desert_marigold", "rose", "edelweiss"],
-      science: "Yellow, blue, and violet petals display UV nectar guides evolved for bees (Bombus & Apis).",
-      bonusText: "+15% Power & +15% Sunlight with 2+ bee-pollinated flowers equipped.",
-      bonus: { dmg: 0.15, par: 0.15, turgor: 0, op: 0, dli: 0, turns: 0 }
-    },
-    {
-      id: "sphingophily",
-      name: "Sphingophily (Sphinx Moths)",
-      icon: "🦋",
-      costDew: 320,
-      costSeeds: 10,
-      minSpecies: 1,
-      species: ["ghost_orchid", "jasmine"],
-      science: "Pale white, long-spurred blossoms release nocturnal volatiles for hovering sphinx moths.",
-      bonusText: "+25% Errand Yield & +20% Daily Sun with Ghost Orchid or Jasmine equipped.",
-      bonus: { dmg: 0, par: 0, turgor: 0, op: 0.25, dli: 0.20, turns: 0 }
-    },
-    {
-      id: "ornithophily",
-      name: "Ornithophily (Sunbirds)",
-      icon: "🐦",
-      costDew: 420,
-      costSeeds: 14,
-      minSpecies: 1,
-      species: ["hibiscus", "bird_of_paradise", "red_poppy", "bleeding_heart"],
-      science: "Bright crimson/orange tubular flowers with abundant dilute nectar attract nectarivorous birds.",
-      bonusText: "+25% Boss Power with 1+ bird-pollinated species equipped.",
-      bonus: { dmg: 0.25, par: 0, turgor: 0, op: 0, dli: 0, turns: 0 }
-    },
-    {
-      id: "chiropterophily",
-      name: "Chiropterophily (Nectar Bats)",
-      icon: "🦇",
-      costDew: 520,
-      costSeeds: 18,
-      minSpecies: 1,
-      species: ["saguaro_blossom"],
-      science: "Sturdy, musky nocturnal desert funnels open after dusk for lesser long-nosed bats.",
-      bonusText: "+25% Water Defense & +1 Campaign Turn with Saguaro Blossom equipped.",
-      bonus: { dmg: 0, par: 0, turgor: 0.25, op: 0, dli: 0, turns: 1 }
-    }
-  ];
-
-  var CULTIVARS = [
-    {
-      id: "cv_velvet_queen",
-      name: "Helianthus 'Velvet Queen'",
-      parent: "Sunflower (F1 Anthocyanin Selection)",
-      durationSec: 14400,
-      costSeeds: 12,
-      costGlucose: 2,
-      costSpores: 6,
-      science: "Bred for recessive anthocyanin petal pigmentation—deep burgundy rays with high solar absorption.",
-      traitText: "Permanent +12% Power & +10% Sunlight",
-      bonus: { dmg: 0.12, par: 0.10, turgor: 0, op: 0, turns: 0 }
-    },
-    {
-      id: "cv_hidcote",
-      name: "Lavandula 'Hidcote'",
-      parent: "English Lavender (Cold-Hardy Selection)",
-      durationSec: 21600,
-      costSeeds: 16,
-      costGlucose: 2,
-      costSpores: 10,
-      science: "Compact woody cultivar prized by Kew Gardens for intense violet spikes and USDA Zone 5 frost hardiness.",
-      traitText: "Permanent +18% Water Defense",
-      bonus: { dmg: 0, par: 0, turgor: 0.18, op: 0, turns: 0 }
-    },
-    {
-      id: "cv_mother_pearl",
-      name: "Papaver 'Mother of Pearl'",
-      parent: "Field Poppy (Shirley Strain Hybrid)",
-      durationSec: 28800,
-      costSeeds: 20,
-      costGlucose: 3,
-      costSpores: 14,
-      science: "Selected by Cedric Morris for smoky pastel petal alleles lacking the dark basal blotch.",
-      traitText: "Permanent +18% Errand Yield",
-      bonus: { dmg: 0, par: 0, turgor: 0, op: 0.18, turns: 0 }
-    },
-    {
-      id: "cv_apothecary",
-      name: "Rosa gallica 'Officinalis'",
-      parent: "Apothecary's Rose (Heirloom Medieval Cultivar)",
-      durationSec: 43200,
-      costSeeds: 28,
-      costGlucose: 4,
-      costSpores: 20,
-      science: "Cultivated since the 13th century for aromatic semi-double petals that retain fragrance even when dried.",
-      traitText: "Permanent +1 Campaign Turn & +10% Power",
-      bonus: { dmg: 0.10, par: 0, turgor: 0, op: 0, turns: 1 }
-    }
-  ];
-
-  function defaultState() {
-    return {
-      unlockedCorridors: ["melittophily"],
-      activeCorridor: "melittophily",
-      breeding: null,
-      unlockedCultivars: []
-    };
-  }
-
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      return Object.assign(defaultState(), JSON.parse(raw) || {});
-    } catch (e) { return defaultState(); }
-  }
-
-  var pState = loadState();
-  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pState)); } catch (e) {} }
-
-  function getActiveModifiers(bouquetIds) {
-    var ids = Array.isArray(bouquetIds) ? bouquetIds : [];
-    var total = { dmg: 0, par: 0, turgor: 0, op: 0, dli: 0, turns: 0, corridorActive: false, corridorName: "" };
-
-    var cor = SYNDROMES.find(function (s) { return s.id === pState.activeCorridor; }) || SYNDROMES[0];
-    if (cor) {
-      total.corridorName = cor.icon + " " + cor.name;
-      var matched = ids.filter(function (fid) { return cor.species.indexOf(fid) !== -1; }).length;
-      if (matched >= cor.minSpecies) {
-        total.corridorActive = true;
-        total.dmg += cor.bonus.dmg;
-        total.par += cor.bonus.par;
-        total.turgor += cor.bonus.turgor;
-        total.op += cor.bonus.op;
-        total.dli += cor.bonus.dli;
-        total.turns += cor.bonus.turns;
-      }
-    }
-
-    (pState.unlockedCultivars || []).forEach(function (cid) {
-      var cv = CULTIVARS.find(function (c) { return c.id === cid; });
-      if (!cv) return;
-      total.dmg += cv.bonus.dmg;
-      total.par += cv.bonus.par;
-      total.turgor += cv.bonus.turgor;
-      total.op += cv.bonus.op;
-      total.turns += cv.bonus.turns;
-    });
-
-    return total;
-  }
-
-  function selectOrUnlockCorridor(corId, onUpdated) {
-    var cor = SYNDROMES.find(function (s) { return s.id === corId; });
-    if (!cor) return;
-    if (pState.unlockedCorridors.indexOf(cor.id) === -1) {
-      var rpg = (window.FloraRPG && window.FloraRPG.getState) ? window.FloraRPG.getState() : null;
-      if (!rpg) return;
-      var seeds = typeof rpg.goldenSeeds === "number" ? rpg.goldenSeeds : (rpg.seeds || 0);
-      if ((rpg.dewdrops || 0) < cor.costDew || seeds < cor.costSeeds) {
-        if (typeof onUpdated === "function") onUpdated("Need " + cor.costDew + " 💧 & " + cor.costSeeds + " 🌱 to build " + cor.name + ".");
-        return;
-      }
-      rpg.dewdrops -= cor.costDew;
-      if (typeof rpg.goldenSeeds === "number") rpg.goldenSeeds -= cor.costSeeds;
-      else rpg.seeds -= cor.costSeeds;
-      try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(rpg)); } catch (e) {}
-    if (window.FloraRPG && typeof window.FloraRPG.syncCurrencies === "function") window.FloraRPG.syncCurrencies();
-      pState.unlockedCorridors.push(cor.id);
-    }
-    pState.activeCorridor = cor.id;
-    saveState();
-    if (typeof onUpdated === "function") onUpdated(cor.icon + " Active Pollinator Corridor: " + cor.name + "!");
-  }
-
-  function startCultivarBreeding(cvId, onUpdated) {
-    if (pState.breeding) {
-      if (typeof onUpdated === "function") onUpdated("Chamber busy! Finish or claim your current cultivar first.");
-      return;
-    }
-    var cv = CULTIVARS.find(function (c) { return c.id === cvId; });
-    if (!cv || pState.unlockedCultivars.indexOf(cv.id) !== -1) return;
-
-    var rpg = (window.FloraRPG && window.FloraRPG.getState) ? window.FloraRPG.getState() : null;
-    var gState = (window.FloraGardenSuite && window.FloraGardenSuite.getState) ? window.FloraGardenSuite.getState() : null;
-    if (!rpg || !gState) return;
-    var seeds = typeof rpg.goldenSeeds === "number" ? rpg.goldenSeeds : (rpg.seeds || 0);
-
-    if (seeds < cv.costSeeds || (gState.glucose || 0) < cv.costGlucose || (gState.spores || 0) < cv.costSpores) {
-      if (typeof onUpdated === "function") {
-        onUpdated("Need " + cv.costSeeds + " 🌱, " + cv.costGlucose + " 🧪 & " + cv.costSpores + " 🍄 to breed " + cv.name + ".");
-      }
-      return;
-    }
-
-    if (typeof rpg.goldenSeeds === "number") rpg.goldenSeeds -= cv.costSeeds;
-    else rpg.seeds -= cv.costSeeds;
-    gState.glucose -= cv.costGlucose;
-    gState.spores -= cv.costSpores;
-
-    pState.breeding = { id: cv.id, endAt: Date.now() + cv.durationSec * 1000 };
-    saveState();
-    try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(rpg)); } catch (e) {}
-    if (window.FloraRPG && typeof window.FloraRPG.syncCurrencies === "function") window.FloraRPG.syncCurrencies();
-    try { localStorage.setItem("flora_blitz_garden_suite_v1", JSON.stringify(gState)); } catch (e) {}
-
-    if (typeof onUpdated === "function") onUpdated("🧬 Cross-pollination started for " + cv.name + "!");
-  }
-
-  function claimCultivar(onUpdated) {
-    if (!pState.breeding) return;
-    if (Date.now() < pState.breeding.endAt) return;
-    var cv = CULTIVARS.find(function (c) { return c.id === pState.breeding.id; });
-    if (cv && pState.unlockedCultivars.indexOf(cv.id) === -1) {
-      pState.unlockedCultivars.push(cv.id);
-    }
-    pState.breeding = null;
-    saveState();
-    if (typeof onUpdated === "function") onUpdated("🏅 Vaulted Heirloom Cultivar: " + (cv ? cv.name : "Cultivar") + "!");
-  }
-
-  function buildCorridorCard(bouquetIds, onUpdated) {
-    var mods = getActiveModifiers(bouquetIds);
-    var curCor = SYNDROMES.find(function (s) { return s.id === pState.activeCorridor; }) || SYNDROMES[0];
-    var box = document.createElement("div");
-    box.className = "fgs-box";
-    box.id = "fgs-pollinator-corridor";
-
-    var btnsHtml = SYNDROMES.map(function (s) {
-      var owned = pState.unlockedCorridors.indexOf(s.id) !== -1;
-      var active = pState.activeCorridor === s.id;
-      var cls = active ? "fgs-btn active" : (owned ? "fgs-btn" : "fgs-btn gold");
-      var lbl = active ? ("✓ " + s.icon + " " + s.name.split(" ")[0]) : (owned ? (s.icon + " " + s.name.split(" ")[0]) : (s.icon + " " + s.name.split(" ")[0] + " (" + s.costDew + "💧 " + s.costSeeds + "🌱)"));
-      return '<button class="' + cls + '" data-fpl-cor="' + s.id + '" title="' + s.bonusText + '">' + lbl + '</button>';
-    }).join("");
-
-    box.innerHTML =
-      '<div class="fgs-title"><span>🦋 Pollinator Syndrome Corridor</span><span class="fgs-pill">' + (mods.corridorActive ? '✓ Mutualism Active' : 'Match Bouquet Species') + '</span></div>' +
-      '<div class="fgs-help"><strong>' + curCor.icon + ' ' + curCor.name + ':</strong> ' + curCor.science + '<br/><span style="color:#fde047;">' + curCor.bonusText + '</span></div>' +
-      '<div class="fgs-row">' + btnsHtml + '</div>';
-
-    box.querySelectorAll("[data-fpl-cor]").forEach(function (btn) {
-      btn.onclick = function () { selectOrUnlockCorridor(btn.getAttribute("data-fpl-cor"), onUpdated); };
-    });
-    return box;
-  }
-
-  function buildSeedVaultCard(onUpdated) {
-    var box = document.createElement("div");
-    box.className = "fgs-box";
-    box.id = "fgs-seed-vault";
-    var now = Date.now();
-
-    var rowsHtml = CULTIVARS.map(function (cv) {
-      var owned = pState.unlockedCultivars.indexOf(cv.id) !== -1;
-      var isBreeding = pState.breeding && pState.breeding.id === cv.id;
-      var actionHtml = "";
-
-      if (owned) {
-        actionHtml = '<span class="fgs-pill">🏛️ Vaulted</span>';
-      } else if (isBreeding) {
-        var rem = Math.max(0, Math.ceil((pState.breeding.endAt - now) / 1000));
-        if (rem <= 0) {
-          actionHtml = '<button class="fgs-btn gold" data-fpl-claim="1">🎁 Harvest Cultivar</button>';
-        } else {
-          var hrs = Math.floor(rem / 3600);
-          var mins = Math.floor((rem % 3600) / 60);
-          actionHtml = '<span class="fgs-pill">⏳ ' + hrs + 'h ' + mins + 'm</span>';
-        }
-      } else {
-        actionHtml = '<button class="fgs-btn primary" data-fpl-breed="' + cv.id + '">Breed (' + cv.costSeeds + '🌱 ' + cv.costGlucose + '🧪 ' + cv.costSpores + '🍄)</button>';
-      }
-
-      return '<div class="fgs-stage">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
-        '  <strong style="font-size:12px;">🧬 ' + cv.name + '</strong>' +
-        '  ' + actionHtml +
-        '</div>' +
-        '<div style="font-size:10px;color:#94a3b8;font-style:italic;">' + cv.parent + ' — ' + cv.science + '</div>' +
-        '<div style="font-size:11px;color:#fde047;margin-top:2px;">' + cv.traitText + '</div>' +
-        '</div>';
-    }).join("");
-
-    box.innerHTML =
-      '<div class="fgs-title"><span>🏛️ Seed Vault &amp; Mendelian Cultivars</span><span class="fgs-pill">' + (pState.unlockedCultivars || []).length + '/' + CULTIVARS.length + ' Vaulted</span></div>' +
-      '<div class="fgs-help">Cross-pollinate authentic heirloom cultivars over real time using <strong>Seeds, Glucose &amp; Spores</strong> for permanent conservatory traits.</div>' +
-      rowsHtml;
-
-    box.querySelectorAll("[data-fpl-breed]").forEach(function (btn) {
-      btn.onclick = function () { startCultivarBreeding(btn.getAttribute("data-fpl-breed"), onUpdated); };
-    });
-    box.querySelectorAll("[data-fpl-claim]").forEach(function (btn) {
-      btn.onclick = function () { claimCultivar(onUpdated); };
-    });
-    return box;
-  }
-
-  function setCorridorSilent(corId) {
-    if (pState.unlockedCorridors.indexOf(corId) !== -1) {
-      pState.activeCorridor = corId;
-      saveState();
-      return true;
-    }
-    return false;
-  }
-
-  window.FloraPollination = {
-    setCorridorSilent: setCorridorSilent,
-    SYNDROMES: SYNDROMES,
-    CULTIVARS: CULTIVARS,
-    getActiveModifiers: getActiveModifiers,
-    buildCorridorCard: buildCorridorCard,
-    buildSeedVaultCard: buildSeedVaultCard,
-    getState: function () { return pState; }
-  };
-})();
-</script>
-  <script>/* inlined: flora-garden-suite.js */
-(function () {
-  var STORAGE_KEY = "flora_blitz_garden_suite_v1";
-  var activeStage = null;
-  var postLevelSummary = null;
-  var highlightedStageId = null;
-  var bodyObserver = null;
-
-  // Real physiological stats per species: Vigor (metabolic output), Hardiness (lignin/cuticle), Tropism (light/stimulus agility)
-  var SPECIES_PHYSICS = {
-    sunflower:        { vigor: 6, hardiness: 3, tropism: 5, family: "Asteraceae" },
-    red_poppy:        { vigor: 5, hardiness: 2, tropism: 5, family: "Papaveraceae" },
-    hibiscus:         { vigor: 6, hardiness: 3, tropism: 4, family: "Malvaceae" },
-    marigold:         { vigor: 5, hardiness: 4, tropism: 4, family: "Asteraceae" },
-    lavender:         { vigor: 3, hardiness: 6, tropism: 4, family: "Lamiaceae" },
-    bluebell:         { vigor: 3, hardiness: 5, tropism: 4, family: "Asparagaceae" },
-    thistle:          { vigor: 4, hardiness: 7, tropism: 3, family: "Asteraceae" },
-    daisy:            { vigor: 3, hardiness: 5, tropism: 5, family: "Asteraceae" },
-    chamomile:        { vigor: 3, hardiness: 4, tropism: 6, family: "Asteraceae" },
-    jasmine:          { vigor: 4, hardiness: 3, tropism: 6, family: "Oleaceae" },
-    ghost_orchid:     { vigor: 4, hardiness: 2, tropism: 7, family: "Orchidaceae" },
-    rose:             { vigor: 5, hardiness: 5, tropism: 4, family: "Rosaceae" },
-    edelweiss:        { vigor: 3, hardiness: 8, tropism: 4, family: "Asteraceae" },
-    alpine_gentian:   { vigor: 6, hardiness: 6, tropism: 5, family: "Gentianaceae" },
-    saguaro_blossom:  { vigor: 5, hardiness: 7, tropism: 5, family: "Cactaceae" },
-    desert_marigold:  { vigor: 6, hardiness: 6, tropism: 4, family: "Asteraceae" },
-    bird_of_paradise: { vigor: 7, hardiness: 4, tropism: 6, family: "Strelitziaceae" },
-    bleeding_heart:   { vigor: 4, hardiness: 5, tropism: 5, family: "Papaveraceae" }
-  };
-
-  // Scientifically accurate pots, substrates, and ecological pollinator aids
-  var GEAR_CATALOG = {
-    pot: [
-      { id: "pot_clay", name: "Terracotta Clay", costDew: 0, costSeeds: 0, desc: "Breathable unglazed clay (+5% Power)." },
-      { id: "pot_stoneware", name: "Glazed Stoneware", costDew: 450, costSeeds: 10, desc: "Retains moisture well (+12% Turgor defense, +10% Power)." },
-      { id: "pot_porcelain", name: "Heirloom Porcelain", costDew: 1100, costSeeds: 30, desc: "Museum vessel (+20% Power & +15% Errand Yield)." }
-    ],
-    soil: [
-      { id: "soil_garden", name: "Garden Loam", costDew: 0, costSeeds: 0, desc: "Balanced silt/sand/clay (+1 Campaign turn)." },
-      { id: "soil_limestone", name: "Calcareous Limestone", costDew: 420, costSeeds: 12, desc: "Alkaline drainage loved by Lavender; blocks 1st hazard." },
-      { id: "soil_andisol", name: "Volcanic Andisol", costDew: 950, costSeeds: 25, desc: "Mineral-rich volcanic ash (+2 turns & +15% Sunlight)." },
-      { id: "soil_bark", name: "Cypress Bark Mount", costDew: 1350, costSeeds: 40, desc: "Epiphytic orchid mount (+25% Tropism & +20% Errand Yield)." }
-    ],
-    totem: [
-      { id: "totem_none", name: "Meadow Airflow", costDew: 0, costSeeds: 0, desc: "Natural pollination (+5% Errand Dewdrops)." },
-      { id: "totem_bee", name: "Bombus Nest Box", costDew: 550, costSeeds: 15, desc: "Native bumblebee guild (+30% Errand Yield & +10% PAR)." },
-      { id: "totem_sphinx", name: "Sphinx Moth Corridor", costDew: 1250, costSeeds: 35, desc: "Night pollinator habitat (+20% Power & +25% Errand Spores)." }
-    ]
-  };
-
-  // Multi-chapter ecological campaign (takes days/weeks to 3-star and unlock Chapter 2)
-  var CAMPAIGN_CHAPTERS = [
-    {
-      id: "ch_1", title: "Chapter 1: Temperate Meadow", reqStars: 0,
-      stages: [
-        { id: "c1_s1", num: 1, name: "Vernal Emergence", kind: "harvest", goal: 24, turns: 12, rewardDew: 70, rewardSeeds: 3, rewardTrophies: 12, blurb: "Harvest 24 blossoms on the live 8x8 board." },
-        { id: "c1_s2", num: 2, name: "Morning Dew Survey", kind: "harvest", goal: 36, turns: 13, rewardDew: 85, rewardSeeds: 4, rewardTrophies: 15, blurb: "Gather 36 blossoms; cascades build Sunlight faster." },
-        { id: "c1_s3", num: 3, name: "Aphid Colony (Pest)", kind: "boss", maxHp: 220, turns: 14, hazard: "Sap-Sucking Aphids", hazardEvery: 4, turgorHit: 14, rewardDew: 120, rewardSeeds: 6, rewardTrophies: 22, blurb: "Aphids drain Turgor (Health). Hardiness reduces Turgor loss." },
-        { id: "c1_s4", num: 4, name: "Pollen Dispersal", kind: "harvest", goal: 48, turns: 14, rewardDew: 110, rewardSeeds: 5, rewardTrophies: 18, blurb: "Collect 48 blossoms using specials and cascades." },
-        { id: "c1_s5", num: 5, name: "Radiation Frost (Mini-Boss)", kind: "boss", maxHp: 320, turns: 15, hazard: "Cell Ice Crystals", hazardEvery: 3, turgorHit: 18, rewardDew: 165, rewardSeeds: 10, rewardTrophies: 30, blurb: "Clear-night frost drops Turgor fast. Tap Root Drink/Cleanse to recover." },
-        { id: "c1_s6", num: 6, name: "Summer Solstice Peak", kind: "harvest", goal: 62, turns: 15, rewardDew: 140, rewardSeeds: 7, rewardTrophies: 24, blurb: "Trigger Sun Burst at 100% Sunlight to crush big targets." },
-        { id: "c1_s7", num: 7, name: "Powdery Mildew (Pest)", kind: "boss", maxHp: 440, turns: 16, hazard: "Leaf Shade", hazardEvery: 3, turgorHit: 16, rewardDew: 210, rewardSeeds: 12, rewardTrophies: 36, blurb: "Mildew coats leaves and slows Sunlight capture until cleansed." },
-        { id: "c1_s8", num: 8, name: "Meadow Seed Set", kind: "harvest", goal: 78, turns: 16, rewardDew: 185, rewardSeeds: 10, rewardTrophies: 30, blurb: "A true endurance harvest—upgrade Substrates & Bouquet Synergies." },
-        { id: "c1_s9", num: 9, name: "Late-Season Drought", kind: "boss", maxHp: 560, turns: 17, hazard: "Stomatal Closure", hazardEvery: 2, turgorHit: 20, rewardDew: 260, rewardSeeds: 16, rewardTrophies: 45, blurb: "Severe water deficit! Bring high-Hardiness Root flowers." },
-        { id: "c1_s10", num: 10, name: "Invasive Kudzu Canopy (Keystone)", kind: "boss", maxHp: 740, turns: 18, hazard: "Canopy Smother", hazardEvery: 2, turgorHit: 22, rewardDew: 380, rewardSeeds: 25, rewardTrophies: 70, blurb: "Chapter 1 Keystone Boss. Pre-charge Sunlight with Stored Glucose!" }
-      ]
-    },
-    {
-      id: "ch_2", title: "Chapter 2: Limestone & Frost Ridge", reqStars: 18,
-      stages: [
-        { id: "c2_s1", num: 11, name: "Alkaline Scree Slope", kind: "harvest", goal: 90, turns: 16, rewardDew: 240, rewardSeeds: 14, rewardTrophies: 40, blurb: "Thin mountain soils reward high-Tropism cascades." },
-        { id: "c2_s2", num: 12, name: "Timberline Gale (Boss)", kind: "boss", maxHp: 880, turns: 17, hazard: "Desiccating Wind", hazardEvery: 2, turgorHit: 24, rewardDew: 360, rewardSeeds: 22, rewardTrophies: 65, blurb: "Dry alpine gusts strip leaf moisture—stack Hardiness & Root defense." },
-        { id: "c2_s3", num: 13, name: "Glacial Freeze-Thaw (Boss)", kind: "boss", maxHp: 1100, turns: 18, hazard: "Permafrost Lock", hazardEvery: 2, turgorHit: 26, rewardDew: 480, rewardSeeds: 32, rewardTrophies: 90, blurb: "Endgame alpine endurance test. Rewards heavy Spores & Seeds." }
-      ]
-    }
-  ];
-
-  // Real horticultural cycles (15m / 2h / 6h / 12h) with Ranks 1-10 & Mycorrhizal Spore drops
-  var SMART_OPS = [
-    {
-      id: "sop_cuttings", name: "Softwood Cuttings", role: "solar", durationSec: 900, baseDew: 85, baseSpores: 2,
-      blurb: "15 min · Vegetative propagation in bright indirect light.",
-      vignette: "Callus tissue formed cleanly along the nodes—healthy new roots established."
-    },
-    {
-      id: "sop_myco", name: "Mycorrhizal Inoculation", role: "root", durationSec: 7200, baseDew: 220, baseSpores: 8,
-      blurb: "2 hrs · Pairs roots with beneficial arbuscular fungi for phosphorus exchange.",
-      vignette: "Hyphal threads linked your root zone, harvesting rich Root Spores."
-    },
-    {
-      id: "sop_strat", name: "Cold Stratification Vault", role: "root", durationSec: 21600, baseDew: 480, baseSpores: 18,
-      blurb: "6 hrs · Simulates winter chill required to break temperate seed dormancy.",
-      vignette: "Dormant alpine and poppy embryos broke dormancy cleanly after cold cycling."
-    },
-    {
-      id: "sop_nocturnal", name: "Nocturnal Pollinator Survey", role: "nectar", durationSec: 43200, baseDew: 850, baseSpores: 32,
-      blurb: "12 hrs · Tracks night-blooming fragrance and sphinx moth visits.",
-      vignette: "Giant sphinx moths visited your pale blossoms under moonlight—major haul!"
-    }
-  ];
-
-  // Multi-day scientific monographs (higher real targets, permanent botanical passives)
-  var DOSSIER_TASKS = [
-    { id: "dos_tulip", title: "The Dutch Tulip Gardens", target: 90, passive: "+10% Power", rewardDew: 180, rewardSeeds: 12, note: "Tulip petal 'breaking' was caused by an aphid-borne potyvirus." },
-    { id: "dos_orchid", title: "Ghost Orchid Epiphyte Study", target: 130, passive: "+1 Campaign Turn", rewardDew: 240, rewardSeeds: 16, note: "Dendrophylax lindenii lacks leaves; its flat green roots photosynthesize." },
-    { id: "dos_sunflower", title: "Helianthus Capitulum Study", target: 175, passive: "+15% Sunlight Gain", rewardDew: 310, rewardSeeds: 20, note: "Immature buds track the sun; open heads face east to warm morning bees." },
-    { id: "dos_lavender", title: "Calcareous Lavender Ecology", target: 220, passive: "Cleanse restores +12% extra Turgor", rewardDew: 380, rewardSeeds: 25, note: "Lavandula thrives in dry, alkaline limestone soils and repels herbivores." },
-    { id: "dos_poppy", title: "Papaver Seedbank Dormancy", target: 280, passive: "+15% All Errand Yields", rewardDew: 460, rewardSeeds: 32, note: "Field poppy seeds survive 80+ years dormant until soil disturbance exposes light." }
-  ];
-
-  function defaultState() {
-    return {
-      presets: [null, null, null],
-      unlockedGear: ["pot_clay", "soil_garden", "totem_none"],
-      equippedGear: { pot: "pot_clay", soil: "soil_garden", totem: "totem_none" },
-      stageStars: {},
-      smartOps: {},
-      opRanks: { sop_cuttings: 1, sop_myco: 1, sop_strat: 1, sop_nocturnal: 1 },
-      lastOpReport: "",
-      pinnedDossier: "dos_tulip",
-      dossierMatches: {},
-      dossierCompleted: {},
-      dliPhotons: 0,
-      dliGoal: 60,
-      glucose: 1,
-      spores: 0,
-      seenIntro: false
-    };
-  }
-
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      var parsed = JSON.parse(raw) || {};
-      var merged = Object.assign(defaultState(), parsed);
-      if (!merged.stageStars) merged.stageStars = {};
-      if (!merged.opRanks) merged.opRanks = defaultState().opRanks;
-      if (typeof merged.glucose !== "number") merged.glucose = 1;
-      if (typeof merged.spores !== "number") merged.spores = 0;
-      if (typeof merged.dliPhotons !== "number") merged.dliPhotons = 0;
-      if (typeof merged.dliGoal !== "number" || merged.dliGoal < 40) merged.dliGoal = 60;
-      return merged;
-    } catch (e) {
-      return defaultState();
-    }
-  }
-
-  var gState = loadState();
-
-  function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(gState)); } catch (e) {}
-  }
-
-  function getRpgState() {
-    return (window.FloraRPG && typeof window.FloraRPG.getState === "function") ? window.FloraRPG.getState() : null;
-  }
-
-  function getRpgFlowers() {
-    return (window.FloraRPG && typeof window.FloraRPG.getFlowers === "function") ? window.FloraRPG.getFlowers() : [];
-  }
-
-  function getTotalStars() {
-    var total = 0;
-    Object.keys(gState.stageStars || {}).forEach(function (k) {
-      total += Number(gState.stageStars[k]) || 0;
-    });
-    return total;
-  }
-
-  function awardRpgCurrency(dew, seeds, trophies) {
-    var st = getRpgState();
-    if (!st) return;
-    st.dewdrops = Math.max(0, (st.dewdrops || 0) + (dew || 0));
-    if (typeof st.goldenSeeds === "number") {
-      st.goldenSeeds = Math.max(0, st.goldenSeeds + (seeds || 0));
-    } else {
-      st.seeds = Math.max(0, (st.seeds || 0) + (seeds || 0));
-    }
-    st.trophies = Math.max(0, (st.trophies || 0) + (trophies || 0));
-    try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(st)); } catch (e) {}
-    if (window.FloraRPG && typeof window.FloraRPG.syncCurrencies === "function") window.FloraRPG.syncCurrencies();
-  }
-
-  function getPlayerSeeds() {
-    var st = getRpgState();
-    if (!st) return 0;
-    return typeof st.goldenSeeds === "number" ? st.goldenSeeds : (st.seeds || 0);
-  }
-
-  function getBouquetPhysics() {
-    var st = getRpgState();
-    var bouquet = (st && Array.isArray(st.bouquet)) ? st.bouquet : [];
-    var vigor = 0;
-    var hardiness = 0;
-    var tropism = 0;
-    bouquet.forEach(function (id) {
-      var p = SPECIES_PHYSICS[id] || { vigor: 4, hardiness: 4, tropism: 4 };
-      vigor += p.vigor;
-      hardiness += p.hardiness;
-      tropism += p.tropism;
-    });
-    return {
-      count: bouquet.length,
-      vigor: vigor || 15,
-      hardiness: hardiness || 15,
-      tropism: tropism || 15
-    };
-  }
-
-  function getActiveSynergy() {
-    var st = getRpgState();
-    var flowers = getRpgFlowers();
-    var bouquet = (st && Array.isArray(st.bouquet)) ? st.bouquet : [];
-    var counts = { solar: 0, root: 0, nectar: 0 };
-    bouquet.forEach(function (id) {
-      var f = flowers.find(function (x) { return x.id === id; });
-      var r = f && f.role ? String(f.role).toLowerCase() : "";
-      if (counts[r] !== undefined) counts[r] += 1;
-    });
-
-    if (bouquet.length < 5) {
-      return { name: "Growing (" + bouquet.length + "/5)", desc: "Equip 5 flowers to unlock a Bouquet Synergy.", dmgMult: 1.0, opMult: 1.0, extraTurns: 0 };
-    }
-    if (counts.solar >= 3) {
-      return { name: "Heliophile Trio", desc: "3+ Solar: +28% Power & faster Sunlight.", dmgMult: 1.28, opMult: 1.0, extraTurns: 0 };
-    }
-    if (counts.root >= 3) {
-      return { name: "Lignin Bastion", desc: "3+ Root: +15% Power, +2 turns & strong Water defense.", dmgMult: 1.15, opMult: 1.0, extraTurns: 2 };
-    }
-    if (counts.nectar >= 3) {
-      return { name: "Mutualist Guild", desc: "3+ Nectar: +3 turns & +20% Errand Yield.", dmgMult: 1.05, opMult: 1.20, extraTurns: 3 };
-    }
-    if (counts.solar >= 1 && counts.root >= 1 && counts.nectar >= 1) {
-      return { name: "Balanced Ecosystem", desc: "All 3 roles: +18% Power, +1 turn & +15% Errand Yield.", dmgMult: 1.18, opMult: 1.15, extraTurns: 1 };
-    }
-    return { name: "Cozy Arrangement", desc: "5 flowers active: +10% Power.", dmgMult: 1.10, opMult: 1.0, extraTurns: 0 };
-  }
-
-  function getGearModifiers() {
-    var dmg = 1.0, op = 1.0, par = 1.0, turgorDef = 1.0, turns = 0, autoBlock = false;
-    var eq = gState.equippedGear || {};
-    if (eq.pot === "pot_clay") dmg += 0.05;
-    if (eq.pot === "pot_stoneware") { dmg += 0.10; turgorDef += 0.12; }
-    if (eq.pot === "pot_porcelain") { dmg += 0.20; op += 0.15; }
-
-    if (eq.soil === "soil_garden") turns += 1;
-    if (eq.soil === "soil_limestone") autoBlock = true;
-    if (eq.soil === "soil_andisol") { turns += 2; par += 0.15; }
-    if (eq.soil === "soil_bark") { par += 0.20; op += 0.20; }
-
-    if (eq.totem === "totem_none") op += 0.05;
-    if (eq.totem === "totem_bee") { op += 0.30; par += 0.10; }
-    if (eq.totem === "totem_sphinx") { dmg += 0.20; op += 0.25; }
-
-    if (gState.dossierCompleted.dos_tulip) dmg += 0.10;
-    if (gState.dossierCompleted.dos_orchid) turns += 1;
-    if (gState.dossierCompleted.dos_sunflower) par += 0.15;
-    if (gState.dossierCompleted.dos_poppy) op += 0.15;
-
-    if (window.FloraClades && typeof window.FloraClades.getActiveCladeSummary === "function") {
-      var stCl = getRpgState();
-      var cladeBonus = window.FloraClades.getActiveCladeSummary(stCl && stCl.bouquet ? stCl.bouquet : []);
-      dmg += cladeBonus.dmgBonus;
-      turgorDef += cladeBonus.turgorBonus;
-      par += cladeBonus.parBonus;
-      op += cladeBonus.opBonus;
-    }
-    var osmosisBonus = 0, dliMult = 1.0, hazardIntercept = 0;
-    if (window.FloraMycorrhiza && typeof window.FloraMycorrhiza.getModifiers === "function") {
-      var mm = window.FloraMycorrhiza.getModifiers();
-      dmg += mm.vigorDmgBonus;
-      turgorDef += mm.turgorDefBonus;
-      op += mm.opYieldBonus;
-      osmosisBonus += mm.osmosisHealBonus;
-      dliMult += mm.dliBonus;
-      hazardIntercept = mm.hazardInterceptChance;
-    }
-    if (window.FloraPollination && typeof window.FloraPollination.getActiveModifiers === "function") {
-      var stPol = getRpgState();
-      var pm = window.FloraPollination.getActiveModifiers(stPol && stPol.bouquet ? stPol.bouquet : []);
-      dmg += pm.dmg;
-      par += pm.par;
-      turgorDef += pm.turgor;
-      op += pm.op;
-      dliMult += pm.dli;
-      turns += pm.turns;
-    }
-    return { dmgMult: dmg, opMult: op, parMult: par, turgorDef: turgorDef, extraTurns: turns, autoBlock: autoBlock, osmosisBonus: osmosisBonus, dliMult: dliMult, hazardIntercept: hazardIntercept };
-  }
-
-  function injectStyles() {
-    if (document.getElementById("flora-garden-suite-styles")) return;
-    var s = document.createElement("style");
-    s.id = "flora-garden-suite-styles";
-    s.textContent = [
-      ".fgs-box{background:rgba(15,35,28,0.93);border:1px solid rgba(134,239,172,0.35);border-radius:14px;padding:10px 12px;margin-bottom:10px;color:#ecfdf5;font-family:system-ui,-apple-system,sans-serif;}",
-      ".fgs-title{font-size:13px;font-weight:800;color:#fef08a;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;}",
-      ".fgs-help{font-size:11px;color:#cbd5e1;margin:4px 0 8px;line-height:1.38;}",
-      ".fgs-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(22,101,52,0.48);border:1px solid rgba(134,239,172,0.42);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;color:#bbf7d0;}",
-      ".fgs-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px;}",
-      ".fgs-stat{background:rgba(15,23,42,0.72);border:1px solid #334155;border-radius:10px;padding:6px;text-align:center;}",
-      ".fgs-stat-val{font-size:14px;font-weight:800;color:#fef08a;}",
-      ".fgs-stat-lbl{font-size:10px;color:#94a3b8;font-weight:700;}",
-      ".fgs-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;}",
-      ".fgs-btn{background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;}",
-      ".fgs-btn.primary{background:linear-gradient(135deg,#16a34a,#15803d);border-color:#86efac;color:#fff;}",
-      ".fgs-btn.gold{background:linear-gradient(135deg,#eab308,#ca8a04);border-color:#fef08a;color:#0f172a;}",
-      ".fgs-btn.active{background:#14532d;border-color:#4ade80;color:#dcfce7;}",
-      ".fgs-btn:disabled{opacity:0.45;cursor:not-allowed;}",
-      ".fgs-stage{background:rgba(15,23,42,0.70);border:1px solid #334155;border-radius:10px;padding:8px 10px;margin-top:6px;}",
-      ".fgs-bar-bg{height:8px;background:#0f172a;border-radius:999px;overflow:hidden;margin:4px 0;}",
-      ".fgs-bar-fill{height:100%;background:linear-gradient(90deg,#22c55e,#eab308);transition:width 0.2s;}",
-      ".fgs-bar-turgor{height:100%;background:linear-gradient(90deg,#0ea5e9,#2dd4bf);transition:width 0.2s;}",
-      ".fgs-bar-par{height:100%;background:linear-gradient(90deg,#f59e0b,#fef08a);transition:width 0.2s;}",
-      "#fgs-live-strip{position:fixed;left:50%;transform:translateX(-50%);z-index:9988;width:calc(100% - 24px);max-width:420px;background:rgba(15,28,22,0.96);border:1.5px solid rgba(253,224,71,0.78);border-radius:14px;padding:8px 10px;color:#fef9c3;box-shadow:0 8px 24px rgba(0,0,0,0.55);font-family:system-ui,-apple-system,sans-serif;display:none;}",
-      "#fgs-live-strip.open{display:block;}",
-      ".fgs-strip-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:800;}",
-      ".fgs-strip-pools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}",
-      ".fgs-pool-lbl{font-size:10px;font-weight:700;display:flex;justify-content:space-between;color:#e2e8f0;}",
-      ".fgs-report{background:rgba(254,249,195,0.12);border-left:3px solid #facc15;padding:6px 8px;border-radius:6px;font-size:11px;color:#fef08a;margin-bottom:8px;}",
-      "#fgs-guide-modal{position:fixed;inset:0;z-index:10090;background:rgba(2,6,23,0.82);display:none;align-items:center;justify-content:center;padding:14px;font-family:system-ui,-apple-system,sans-serif;}",
-      "#fgs-guide-modal.open{display:flex;}",
-      ".fgs-guide-card{width:100%;max-width:440px;max-height:84vh;overflow-y:auto;background:#0f172a;border:1.5px solid #86efac;border-radius:16px;padding:14px;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,0.6);}",
-      ".fgs-guide-item{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;line-height:1.4;}"
-    ].join("\n");
-    document.head.appendChild(s);
-  }
-
-  function showMiniToast(msg) {
-    var id = "fgs-toast";
-    var el = document.getElementById(id);
-    if (!el) {
-      el = document.createElement("div");
-      el.id = id;
-      el.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10080;background:rgba(15,35,28,0.96);color:#fef9c3;border:1.5px solid #facc15;border-radius:12px;padding:8px 14px;font:700 12px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.5);pointer-events:none;max-width:90vw;text-align:center;";
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.style.display = "block";
-    clearTimeout(el._t);
-    el._t = setTimeout(function () { el.style.display = "none"; }, 2800);
-  }
-
-  function openScienceGuide() {
-    injectStyles();
-    var modal = document.getElementById("fgs-guide-modal");
-    if (!modal) {
-      modal = document.createElement("div");
-      modal.id = "fgs-guide-modal";
-      modal.innerHTML =
-        '<div class="fgs-guide-card">' +
-        '  <div style="display:flex;justify-content:space-between;align-items:center;">' +
-        '    <strong style="color:#fef08a;font-size:15px;">🔬 Professor Rowan\'s Field Science Guide</strong>' +
-        '    <button class="fgs-btn" id="fgs-guide-close">✕</button>' +
-        '  </div>' +
-        '  <div class="fgs-guide-item"><strong>💧 Turgor Pressure (Bouquet Health):</strong> Plants stay upright using internal water pressure against cell walls. Frost, drought, and pests drain Turgor. Below 50% your Bouquet <em>Wilts</em> (-20% damage); at 0% you retreat. Use <strong>Root Drink / Cleanse</strong> to rehydrate.</div>' +
-        '  <div class="fgs-guide-item"><strong>☀️ Sunlight &amp; Photosynthesis:</strong> Every match captures Photosynthetically Active Radiation (400–700 nm). At 100%, your Bouquet enters a 3-turn <strong>Sun Burst (+25% damage)</strong>.</div>' +
-        '  <div class="fgs-guide-item"><strong>🌤️ Daily Light Integral (DLI) &amp; Glucose:</strong> Every match in <em>any</em> mode (Blitz, Zen, Campaign) banks photons into your greenhouse. Filling your DLI crafts <strong>Stored Glucose</strong>, which can pre-charge 50% Sunlight on tough bosses.</div>' +
-        '  <div class="fgs-guide-item"><strong>🌿 Vigor / Hardiness / Tropism:</strong> <em>Vigor</em> = metabolic power (Boss damage). <em>Hardiness</em> = lignin &amp; cuticle armor (reduces Turgor loss). <em>Tropism</em> = light-tracking speed (faster PAR &amp; cascade bonuses).</div>' +
-        '  <button class="fgs-btn primary" id="fgs-guide-ok" style="width:100%;margin-top:10px;">Got It — Back to the Garden</button>' +
-        '</div>';
-      document.body.appendChild(modal);
-      modal.onclick = function (e) { if (e.target === modal) modal.classList.remove("open"); };
-      document.getElementById("fgs-guide-close").onclick = function () { modal.classList.remove("open"); };
-      document.getElementById("fgs-guide-ok").onclick = function () { modal.classList.remove("open"); };
-    }
-    gState.seenIntro = true;
-    saveState();
-    modal.classList.add("open");
-  }
-
-  function positionLiveStrip() {
-    var strip = document.getElementById("fgs-live-strip");
-    if (!strip || !strip.classList.contains("open")) return;
-    var board = document.getElementById("board-frame");
-    if (board && board.getBoundingClientRect) {
-      var r = board.getBoundingClientRect();
-      if (r.top > 92) {
-        strip.style.top = Math.max(8, Math.round(r.top - strip.offsetHeight - 8)) + "px";
-        return;
-      }
-    }
-    strip.style.top = "8px";
-  }
-  function setTipIgnored(tipId, ignored) {
-    if (!gState.ignoredTips || typeof gState.ignoredTips !== "object") {
-      gState.ignoredTips = {};
-    }
-    if (ignored) {
-      gState.ignoredTips[tipId] = true;
-    } else {
-      delete gState.ignoredTips[tipId];
-    }
-    saveState();
-  }
-
-  function renderIgnoreTipBlock(tipId, headingText, bodyText) {
-    if (!gState.ignoredTips || typeof gState.ignoredTips !== "object") {
-      gState.ignoredTips = {};
-    }
-    if (gState.ignoredTips[tipId]) return "";
-    return '<div class="fgs-tip-box" data-fgs-tip="' + tipId + '">' +
-      '  <h5 class="fgs-h5">💡 ' + headingText + '</h5>' +
-      '  <p class="fgs-tip-copy">' + bodyText + '</p>' +
-      '  <label class="fgs-check-row"><input type="checkbox" data-fgs-ignore-tip="' + tipId + '" /> Ignore this tip</label>' +
-      '</div>';
-  }
-
-  function getNextStageDef(currentStageId) {
-    var chapters = (typeof CAMPAIGN_CHAPTERS !== "undefined" && Array.isArray(CAMPAIGN_CHAPTERS)) ? CAMPAIGN_CHAPTERS : [];
-    var flat = [];
-    for (var i = 0; i < chapters.length; i++) {
-      var list = (chapters[i] && chapters[i].stages) || [];
-      for (var j = 0; j < list.length; j++) {
-        flat.push(list[j]);
-      }
-    }
-    for (var k = 0; k < flat.length; k++) {
-      if (flat[k].id === currentStageId) {
-        return flat[k + 1] || null;
-      }
-    }
-    return flat[0] || null;
-  }
-
-  function recordPostLevel(won, reasonText, rewardsText) {
-    if (!activeStage) return;
-    var nextDef = getNextStageDef(activeStage.id);
-    postLevelSummary = {
-      stageId: activeStage.id,
-      num: activeStage.num,
-      name: activeStage.name,
-      won: !!won,
-      reason: reasonText || (won ? "Level cleared!" : "Level ended."),
-      rewards: rewardsText || "",
-      nextStageId: nextDef ? nextDef.id : null,
-      nextStageNum: nextDef ? nextDef.num : null,
-      nextStageName: nextDef ? nextDef.name : null
-    };
-  }
-
-
-  function renderLiveStrip() {
-    injectStyles();
-    var strip = document.getElementById("fgs-live-strip");
-    if (!strip) {
-      strip = document.createElement("div");
-      strip.id = "fgs-live-strip";
-      document.body.appendChild(strip);
-      window.addEventListener("resize", positionLiveStrip);
-    }
-    if (!activeStage) {
-      strip.classList.remove("open");
-      return;
-    }
-
-    var pct = activeStage.kind === "harvest"
-      ? Math.min(100, Math.round((activeStage.progress / activeStage.goal) * 100))
-      : Math.max(0, Math.round((activeStage.hp / activeStage.maxHp) * 100));
-
-    var statusText = activeStage.kind === "harvest"
-      ? ("Harvest: " + activeStage.progress + " / " + activeStage.goal)
-      : ("Boss HP: " + activeStage.hp + " / " + activeStage.maxHp);
-
-    var wiltedTag = activeStage.turgor < 50 ? ' <span style="color:#fca5a5;">(WILTED)</span>' : '';
-    var surgeTag = activeStage.surgeTurns > 0 ? (' <span style="color:#fde047;">⚡SURGE ' + activeStage.surgeTurns + 't</span>') : '';
-    var hazText = activeStage.hazards > 0
-      ? ('<span style="color:#fca5a5;">⚠ ' + activeStage.hazard + ' x' + activeStage.hazards + '</span>')
-      : '<span style="color:#86efac;">✓ Clear</span>';
-
-    strip.innerHTML =
-      '<div class="fgs-strip-top">' +
-      '  <span>🌿 Stage ' + activeStage.num + ': ' + activeStage.name + '</span>' +
-      '  <div style="display:flex;gap:4px;">' +
-      '    <button class="fgs-btn" id="fgs-strip-help" style="padding:2px 6px;">?</button>' +
-      '    <button class="fgs-btn" id="fgs-exit-stage" style="padding:2px 7px;">✕</button>' +
-      '  </div>' +
-      '</div>' +
-      '<div class="fgs-bar-bg"><div class="fgs-bar-fill" style="width:' + pct + '%;"></div></div>' +
-      '<div class="fgs-pool-lbl"><span>' + statusText + ' · Turns: <strong>' + activeStage.turnsLeft + '</strong></span><span>' + hazText + '</span></div>' +
-      '<div class="fgs-strip-pools">' +
-      '  <div><div class="fgs-pool-lbl"><span>💧 Turgor' + wiltedTag + '</span><span>' + activeStage.turgor + '%</span></div><div class="fgs-bar-bg"><div class="fgs-bar-turgor" style="width:' + activeStage.turgor + '%;"></div></div></div>' +
-      '  <div><div class="fgs-pool-lbl"><span>☀️ Sunlight' + surgeTag + '</span><span>' + activeStage.sunlight + '%</span></div><div class="fgs-bar-bg"><div class="fgs-bar-par" style="width:' + activeStage.sunlight + '%;"></div></div></div>' +
-      '</div>' +
-      ((activeStage.hazards > 0 || activeStage.turgor < 85)
-        ? '<div class="fgs-row" style="margin-top:4px;"><button class="fgs-btn primary" id="fgs-cleanse-btn" style="flex:1;">🛡️ Root Root Drink &amp; Cleanse (' + (activeStage.cleanseReady ? 'READY' : 'Charge: ' + activeStage.cleanseCharge + '/2') + ')</button></div>'
-        : '');
-
-    strip.classList.add("open");
-    positionLiveStrip();
-
-    var helpBtn = document.getElementById("fgs-strip-help");
-    if (helpBtn) helpBtn.onclick = openScienceGuide;
-    strip.querySelectorAll("[data-fgs-cast]").forEach(function (btn) {
-      btn.onclick = function () {
-        if (window.FloraSkills && typeof window.FloraSkills.castFromStrip === "function") {
-          window.FloraSkills.castFromStrip(btn.getAttribute("data-fgs-cast"));
-        }
-      };
-    });
-    var exitBtn = document.getElementById("fgs-exit-stage");
-    if (exitBtn) exitBtn.onclick = function () { activeStage = null; renderLiveStrip(); };
-    var clBtn = document.getElementById("fgs-cleanse-btn");
-    if (clBtn) {
-      clBtn.disabled = !activeStage.cleanseReady;
-      clBtn.onclick = function () {
-        if (!activeStage || !activeStage.cleanseReady) return;
-        activeStage.cleanseReady = false;
-        activeStage.cleanseCharge = 0;
-        activeStage.hazards = Math.max(0, activeStage.hazards - 1);
-        var heal = (gState.dossierCompleted.dos_lavender ? 32 : 20) + (getGearModifiers().osmosisBonus || 0);
-        activeStage.turgor = Math.min(100, activeStage.turgor + heal);
-        showMiniToast("💧 Root Root Drink restored +" + heal + "% Turgor & cleansed 1 hazard!");
-        renderLiveStrip();
-      };
-    }
-  }
-
-  function findStageDef(stageId) {
-    for (var i = 0; i < CAMPAIGN_CHAPTERS.length; i++) {
-      var found = CAMPAIGN_CHAPTERS[i].stages.find(function (s) { return s.id === stageId; });
-      if (found) return found;
-    }
-    return null;
-  }
-
-  function startLiveStage(stageId, useGlucose) {
-    var def = findStageDef(stageId);
-    if (!def) return;
-    if (useGlucose) {
-      if ((gState.glucose || 0) < 1) {
-        showMiniToast("Need 1 Stored Glucose (fill your DLI bar by matching in any mode).");
-        return;
-      }
-      gState.glucose -= 1;
-      saveState();
-    }
-
-    var syn = getActiveSynergy();
-    var gear = getGearModifiers();
-    activeStage = {
-      id: def.id,
-      num: def.num,
-      name: def.name,
-      kind: def.kind,
-      goal: def.goal || 0,
-      progress: 0,
-      maxHp: def.maxHp || 0,
-      hp: def.maxHp || 0,
-      turnsLeft: def.turns + syn.extraTurns + gear.extraTurns,
-      movesTaken: 0,
-      hazard: def.hazard || "",
-      hazardEvery: def.hazardEvery || 0,
-      turgorHit: def.turgorHit || 12,
-      hazards: 0,
-      turgor: 100,
-      sunlight: useGlucose ? 50 : 0,
-      surgeTurns: 0,
-      cleanseCharge: 2,
-      cleanseReady: true,
-      blockLeft: gear.autoBlock ? 1 : 0,
-      rewardDew: def.rewardDew,
-      rewardSeeds: def.rewardSeeds,
-      rewardTrophies: def.rewardTrophies
-    };
-
-    var ov = document.getElementById("flora-rpg-overlay");
-    if (ov) ov.classList.remove("open");
-    renderLiveStrip();
-    showMiniToast("🌿 Stage " + def.num + " started!" + (useGlucose ? " (☀️ 50% Glucose Boost)" : ""));
-  }
-  function finishStageVictory() {
-    if (!activeStage) return;
-    var stars = 1;
-    if (activeStage.turgor >= 75 && activeStage.turnsLeft >= 4) stars = 3;
-    else if (activeStage.turgor >= 50 && activeStage.turnsLeft >= 2) stars = 2;
-
-    var prev = gState.stageStars[activeStage.id] || 0;
-    if (stars > prev) gState.stageStars[activeStage.id] = stars;
-    var bonusSpores = activeStage.kind === "boss" ? (3 + stars) : 1;
-    gState.spores = (gState.spores || 0) + bonusSpores;
-    saveState();
-
-    /* FB_REPEAT_SCALE_V1 */ var isRepeatClear = prev > 0; var payDew = isRepeatClear ? Math.max(25, Math.round(activeStage.rewardDew * 0.4)) : activeStage.rewardDew; var paySeeds = isRepeatClear ? Math.max(1, Math.round(activeStage.rewardSeeds * 0.5)) : activeStage.rewardSeeds; var payTrophies = isRepeatClear ? Math.max(5, Math.round(activeStage.rewardTrophies * 0.4)) : activeStage.rewardTrophies; awardRpgCurrency(payDew, paySeeds, payTrophies);
-    var rewardSummary = "+" + activeStage.rewardDew + " Dewdrops · +" + activeStage.rewardSeeds + " Seeds · +" + bonusSpores + " Spores";
-    showMiniToast("🏆 Level " + activeStage.num + " Cleared (" + stars + "★)! " + rewardSummary);
-    recordPostLevel(true, "Cleared with " + stars + " star(s)!", rewardSummary);
-    activeStage = null;
-    if (typeof renderLiveStrip === "function") renderLiveStrip();
-    if (typeof refreshModalInjection === "function") refreshModalInjection(true);
-  }
-
-
-  function applySkillEffect(eff) {
-    if (!eff) return;
-    if (!activeStage) {
-      if (eff.boardTiles > 0) {
-        showMiniToast("✨ " + eff.skillName + " altered " + eff.boardTiles + " board tiles!");
-      }
-      return;
-    }
-    var notes = [];
-    if (eff.extraTurns > 0) {
-      activeStage.turnsLeft += eff.extraTurns;
-      notes.push("+" + eff.extraTurns + " turns");
-    }
-    if (eff.cleanse > 0 && activeStage.hazards > 0) {
-      var cleared = Math.min(activeStage.hazards, eff.cleanse);
-      activeStage.hazards = Math.max(0, activeStage.hazards - cleared);
-      notes.push("cleansed " + cleared + " hazard(s)");
-    }
-    if (eff.shieldTurns > 0) {
-      activeStage.blockLeft = (activeStage.blockLeft || 0) + eff.shieldTurns;
-      notes.push("Cuticle Shield +" + eff.shieldTurns);
-    }
-    if (eff.turgorHeal > 0) {
-      activeStage.turgor = Math.min(100, activeStage.turgor + eff.turgorHeal);
-      notes.push("+" + eff.turgorHeal + "% Turgor");
-    }
-    if (eff.sunlightGain > 0) {
-      activeStage.sunlight = Math.min(100, activeStage.sunlight + eff.sunlightGain);
-      if (activeStage.sunlight >= 100) {
-        activeStage.sunlight = 0;
-        activeStage.surgeTurns = Math.max(activeStage.surgeTurns || 0, 3);
-        notes.push("Sun Burst!");
-      }
-    }
-    if (eff.vigorSurge) {
-      activeStage.surgeTurns = Math.max(activeStage.surgeTurns || 0, 3);
-      notes.push("Vigor Surge!");
-    }
-    if (eff.damage > 0 && activeStage.kind === "boss") {
-      var phys = getBouquetPhysics();
-      var gear = getGearModifiers();
-      var syn = getActiveSynergy();
-      var totalDmg = Math.round(eff.damage * (1 + phys.vigor * 0.025) * syn.dmgMult * gear.dmgMult);
-      activeStage.hp = Math.max(0, activeStage.hp - totalDmg);
-      notes.push(totalDmg + " dmg");
-      if (activeStage.hp <= 0) {
-        finishStageVictory();
-        return;
-      }
-    }
-    if (eff.boardTiles > 0) {
-      notes.push(eff.boardTiles + " tiles");
-    }
-    showMiniToast("⚡ " + eff.skillName + (notes.length ? ": " + notes.join(" · ") : "!"));
-    renderLiveStrip();
-  }
-
-  function onBoardMatch(detail) {
-    var qty = Math.max(1, Number(detail && detail.count) || 3);
-    var phys = getBouquetPhysics();
-    var gear = getGearModifiers();
-
-    if (window.FloraClades && typeof window.FloraClades.recordSpeciesMatches === "function") {
-      window.FloraClades.recordSpeciesMatches(detail);
-    }
-
-    // 1. Always bank Daily Light Integral (DLI) photons in ANY mode (Blitz, Zen, Campaign)
-    var dliGain = Math.max(2, Math.round(qty * (1 + phys.tropism * 0.015) * gear.parMult * (gear.dliMult || 1.0)));
-    gState.dliPhotons = (gState.dliPhotons || 0) + dliGain;
-    if (gState.dliPhotons >= gState.dliGoal) {
-      gState.dliPhotons = gState.dliPhotons - gState.dliGoal;
-      gState.glucose = (gState.glucose || 0) + 1;
-      gState.dliGoal = Math.min(200, gState.dliGoal + 10);
-      showMiniToast("☀️ Daily Light Integral reached! Synthesized +1 Stored Glucose.");
-    }
-    saveState();
-
-    // 2. Update Live Campaign Stage (Turgor + Sunlight + Power)
-    if (activeStage) {
-      activeStage.movesTaken += 1;
-      activeStage.turnsLeft -= 1;
-      if (!activeStage.cleanseReady) {
-        activeStage.cleanseCharge += 1;
-        if (activeStage.cleanseCharge >= 2) activeStage.cleanseReady = true;
-      }
-
-      var shadeMult = (activeStage.hazard === "Leaf Shade" && activeStage.hazards > 0) ? 0.65 : 1.0;
-      var parGain = Math.round(qty * 5 * (1 + phys.tropism * 0.02) * gear.parMult * shadeMult);
-      if (activeStage.surgeTurns > 0) {
-        activeStage.surgeTurns -= 1;
-      } else {
-        activeStage.sunlight = Math.min(100, activeStage.sunlight + parGain);
-        if (activeStage.sunlight >= 100) {
-          activeStage.sunlight = 0;
-          activeStage.surgeTurns = 3;
-          showMiniToast("☀️ Sun Burst! +25% Power for 3 turns!");
-        }
-      }
-
-      if (activeStage.kind === "harvest") {
-        activeStage.progress += qty;
-        if (activeStage.progress >= activeStage.goal) {
-          finishStageVictory();
-        } else if (activeStage.turnsLeft <= 0) {
-          showMiniToast("🍂 Out of turns on Stage " + activeStage.num + " — tweak your Bouquet & retry!");
-          activeStage = null;
-          renderLiveStrip();
-        } else {
-          renderLiveStrip();
-        }
-      } else {
-        var syn = getActiveSynergy();
-        var wiltMult = activeStage.turgor < 50 ? 0.80 : 1.0;
-        var surgeMult = activeStage.surgeTurns > 0 ? 1.25 : 1.0;
-        var vigorScale = 1 + (phys.vigor * 0.025);
-        var dmg = Math.max(10, Math.round(qty * 9 * vigorScale * syn.dmgMult * gear.dmgMult * wiltMult * surgeMult));
-        activeStage.hp = Math.max(0, activeStage.hp - dmg);
-
-        if (activeStage.hp <= 0) {
-          finishStageVictory();
-        } else {
-          if (activeStage.hazardEvery > 0 && activeStage.movesTaken % activeStage.hazardEvery === 0) {
-            if (activeStage.blockLeft > 0) {
-              activeStage.blockLeft -= 1;
-              showMiniToast("🛡️ Calcareous Limestone blocked " + activeStage.hazard + "!");
-            } else if ((gear.hazardIntercept || 0) > 0 && Math.random() < gear.hazardIntercept) {
-              activeStage.sunlight = Math.min(100, activeStage.sunlight + 12);
-              showMiniToast("🕸️ Mycorrhizal Distress Signal absorbed " + activeStage.hazard + " (+12% Sunlight)!");
-            } else {
-              activeStage.hazards = Math.min(3, activeStage.hazards + 1);
-            }
-          }
-          if (activeStage.hazards > 0) {
-            var hardinessMit = Math.min(0.50, phys.hardiness * 0.015) + (gear.turgorDef - 1);
-            var loss = Math.max(4, Math.round(activeStage.turgorHit * activeStage.hazards * (1 - hardinessMit) * 0.65));
-            activeStage.turgor = Math.max(0, activeStage.turgor - loss);
-          }
-
-          if (activeStage.turgor <= 0) {
-            showMiniToast("🥀 Turgor collapsed (Wilting Collapse)! Bring higher Hardiness or cleanse earlier.");
-            activeStage = null;
-            renderLiveStrip();
-          } else if (activeStage.turnsLeft <= 0) {
-            showMiniToast("🍂 " + activeStage.name + " endured! Pre-charge Sunlight with Glucose or upgrade Gear.");
-            activeStage = null;
-            renderLiveStrip();
-          } else {
-            renderLiveStrip();
-          }
-        }
-      }
-    }
-
-    // 3. Update Pinned Dossier Monograph
-    if (gState.pinnedDossier && !gState.dossierCompleted[gState.pinnedDossier]) {
-      var task = DOSSIER_TASKS.find(function (t) { return t.id === gState.pinnedDossier; });
-      if (task) {
-        gState.dossierMatches[task.id] = (gState.dossierMatches[task.id] || 0) + qty;
-        if (gState.dossierMatches[task.id] >= task.target) {
-          gState.dossierCompleted[task.id] = true;
-          awardRpgCurrency(task.rewardDew, task.rewardSeeds, 30);
-          showMiniToast("📖 Monograph Complete: " + task.title + " (" + task.passive + ")");
-        }
-        saveState();
-      }
-    }
-  }
-
-  function buildBouquetStudioCard() {
-    var syn = getActiveSynergy();
-    var phys = getBouquetPhysics();
-    var st = getRpgState();
-    var dew = st ? (st.dewdrops || 0) : 0;
-    var seeds = getPlayerSeeds();
-    var dliPct = Math.min(100, Math.round((gState.dliPhotons / gState.dliGoal) * 100));
-
-    var box = document.createElement("div");
-    box.className = "fgs-box";
-    box.id = "fgs-bouquet-studio";
-
-    var gearHtml = ["pot", "soil", "totem"].map(function (slot) {
-      var titleMap = { pot: "🪴 Planter Pot", soil: "🪨 Potting Soil", totem: "🐝 Garden Helpers" };
-      var items = GEAR_CATALOG[slot].map(function (item) {
-        var owned = gState.unlockedGear.indexOf(item.id) !== -1;
-        var eq = gState.equippedGear[slot] === item.id;
-        var cls = eq ? "fgs-btn active" : (owned ? "fgs-btn" : "fgs-btn gold");
-        var costTxt = item.costSeeds > 0 ? (item.costDew + "💧 " + item.costSeeds + "🌱") : (item.costDew + "💧");
-        var txt = eq ? ("✓ " + item.name) : (owned ? item.name : (item.name + " (" + costTxt + ")"));
-        return '<button class="' + cls + '" data-fgs-gear="' + slot + ':' + item.id + '" title="' + item.desc + '">' + txt + '</button>';
-      }).join("");
-      var curItem = GEAR_CATALOG[slot].find(function (x) { return x.id === gState.equippedGear[slot]; });
-      return '<div style="margin-top:8px;">' +
-        '<div style="font-size:11px;font-weight:700;color:#bbf7d0;">' + titleMap[slot] + ' — <span style="font-weight:400;color:#cbd5e1;">' + (curItem ? curItem.desc : '') + '</span></div>' +
-        '<div class="fgs-row">' + items + '</div>' +
-        '</div>';
-    }).join("");
-
-    box.innerHTML =
-      '<div class="fgs-title">' +
-      '  <span>✨ Bouquet Studio</span>' +
-      '  <div style="display:flex;gap:5px;align-items:center;"><span class="fgs-pill">' + syn.name + '</span><button class="fgs-btn" id="fgs-open-guide">? Science</button></div>' +
-      '</div>' +
-      '<div class="fgs-help">' + syn.desc + '</div>' +
-      (window.FloraClades ? (function () {
-        var cs = window.FloraClades.getActiveCladeSummary(st && st.bouquet ? st.bouquet : []);
-        return '<div class="fgs-stage" style="margin-top:0;margin-bottom:6px;border-color:#4ade80;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#86efac;">' +
-          '<span>🧬 Taxonomic Clade: ' + cs.badge + '</span>' +
-          '<span>🏛️ ' + cs.pressedCount + ' Vouchers</span></div>' +
-          '<div style="font-size:10px;color:#cbd5e1;margin-top:2px;">' + cs.desc + '</div></div>';
-      })() : '') +
-      '<div class="fgs-stat-row">' +
-      '  <div class="fgs-stat"><div class="fgs-stat-val">⚡ ' + phys.vigor + '</div><div class="fgs-stat-lbl">VIGOR (Power)</div></div>' +
-      '  <div class="fgs-stat"><div class="fgs-stat-val">🛡️ ' + phys.hardiness + '</div><div class="fgs-stat-lbl">HARDINESS (Def)</div></div>' +
-      '  <div class="fgs-stat"><div class="fgs-stat-val">☀️ ' + phys.tropism + '</div><div class="fgs-stat-lbl">TROPISM (Agility)</div></div>' +
-      '</div>' +
-      '<div class="fgs-stage" style="margin-top:4px;margin-bottom:8px;">' +
-      '  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">' +
-      '    <span>🌤️ Daily Sunlight: ' + gState.dliPhotons + ' / ' + gState.dliGoal + ' mol</span>' +
-      '    <span style="color:#fde047;">🧪 Glucose: ' + gState.glucose + ' · 🍄 Spores: ' + gState.spores + '</span>' +
-      '  </div>' +
-      '  <div class="fgs-bar-bg"><div class="fgs-bar-par" style="width:' + dliPct + '%;"></div></div>' +
-      '  <div style="font-size:10px;color:#cbd5e1;">Every match in Blitz, Zen, or Campaign banks photons to synthesize Stored Glucose.</div>' +
-      '</div>' +
-      '<div style="font-size:11px;font-weight:700;color:#fef08a;">Quick Auto-Build <span style="font-weight:400;color:#cbd5e1;">(1-tap setup for any player)</span></div>' +
-      '<div class="fgs-row" style="margin-bottom:8px;">' +
-      '  <button class="fgs-btn primary" id="fgs-auto-boss">⚔️ Auto-Build: Bosses</button>' +
-      '  <button class="fgs-btn primary" id="fgs-auto-ops">🌿 Auto-Build: Errands &amp; Sun</button>' +
-      '</div>' +
-
-      gearHtml;
-
-    var guideBtn = box.querySelector("#fgs-open-guide");
-    if (guideBtn) guideBtn.onclick = openScienceGuide;
-
-    function applyAutoLoadout(bouquetIds, gearObj, corridorId, toastMsg) {
-      var cur = getRpgState();
-      if (!cur) return;
-      var validIds = getRpgFlowers().map(function (f) { return f.id; });
-      var cleaned = (bouquetIds || []).filter(function (fid) { return validIds.indexOf(fid) !== -1; }).slice(0, 5);
-      if (cleaned.length > 0) {
-        if (!Array.isArray(cur.bouquet)) cur.bouquet = [];
-        cur.bouquet.splice(0, cur.bouquet.length);
-        cleaned.forEach(function (fid) { cur.bouquet.push(fid); });
-        try { localStorage.setItem("flora_blitz_rpg_v1", JSON.stringify(cur)); } catch (e) {}
-      }
-      if (gearObj) {
-        ["pot", "soil", "totem"].forEach(function (slot) {
-          if (gearObj[slot] && gState.unlockedGear.indexOf(gearObj[slot]) !== -1) {
-            gState.equippedGear[slot] = gearObj[slot];
-          }
-        });
-      }
-      if (corridorId && window.FloraPollination && typeof window.FloraPollination.setCorridorSilent === "function") {
-        window.FloraPollination.setCorridorSilent(corridorId);
-      }
-      saveState();
-      if (window.FloraRPG && typeof window.FloraRPG.open === "function") window.FloraRPG.open();
-      refreshModalInjection(true);
-      if (toastMsg) showMiniToast(toastMsg);
-    }
-
-    function pickBestUnlocked(slot, order) {
-      for (var i = 0; i < order.length; i++) {
-        if (gState.unlockedGear.indexOf(order[i]) !== -1) return order[i];
-      }
-      return gState.equippedGear[slot];
-    }
-
-    var autoBossBtn = box.querySelector("#fgs-auto-boss");
-    if (autoBossBtn) {
-      autoBossBtn.onclick = function () {
-        var ranked = getRpgFlowers().slice().sort(function (a, b) {
-          var pa = SPECIES_PHYSICS[a.id] || { vigor: 4, hardiness: 4 };
-          var pb = SPECIES_PHYSICS[b.id] || { vigor: 4, hardiness: 4 };
-          return (pb.vigor * 1.4 + pb.hardiness) - (pa.vigor * 1.4 + pa.hardiness);
-        }).slice(0, 5).map(function (f) { return f.id; });
-        var gearPick = {
-          pot: pickBestUnlocked("pot", ["pot_porcelain", "pot_stoneware", "pot_clay"]),
-          soil: pickBestUnlocked("soil", ["soil_andisol", "soil_limestone", "soil_garden"]),
-          totem: pickBestUnlocked("totem", ["totem_sphinx", "totem_bee", "totem_none"])
-        };
-        applyAutoLoadout(ranked, gearPick, "melittophily", "Auto-Built Boss Loadout (Max Power & Toughness)!");
-      };
-    }
-
-    var autoOpsBtn = box.querySelector("#fgs-auto-ops");
-    if (autoOpsBtn) {
-      autoOpsBtn.onclick = function () {
-        var ranked = getRpgFlowers().slice().sort(function (a, b) {
-          var pa = SPECIES_PHYSICS[a.id] || { tropism: 4 };
-          var pb = SPECIES_PHYSICS[b.id] || { tropism: 4 };
-          return pb.tropism - pa.tropism;
-        }).slice(0, 5).map(function (f) { return f.id; });
-        var gearPick = {
-          pot: pickBestUnlocked("pot", ["pot_porcelain", "pot_stoneware", "pot_clay"]),
-          soil: pickBestUnlocked("soil", ["soil_bark", "soil_andisol", "soil_garden"]),
-          totem: pickBestUnlocked("totem", ["totem_bee", "totem_sphinx", "totem_none"])
-        };
-        applyAutoLoadout(ranked, gearPick, "sphingophily", "Auto-Built Errands & Sun Loadout!");
-      };
-    }
-    box.querySelectorAll("[data-fgs-gear]").forEach(function (btn) {
-      btn.onclick = function () {
-        var parts = btn.getAttribute("data-fgs-gear").split(":");
-        var slot = parts[0], gid = parts[1];
-        var item = GEAR_CATALOG[slot].find(function (x) { return x.id === gid; });
-        if (!item) return;
-        if (gState.unlockedGear.indexOf(gid) === -1) {
-          if (dew < item.costDew || seeds < item.costSeeds) {
-            showMiniToast("Need " + item.costDew + " 💧 & " + item.costSeeds + " 🌱 for " + item.name + ".");
-            return;
-          }
-          awardRpgCurrency(-item.costDew, -item.costSeeds, 0);
-          gState.unlockedGear.push(gid);
-        }
-        gState.equippedGear[slot] = gid;
-        saveState();
-        showMiniToast("Equipped " + item.name + "!");
-        refreshModalInjection(true);
-      };
-    });
-
-    return box;
-  }
-
-  function buildCampaignBoardCard() {
-    var totalStars = getTotalStars();
-    var box = document.createElement("div");
-    box.className = "fgs-box";
-    box.id = "fgs-campaign-live";
-
-    var chaptersHtml = CAMPAIGN_CHAPTERS.map(function (ch) {
-      var locked = totalStars < ch.reqStars;
-      var header = '<div style="margin-top:8px;font-size:12px;font-weight:800;color:' + (locked ? '#94a3b8' : '#86efac') + ';">' +
-        ch.title + (locked ? (' 🔒 (Requires ' + ch.reqStars + '★ — You have ' + totalStars + '★)') : '') + '</div>';
-
-      if (locked) return header;
-
-      var stagesHtml = ch.stages.map(function (stg) {
-        var stars = gState.stageStars[stg.id] || 0;
-        var starStr = stars > 0 ? ("★".repeat(stars) + "☆".repeat(3 - stars)) : "☆☆☆";
-        return '<div class="fgs-stage">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
-          '  <strong style="font-size:12px;">Stage ' + stg.num + ': ' + stg.name + ' <span style="color:#fde047;">' + starStr + '</span></strong>' +
-                    '  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">' +
-          (stg.kind === "boss" && (gState.glucose || 0) > 0
-            ? '<label class="fgs-check-row" title="Stored plant sugar energy: starts with +50% Sun Power"><input type="checkbox" data-fgs-glu-check="' + stg.id + '" /> Use 1 Glucose (+50% Sun)</label>'
-            : '') +
-          '    <button class="fgs-btn primary" data-fgs-play="' + stg.id + '">▶ Play</button>' +
-          '  </div>' +
-          '</div>' +
-          '<div style="font-size:11px;color:#cbd5e1;margin-top:3px;">' + stg.blurb + '</div>' +
-          '<div style="font-size:10px;color:#fde047;margin-top:2px;">Reward: +' + stg.rewardDew + ' 💧 · +' + stg.rewardSeeds + ' 🌱 · +' + stg.rewardTrophies + ' 🏆</div>' +
-          '</div>';
-      }).join("");
-
-      return header + stagesHtml;
-    }).join("");
-
-    box.innerHTML =
-      '<div class="fgs-title"><span>⚔️ Ecological Campaign</span><span class="fgs-pill">★ ' + totalStars + ' Stars · 🧪 ' + gState.glucose + ' Glucose</span></div>' +
-      '<div class="fgs-help">Play directly on the 8x8 board. Keep 💧 Turgor high (≥75%) and finish with spare turns to earn 3★ and unlock Chapter 2!</div>' +
-      chaptersHtml;
-
-          box.querySelectorAll("[data-fgs-play]").forEach(function (btn) {
-        btn.onclick = function () {
-          var sid = btn.getAttribute("data-fgs-play");
-          var chk = box.querySelector('[data-fgs-glu-check="' + sid + '"]');
-          var useGlu = !!(chk && chk.checked);
-          highlightedStageId = sid;
-          postLevelSummary = null;
-          startLiveStage(sid, useGlu);
-        };
-      });
-
-      if (postLevelSummary) {
-        var s = postLevelSummary;
-        var nextLabel = s.nextStageId
-          ? ("Continue (Level " + s.nextStageNum + ")")
-          : "Continue (Level List)";
-        var postCard = document.createElement("div");
-        postCard.className = "fgs-stage fgs-stage-hi";
-        postCard.id = "fgs-post-level-card";
-        postCard.innerHTML =
-          '<h3 class="fgs-h3">' + (s.won ? "🏆 Level " + s.num + " Complete!" : "🍂 Level " + s.num + " Ended") + '</h3>' +
-          '<div class="fgs-sub">' + s.name + ' · ' + s.reason + '</div>' +
-          (s.rewards ? '<div style="font-size:11.5px;color:#86efac;margin:4px 0;">' + s.rewards + '</div>' : '') +
-          renderIgnoreTipBlock(
-            "xp_vs_push",
-            "Repeat Level vs. Continue (Pushing Forward)",
-            "Repeating a level keeps the same difficulty to earn flower XP and resources safely. Continuing highlights the next level so you can check your team and Glucose box before pushing into tougher levels."
-          ) +
-          renderIgnoreTipBlock(
-            "glucose_plain",
-            "What Glucose Does",
-            "Glucose is your plant's stored sugar energy. Checking \"Use 1 Glucose\" on a boss level starts you with extra Sun Power so your plant skills charge faster."
-          ) +
-          '<div class="fgs-row" style="margin-top:6px;">' +
-          '  <button class="fgs-btn ' + (s.won ? "" : "primary") + '" id="fgs-repeat-level-btn" style="flex:1;">↻ Repeat Level</button>' +
-          '  <button class="fgs-btn ' + (s.won ? "primary" : "gold") + '" id="fgs-continue-level-btn" style="flex:1;">' + nextLabel + '</button>' +
-          '</div>';
-
-        var repBtn = postCard.querySelector("#fgs-repeat-level-btn");
-        if (repBtn) {
-          repBtn.onclick = function () {
-            var replayId = s.stageId;
-            postLevelSummary = null;
-            highlightedStageId = replayId;
-            startLiveStage(replayId, false);
-          };
-        }
-        var contBtn = postCard.querySelector("#fgs-continue-level-btn");
-        if (contBtn) {
-          contBtn.onclick = function () {
-            var targetNext = s.nextStageId || s.stageId;
-            postLevelSummary = null;
-            highlightedStageId = targetNext;
-            if (typeof refreshModalInjection === "function") refreshModalInjection(true);
-            var hiEl = document.querySelector(".fgs-stage-hi");
-            if (hiEl && hiEl.scrollIntoView) hiEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          };
-        }
-        postCard.querySelectorAll("[data-fgs-ignore-tip]").forEach(function (cb) {
-          cb.onchange = function () {
-            if (cb.checked) {
-              setTipIgnored(cb.getAttribute("data-fgs-ignore-tip"), true);
-              if (typeof refreshModalInjection === "function") refreshModalInjection(true);
-            }
-          };
-        });
-        box.insertBefore(postCard, box.firstChild);
-      }
-
-    return box;
-  }
-
-  function buildSmartOpsCard() {
-    var box = document.createElement("div");
-    box.className = "fgs-box";
-    box.id = "fgs-smart-ops";
-    var now = Date.now();
-    var flowers = getRpgFlowers();
-    var syn = getActiveSynergy();
-    var gear = getGearModifiers();
-    var totalMult = syn.opMult * gear.opMult;
-
-    var reportHtml = gState.lastOpReport ? ('<div class="fgs-report">📬 Field Report: ' + gState.lastOpReport + '</div>') : '';
-
-    var opsHtml = SMART_OPS.map(function (op) {
-      var active = gState.smartOps[op.id];
-      var rank = gState.opRanks[op.id] || 1;
-      var estDew = Math.round(op.baseDew * 1.5 * (1 + (rank - 1) * 0.15) * totalMult);
-      var estSpores = Math.round(op.baseSpores * (1 + (rank - 1) * 0.2));
-      var rightBtn = "";
-
-      if (!active) {
-        var matchFlower = flowers.find(function (f) { return String(f.role || "").toLowerCase() === op.role; });
-        var label = matchFlower ? ("Send " + matchFlower.name + " (+50%)") : "Dispatch";
-        rightBtn = '<button class="fgs-btn primary" data-fgs-op-start="' + op.id + '">' + label + '</button>';
-      } else {
-        var remSec = Math.max(0, Math.ceil((active.endAt - now) / 1000));
-        if (remSec <= 0) {
-          rightBtn = '<button class="fgs-btn gold" data-fgs-op-claim="' + op.id + '">🎁 Claim</button>';
-        } else {
-          var hrs = Math.floor(remSec / 3600);
-          var mins = Math.floor((remSec % 3600) / 60);
-          var secs = remSec % 60;
-          var tStr = hrs > 0 ? (hrs + "h " + mins + "m") : (mins + "m " + (secs < 10 ? "0" : "") + secs + "s");
-          rightBtn = '<span class="fgs-pill">⏳ ' + tStr + '</span>';
-        }
-      }
-
-      return '<div class="fgs-stage">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-        '  <strong style="font-size:12px;">' + op.name + ' <span style="color:#86efac;">(Rank ' + rank + '/10)</span></strong>' +
-        '  ' + rightBtn +
-        '</div>' +
-        '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">' + op.blurb + '</div>' +
-        '<div style="font-size:10px;color:#fde047;margin-top:2px;">Role: ' + op.role.toUpperCase() + ' · Yield: ~' + estDew + ' 💧 · +' + estSpores + ' 🍄 Spores</div>' +
-        '</div>';
-    }).join("");
-
-    box.innerHTML =
-      '<div class="fgs-title"><span>🌿 Horticultural Ops</span><span class="fgs-pill">🍄 ' + gState.spores + ' Spores · x' + totalMult.toFixed(2) + '</span></div>' +
-      '<div class="fgs-help">Real-time propagation, mycorrhizal inoculation, and cold stratification cycles. Spores will power your Mycorrhizal Network!</div>' +
-      reportHtml +
-      opsHtml;
-
-    box.querySelectorAll("[data-fgs-op-start]").forEach(function (btn) {
-      btn.onclick = function () {
-        var opId = btn.getAttribute("data-fgs-op-start");
-        var op = SMART_OPS.find(function (x) { return x.id === opId; });
-        if (!op) return;
-        var rank = gState.opRanks[opId] || 1;
-        var payout = Math.round(op.baseDew * 1.5 * (1 + (rank - 1) * 0.15) * totalMult);
-        var spores = Math.round(op.baseSpores * (1 + (rank - 1) * 0.2));
-        gState.smartOps[opId] = { endAt: Date.now() + op.durationSec * 1000, payoutDew: payout, payoutSpores: spores };
-        saveState();
-        showMiniToast("🌿 Started " + op.name + "!");
-        refreshModalInjection(true);
-      };
-    });
-
-    box.querySelectorAll("[data-fgs-op-claim]").forEach(function (btn) {
-      btn.onclick = function () {
-        var opId = btn.getAttribute("data-fgs-op-claim");
-        var op = SMART_OPS.find(function (x) { return x.id === opId; });
-        var active = gState.smartOps[opId];
-        if (!op || !active) return;
-        awardRpgCurrency(active.payoutDew, 3, 12);
-        gState.spores = (gState.spores || 0) + (active.payoutSpores || op.baseSpores);
-        gState.opRanks[opId] = Math.min(10, (gState.opRanks[opId] || 1) + 1);
-        gState.lastOpReport = op.vignette + " (+" + active.payoutDew + " 💧, +" + (active.payoutSpores || op.baseSpores) + " 🍄)";
-        delete gState.smartOps[opId];
-        saveState();
-        showMiniToast("🎁 Claimed +" + active.payoutDew + " 💧 & +" + (active.payoutSpores || op.baseSpores) + " Spores!");
-        refreshModalInjection(true);
-      };
-    });
-
-    return box;
-  }
-
-  function buildDossierTasksCard() {
-    var box = document.createElement("div");
-    box.className = "fgs-box";
-    box.id = "fgs-dossier-tasks";
-
-    var rowsHtml = DOSSIER_TASKS.map(function (t) {
-      var done = !!gState.dossierCompleted[t.id];
-      var pinned = gState.pinnedDossier === t.id;
-      var prog = Math.min(t.target, gState.dossierMatches[t.id] || 0);
-      var pct = Math.round((prog / t.target) * 100);
-      var btnHtml = done
-        ? '<span class="fgs-pill">🏅 Passive Active</span>'
-        : (pinned
-          ? '<span class="fgs-pill">📌 Tracking Live</span>'
-          : '<button class="fgs-btn" data-fgs-pin="' + t.id + '">📌 Pin</button>');
-
-      return '<div class="fgs-stage">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-        '  <strong style="font-size:12px;">' + t.title + '</strong>' +
-        '  ' + btnHtml +
-        '</div>' +
-        '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Field Count: ' + prog + '/' + t.target + ' blossoms · Unlocks: <strong style="color:#fde047;">' + t.passive + '</strong></div>' +
-        '<div style="font-size:10px;color:#94a3b8;font-style:italic;margin-top:2px;">' + t.note + '</div>' +
-        '<div class="fgs-bar-bg"><div class="fgs-bar-fill" style="width:' + pct + '%;"></div></div>' +
-        '</div>';
-    }).join("");
-
-    box.innerHTML =
-      '<div class="fgs-title"><span>📖 Botanical Field Monographs</span></div>' +
-      '<div class="fgs-help">Pin a Monograph below. Every real match on the 8x8 board advances your field study toward permanent scientific passives.</div>' +
-      rowsHtml;
-
-    box.querySelectorAll("[data-fgs-pin]").forEach(function (btn) {
-      btn.onclick = function () {
-        gState.pinnedDossier = btn.getAttribute("data-fgs-pin");
-        saveState();
-        showMiniToast("📌 Pinned Field Monograph!");
-        refreshModalInjection(true);
-      };
-    });
-
-    return box;
-  }
-
-  function refreshModalInjection(forceRebuild) {
-    var body = document.getElementById("flora-rpg-body");
-    if (!body) return;
-    var activeTabBtn = document.querySelector(".frpg-tab.active");
-    if (!activeTabBtn) return;
-    var tabName = (activeTabBtn.textContent || "").trim().toLowerCase();
-
-    var wantedId = "";
-    var tabKey = (activeTabBtn && activeTabBtn.getAttribute("data-tab") ? activeTabBtn.getAttribute("data-tab").toLowerCase() : tabName); if (tabKey.indexOf("bouquet") !== -1) wantedId = "fgs-bouquet-studio";
-    else if (tabKey.indexOf("campaign") !== -1) wantedId = "fgs-campaign-live";
-    else if (tabKey.indexOf("ops") !== -1 || tabKey.indexOf("errand") !== -1) wantedId = "fgs-smart-ops";
-    else if (tabKey.indexOf("dossier") !== -1 || tabKey.indexOf("stor") !== -1) wantedId = "fgs-dossier-tasks";
-
-    if (!forceRebuild && wantedId && document.getElementById(wantedId)) return;
-
-    if (bodyObserver) {
-      bodyObserver.disconnect();
-      bodyObserver.takeRecords();
-    }
-
-    try {
-      ["fgs-bouquet-studio", "fgs-pollinator-corridor", "fgs-campaign-live", "fgs-seed-vault", "fgs-smart-ops", "fgs-dossier-tasks", "fgs-voucher-cabinet", "fgs-myco-network"].forEach(function (id) {
-        var old = document.getElementById(id);
-        if (old) old.remove();
-      });
-
-      if (wantedId === "fgs-bouquet-studio") {
-        if (window.FloraPollination && typeof window.FloraPollination.buildCorridorCard === "function") {
-          var stB = getRpgState();
-          body.insertBefore(window.FloraPollination.buildCorridorCard(stB && stB.bouquet ? stB.bouquet : [], function (msg) {
-            if (msg) showMiniToast(msg);
-            refreshModalInjection(true);
-          }), body.firstChild);
-        }
-        body.insertBefore(buildBouquetStudioCard(), body.firstChild);
-      }
-      else if (wantedId === "fgs-campaign-live") {
-        if (window.FloraPollination && typeof window.FloraPollination.buildSeedVaultCard === "function") {
-          body.insertBefore(window.FloraPollination.buildSeedVaultCard(function (msg) {
-            if (msg) showMiniToast(msg);
-            refreshModalInjection(true);
-          }), body.firstChild);
-        }
-        body.insertBefore(buildCampaignBoardCard(), body.firstChild);
-      }
-      else if (wantedId === "fgs-smart-ops") {
-        if (window.FloraMycorrhiza && typeof window.FloraMycorrhiza.buildNetworkCard === "function") {
-          body.insertBefore(window.FloraMycorrhiza.buildNetworkCard(function (node, msg) {
-            if (msg) showMiniToast(msg);
-            refreshModalInjection(true);
-          }), body.firstChild);
-        }
-        body.insertBefore(buildSmartOpsCard(), body.firstChild);
-      }
-      else if (wantedId === "fgs-dossier-tasks") {
-        if (window.FloraClades && typeof window.FloraClades.buildVoucherCabinetCard === "function") {
-          body.insertBefore(window.FloraClades.buildVoucherCabinetCard(function (entry) {
-            showMiniToast("🏛️ Pressed Voucher: " + entry.name + " (" + entry.family + ")!");
-            refreshModalInjection(true);
-          }), body.firstChild);
-        }
-        body.insertBefore(buildDossierTasksCard(), body.firstChild);
-      }
-    } finally {
-      if (bodyObserver && body) bodyObserver.observe(body, { childList: true });
-    }
-  }
-
-  function boot() {
-    injectStyles();
-    window.addEventListener("flora:match", function (e) {
-      onBoardMatch(e && e.detail ? e.detail : {});
-    });
-
-    var attachObs = function () {
-      var body = document.getElementById("flora-rpg-body");
-      if (!body) {
-        setTimeout(attachObs, 250);
-        return;
-      }
-      bodyObserver = new MutationObserver(function () {
-        refreshModalInjection(false);
-      });
-      bodyObserver.observe(body, { childList: true });
-      refreshModalInjection(true);
-    };
-    attachObs();
-
-    setInterval(function () {
-      var ov = document.getElementById("flora-rpg-overlay");
-      var activeTabBtn = document.querySelector(".frpg-tab.active");
-      if (ov && ov.classList.contains("open") && activeTabBtn && ((activeTabBtn.getAttribute("data-tab") || "").toLowerCase() === "ops")) {
-        refreshModalInjection(true);
-      }
-    }, 1000);
-  }
-
-  window.FloraGardenSuite = {
-    startLiveStage: startLiveStage,
-    applySkillEffect: applySkillEffect,
-    openScienceGuide: openScienceGuide,
-    getBouquetPhysics: getBouquetPhysics,
-    getState: function () { return gState; },
-    SPECIES_PHYSICS: SPECIES_PHYSICS
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
-})();
-</script>
+  <!-- Cozy cleanup (Dec 2026): three battle-mode modules were removed here:
+       flora-mycorrhiza.js   (fungal "network" upgrades: +% Power, boss hazard absorb)
+       flora-pollination.js  (pollinator bonuses: +% Power, +% Boss Power, seed vault)
+       flora-garden-suite.js (10+ campaign stages with Pest bosses, HP, Turgor and
+                              Sunlight bars, gear and Bouquet loadouts, timed errands,
+                              plus the "Daily Light Integral ... Stored Glucose" pop-up
+                              you got while matching).
+       None of their tabs existed anymore. Two bits were still visible and have
+       a new home: the Herbarium cabinet in the Stories tab (now set up by
+       flora-clades.js itself) and the card styles the Events tab uses (now in
+       flora-rpg.js). -->
   <script>/* inlined: flora-fullscreen.js */
 (function () {
 
@@ -8533,7 +6626,7 @@
 
             featured: "Alpine Edelweiss & Holly",
 
-            desc: "Warm up the glasshouse with winter blooms, glowing hearth lights, and festive Errand yields."
+            desc: "Warm up the glasshouse with winter blooms, glowing hearth lights, and festive garden visitors."
 
         },
 
@@ -8551,7 +6644,7 @@
 
             tag: "Botany Spotlight",
 
-            bonusText: "+25% Match Dewdrops on Frost & Alpine Runs",
+            bonusText: "+25% Match Dewdrops all week",
 
             dewBonusPct: 25,
 
@@ -8875,11 +6968,12 @@
 
 
 
-        var html = '<div class="fgs-card" style="border-color:rgba(250,204,21,0.45);">' +
+        // Cozy cleanup: text colours changed from pale grey/yellow to garden brown/gold.
+        var html = '<div class="fgs-card" style="border-color:#e9b949;">' +
 
             '<div class="fgs-title"><span>\uD83D\uDCC5 Live Garden Calendar</span><span class="fgs-pill">' + today + '</span></div>' +
 
-            '<div style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">Seasonal events and weekend traditions activate automatically by calendar date. Active Match Bonus: <strong>+' + totalBonus + '% Dewdrops</strong>.</div>' +
+            '<div style="font-size:12px;color:#6b5640;margin-bottom:8px;">Seasonal events and weekend traditions activate automatically by calendar date. Active Match Bonus: <strong>+' + totalBonus + '% Dewdrops</strong>.</div>' +
 
             '<button class="fgs-btn ' + (giftClaimed ? "" : "primary") + '" id="fev-claim-daily" ' + (giftClaimed ? "disabled" : "") + '>' +
 
@@ -8893,7 +6987,7 @@
 
         if (active.length === 0) {
 
-            html += '<div style="font-size:12px;color:#94a3b8;">Quiet garden day—next seasonal event is right around the corner!</div>';
+            html += '<div style="font-size:12px;color:#8a7358;">Quiet garden day—next seasonal event is right around the corner!</div>';
 
         } else {
 
@@ -8905,11 +6999,11 @@
 
                     '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + ev.icon + ' ' + ev.title + '</strong><span class="fgs-pill">' + rem + '</span></div>' +
 
-                    '<div style="font-size:11.5px;color:#fef08a;font-weight:700;">' + ev.bonusText + '</div>' +
+                    '<div style="font-size:11.5px;color:#a8741a;font-weight:700;">' + ev.bonusText + '</div>' +
 
-                    '<div style="font-size:11.5px;color:#cbd5e1;">' + ev.desc + '</div>' +
+                    '<div style="font-size:11.5px;color:#6b5640;">' + ev.desc + '</div>' +
 
-                    '<div style="font-size:10.5px;color:#94a3b8;">Featured: ' + ev.featured + '</div>' +
+                    '<div style="font-size:10.5px;color:#8a7358;">Featured: ' + ev.featured + '</div>' +
 
                     '</div>';
 
@@ -8929,7 +7023,7 @@
 
                 '<div><div style="font-weight:800;font-size:12.5px;">' + ev.icon + ' ' + ev.title + '</div>' +
 
-                '<div style="font-size:11px;color:#cbd5e1;">' + ev.bonusText + '</div></div>' +
+                '<div style="font-size:11px;color:#6b5640;">' + ev.bonusText + '</div></div>' +
 
                 '<span class="fgs-pill" style="white-space:nowrap;">' + ev.start + '</span>' +
 
