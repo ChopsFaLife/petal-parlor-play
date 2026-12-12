@@ -4685,62 +4685,73 @@
       ".cg-sign-top strong{font:800 15px Georgia,serif;color:#4a3a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
       ".cg-sign-top span{font-size:11px;color:#8a7358;font-weight:700;white-space:nowrap;}",
       ".cg-sign-sub{font-size:11px;color:#8a7358;}",
-      // ---- The garden picture ----
-      ".cg-scene{position:relative;border-radius:20px;overflow:hidden;border:2px solid #d9c49a;background:#9cc97a;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);}",
-      ".cg-sky{position:relative;height:78px;background:linear-gradient(#bfe3f5,#e8f6fd);overflow:hidden;}",
-      ".tod-dawn .cg-sky{background:linear-gradient(#ffcfae,#fdebcf);}",
-      ".tod-dusk .cg-sky{background:linear-gradient(#e9a07e,#cfa3c9);}",
-      ".tod-night .cg-sky{background:linear-gradient(#1f2a52,#45508a);}",
-      ".cg-sun{position:absolute;top:10px;right:16px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff6c2,#ffd65a);box-shadow:0 0 18px 6px rgba(255,222,110,.55);}",
-      ".tod-dusk .cg-sun{top:30px;background:radial-gradient(circle,#ffe2b0,#ff9e5e);box-shadow:0 0 18px 6px rgba(255,150,90,.5);}",
-      ".cg-sun.moon{background:radial-gradient(circle at 60% 40%,#fffdf0,#e6e4cf);box-shadow:0 0 16px 4px rgba(230,230,255,.35);}",
-      ".cg-cloud{position:absolute;height:12px;width:44px;border-radius:12px;background:rgba(255,255,255,.85);animation:cgDrift 38s linear infinite;}",
-      ".cg-cloud::before{content:'';position:absolute;left:10px;top:-7px;width:20px;height:16px;border-radius:50%;background:inherit;}",
-      ".cg-cloud.c1{top:12px;left:-50px;}",
-      ".cg-cloud.c2{top:28px;left:-50px;width:34px;animation-duration:52s;animation-delay:-20s;opacity:.8;}",
-      "@keyframes cgDrift{from{transform:translateX(0);}to{transform:translateX(480px);}}",
-      ".cg-fence{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#fbf3e1 0 9px,transparent 9px 16px),linear-gradient(transparent 6px,#eadbb9 6px 10px,transparent 10px 16px,#eadbb9 16px 20px,transparent 20px);border-bottom:3px solid #6f9a4f;}",
-      ".tod-night .cg-fence{filter:brightness(.62);}",
-      ".cg-lights{position:absolute;left:0;right:0;bottom:20px;height:10px;background:radial-gradient(circle,#fff2a8 0 2px,rgba(255,230,120,.5) 3px,transparent 5px) 0 0/22px 10px repeat-x;animation:cgTwinkle 2.6s ease-in-out infinite;}",
-      "@keyframes cgTwinkle{0%,100%{opacity:.75;}50%{opacity:1;}}",
-      ".cg-deco{position:absolute;bottom:2px;line-height:1;filter:drop-shadow(0 3px 2px rgba(50,40,20,.3));}",
-      // ---- Lawn and beds ----
-      ".cg-lawn{position:relative;padding:12px 10px 10px;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.6px) 0 0/14px 14px,repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 26px,rgba(0,0,0,.025) 26px 52px),linear-gradient(#a7d283,#8fc26c);}",
-      ".tod-dusk .cg-lawn{filter:saturate(.9) brightness(.93);}",
-      ".tod-night .cg-lawn{filter:saturate(.75) brightness(.7);}",
-      ".cg-plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1;}",
-      ".cg-plot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:128px;padding:4px 4px 8px;border-radius:16px;border:4px solid #b98a56;background:#6e4c30;box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 3px 0 #8a6238;cursor:pointer;color:#4a3a28;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s;}",
-      ".cg-plot:active{transform:scale(.96);}",
-      ".cg-soil{position:absolute;inset:0;border-radius:11px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 3px,transparent 3px 10px),radial-gradient(circle at 30% 20%,#86603d,#5e4029);pointer-events:none;}",
-      ".cg-plot.sel{border-color:#fff3c4;box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 0 0 3px #ffd66b,0 3px 0 #8a6238;}",
-      ".cg-plot.empty{justify-content:center;}",
-      ".cg-plot.empty .cg-soil{opacity:.75;}",
-      ".cg-add{position:relative;background:rgba(255,248,232,.92);color:#5a8f3e;border-radius:999px;padding:5px 10px;font-weight:800;font-size:12px;box-shadow:0 2px 0 rgba(0,0,0,.15);}",
-      ".cg-plant{position:relative;width:76px;height:76px;margin-bottom:-6px;}",
-      ".cg-plot.bloom .cg-plant .cg-head,.cg-detail-art .cg-head{transform-origin:32px 30px;animation:cgSway 3s ease-in-out infinite;}",
-      ".cg-plot.bloom{box-shadow:inset 0 3px 6px rgba(0,0,0,.3),0 0 16px rgba(255,236,150,.85),0 3px 0 #8a6238;}",
-      "@keyframes cgSway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}",
-      ".cg-ready{position:relative;margin-top:4px;background:#f2c35b;color:#4a3a28;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;animation:cgPulse 1.8s ease-in-out infinite;}",
-      "@keyframes cgPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}",
-      ".cg-label{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;background:#fdf3dc;border:1px solid #d9b98a;border-radius:7px;padding:3px 3px 2px;line-height:1.15;box-shadow:0 2px 0 rgba(0,0,0,.18);}",
-      ".cg-label b{font-size:11px;font-weight:800;color:#4a3a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}",
-      ".cg-label i{font-family:Georgia,serif;font-size:9.5px;color:#7a6346;overflow-wrap:anywhere;}",
-      ".cg-plot .mini{position:relative;width:86%;height:5px;background:rgba(0,0,0,.3);border-radius:3px;margin-top:5px;overflow:hidden;}",
-      ".cg-plot .mini i{display:block;height:100%;background:linear-gradient(90deg,#c8e89e,#ffe9a8);border-radius:3px;}",
-      ".cg-lock{cursor:default;justify-content:center;gap:4px;background:rgba(255,255,255,.16);border:3px dashed rgba(255,255,255,.55);box-shadow:none;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 2px rgba(40,60,20,.5);text-align:center;}",
-      ".cg-lock span{font-size:22px;}",
-      ".cg-visitor{position:absolute;z-index:3;top:42%;left:4%;display:flex;flex-direction:column;align-items:center;background:none;border:none;font-size:34px;line-height:1;cursor:pointer;animation:cgWander 9s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(40,50,20,.3));padding:6px;}",
+      // ---- Visual pass 2: the garden seen from above ----
+      ".cg-yard{position:relative;aspect-ratio:5/7;border-radius:18px;overflow:hidden;border:3px solid #4f7f3f;background:#94c66e;container-type:inline-size;box-shadow:0 4px 14px rgba(40,60,30,.25);margin:0 -4px;}",
+      ".cg-ground{position:absolute;inset:0;width:100%;height:100%;display:block;}",
+      // ---- Raised beds ----
+      ".cg-bed{position:absolute;padding:0;border-radius:6px;border:3.5px solid #9c6b3f;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 2px,transparent 2px 7px),radial-gradient(circle at 30% 25%,#7a5636,#553a24);box-shadow:inset 0 2px 5px rgba(0,0,0,.45),2px 4px 0 rgba(40,50,25,.35);transition:transform .12s;}",
+      ".cg-bed::before{content:'';position:absolute;inset:-3.5px;border-radius:6px;border:1px solid rgba(255,230,190,.35);border-bottom-color:rgba(0,0,0,.25);pointer-events:none;}",
+      ".cg-bed:active{transform:scale(.97);}",
+      ".cg-bed.sel{border-color:#ffe08a;box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 0 0 3px rgba(255,224,138,.6),2px 4px 0 rgba(40,50,25,.35);}",
+      ".cg-bed.bloom{animation:cgReady 2.4s ease-in-out infinite;}",
+      "@keyframes cgReady{0%,100%{box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 0 0 0 rgba(255,236,150,0),2px 4px 0 rgba(40,50,25,.35);}50%{box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 0 14px 4px rgba(255,236,150,.85),2px 4px 0 rgba(40,50,25,.35);}}",
+      ".cg-bedart{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}",
+      ".cg-sway{animation:cgBreeze 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}",
+      "@keyframes cgBreeze{0%,100%{transform:rotate(-5deg) scale(1);}50%{transform:rotate(5deg) scale(1.03);}}",
+      ".cg-add{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,248,232,.85);color:#5a8f3e;font-weight:900;font-size:17px;box-shadow:0 2px 0 rgba(0,0,0,.2);}",
+      // The plant marker: a little label pushed into the front edge of the bed
+      ".cg-marker{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);max-width:112%;display:flex;flex-direction:column;align-items:center;background:#fdf6e6;border:1px solid #cfae7d;border-radius:5px;padding:1px 6px 2px;line-height:1.1;box-shadow:0 2px 3px rgba(0,0,0,.3);pointer-events:none;z-index:2;}",
+      ".cg-marker b{font-size:10px;font-weight:800;color:#4a3a28;white-space:nowrap;}",
+      ".cg-marker i{font-family:Georgia,serif;font-size:8.5px;color:#7a6346;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}",
+      ".cg-marker u{display:block;width:100%;height:3px;margin-top:2px;background:#e8dcc3;border-radius:2px;overflow:hidden;text-decoration:none;}",
+      ".cg-marker s{display:block;height:100%;background:#7fb35a;border-radius:2px;text-decoration:none;}",
+      ".cg-marker.ready{background:#ffe9a6;border-color:#e0b24f;}",
+      // Bees circling a bed in bloom
+      ".cg-bee{position:absolute;left:46%;top:40%;width:7px;height:5px;border-radius:50%;background:repeating-linear-gradient(90deg,#f6c234 0 2px,#2b2230 2px 3.5px);box-shadow:-1px -2px 0 -.5px rgba(255,255,255,.85),1px -2px 0 -.5px rgba(255,255,255,.85);animation:cgBuzz 3.2s linear infinite;pointer-events:none;z-index:1;}",
+      ".cg-bee.b2{animation-duration:4.1s;animation-direction:reverse;top:30%;left:30%;}",
+      "@keyframes cgBuzz{from{transform:rotate(0) translateX(26px) rotate(0);}to{transform:rotate(360deg) translateX(26px) rotate(-360deg);}}",
+      // Beds not earned yet: string and stakes on the lawn
+      ".cg-future{position:absolute;border:1.5px dashed rgba(255,255,255,.35);border-radius:4px;pointer-events:none;}",
+      ".cg-future::before,.cg-future::after{content:'';position:absolute;top:-3px;width:4px;height:4px;border-radius:1px;background:#a5754a;}",
+      ".cg-future::before{left:-3px;}",
+      ".cg-future::after{right:-3px;}",
+      ".cg-future.next{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.08);}",
+      ".cg-future span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#fff;background:rgba(60,90,40,.55);padding:2px 8px;border-radius:999px;}",
+      // Visitor wanders along the grass paths
+      ".cg-visitor{position:absolute;z-index:4;top:39.5%;left:28%;display:flex;flex-direction:column;align-items:center;background:none;border:none;font-size:28px;line-height:1;cursor:pointer;animation:cgWander 14s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(40,50,25,.35));padding:4px;}",
       ".cg-visitor span{font:800 10px system-ui,sans-serif;background:#fff8eb;color:#4a3a28;border-radius:999px;padding:2px 7px;margin-top:2px;box-shadow:0 2px 4px rgba(0,0,0,.18);}",
-      "@keyframes cgWander{0%,100%{transform:translate(0,0);}25%{transform:translate(90px,-14px);}50%{transform:translate(220px,8px);}75%{transform:translate(110px,18px);}}",
-      ".cg-firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6a0;box-shadow:0 0 8px 3px rgba(255,240,120,.7);animation:cgFly 4.5s ease-in-out infinite;z-index:2;pointer-events:none;}",
-      "@keyframes cgFly{0%,100%{transform:translate(0,0);opacity:.2;}50%{transform:translate(14px,-18px);opacity:1;}}",
-      // ---- Patio strip in front ----
-      ".cg-patio{position:relative;height:56px;background:linear-gradient(#cdb48a,#bba074);border-top:3px solid #a98d62;}",
-      ".tod-night .cg-patio{filter:brightness(.7);}",
-      ".cg-stones i{position:absolute;top:16px;width:26px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ece6dc,#b8afa1);box-shadow:0 2px 0 rgba(0,0,0,.2);}",
-      ".cg-stones i:nth-child(odd){top:26px;}",
-      ".cg-patio .cg-deco{bottom:8px;}",
-      ".cg-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 14px;text-align:center;font-size:11px;font-weight:700;color:#6b5640;}",
+      "@keyframes cgWander{0%,100%{transform:translate(0,0);}30%{transform:translate(31cqw,0);}55%{transform:translate(31cqw,24cqw);}80%{transform:translate(0,24cqw);}}",
+      ".cg-hint{position:absolute;left:28%;right:28%;bottom:3%;text-align:center;font-size:10.5px;font-weight:700;color:#5d4b38;background:rgba(253,246,230,.85);border-radius:10px;padding:4px 6px;pointer-events:none;}",
+      // Moving layer: cloud shadows, butterflies, fireflies, light
+      ".cg-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3;}",
+      ".cg-cloudshade{position:absolute;width:70cqw;height:45cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(20,40,20,.16),rgba(20,40,20,0));animation:cgShade 40s linear infinite;}",
+      ".cg-cloudshade.c1{top:10%;left:-80cqw;}",
+      ".cg-cloudshade.c2{top:52%;left:-80cqw;animation-duration:55s;animation-delay:-28s;}",
+      "@keyframes cgShade{from{transform:translate(0,0);}to{transform:translate(170cqw,-25cqw);}}",
+      ".cg-fly{position:absolute;left:0;top:0;width:18px;height:15px;animation:cgFlit 18s ease-in-out infinite;}",
+      ".cg-fly svg{width:100%;height:100%;display:block;}",
+      ".cg-fly.f1{animation-name:cgFlit2;animation-duration:22s;}",
+      ".cg-fly.f2{animation-name:cgFlit3;animation-duration:26s;}",
+      ".cg-wings{animation:cgFlap .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}",
+      "@keyframes cgFlap{from{transform:scaleX(1);}to{transform:scaleX(.3);}}",
+      "@keyframes cgFlit{0%{transform:translate(10cqw,30cqw) rotate(40deg);}25%{transform:translate(55cqw,18cqw) rotate(90deg);}50%{transform:translate(80cqw,60cqw) rotate(170deg);}75%{transform:translate(35cqw,90cqw) rotate(250deg);}100%{transform:translate(10cqw,30cqw) rotate(400deg);}}",
+      "@keyframes cgFlit2{0%{transform:translate(85cqw,100cqw) rotate(-20deg);}30%{transform:translate(45cqw,70cqw) rotate(-60deg);}60%{transform:translate(20cqw,110cqw) rotate(-160deg);}100%{transform:translate(85cqw,100cqw) rotate(-380deg);}}",
+      "@keyframes cgFlit3{0%{transform:translate(50cqw,12cqw) rotate(120deg);}35%{transform:translate(90cqw,40cqw) rotate(200deg);}70%{transform:translate(60cqw,80cqw) rotate(280deg);}100%{transform:translate(50cqw,12cqw) rotate(480deg);}}",
+      ".cg-firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff6a0;box-shadow:0 0 8px 3px rgba(255,240,120,.75);animation:cgGlow 4.5s ease-in-out infinite;z-index:2;}",
+      "@keyframes cgGlow{0%,100%{transform:translate(0,0);opacity:.15;}50%{transform:translate(12px,-16px);opacity:1;}}",
+      ".cg-tint{position:absolute;inset:0;}",
+      ".tod-dawn .cg-tint{background:linear-gradient(160deg,rgba(255,180,150,.28),rgba(255,220,180,.08));mix-blend-mode:soft-light;}",
+      ".tod-dusk .cg-tint{background:linear-gradient(160deg,rgba(255,140,70,.32),rgba(150,90,160,.28));mix-blend-mode:multiply;}",
+      ".tod-night .cg-tint{background:radial-gradient(circle at 50% 85%,rgba(60,70,130,.35),rgba(18,24,64,.6));mix-blend-mode:multiply;}",
+      ".cg-lamp{position:absolute;top:79.6%;width:24%;aspect-ratio:1;margin:-12% 0 0 -12%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.55),rgba(255,214,140,0));mix-blend-mode:screen;animation:cgLamp 3s ease-in-out infinite;}",
+      "@keyframes cgLamp{0%,100%{opacity:.75;}50%{opacity:1;}}",
+      // Small moving details drawn inside the background picture
+      ".cg-ripple{animation:cgRipple 3s ease-out infinite;transform-box:fill-box;transform-origin:center;}",
+      ".cg-ripple.r2{animation-delay:-1.5s;}",
+      "@keyframes cgRipple{from{transform:scale(.2);opacity:.9;}to{transform:scale(1.7);opacity:0;}}",
+      ".cg-fairy{animation:cgTwinkle 2.4s ease-in-out infinite;}",
+      "@keyframes cgTwinkle{0%,100%{opacity:.6;}50%{opacity:1;}}",
+      ".tod-dusk .cg-fairy circle,.tod-night .cg-fairy circle{filter:drop-shadow(0 0 3px #ffe680);}",
       // ---- Detail card and seed packets ----
       ".cg-detail{margin-top:10px;background:#fff;border:2px solid #efdcb8;border-radius:18px;padding:12px;scroll-margin-bottom:12px;}",
       ".cg-detail-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}",
@@ -4756,6 +4767,8 @@
       ".cg-plock{font-size:10px;font-weight:800;color:#6b5640;margin-top:2px;}",
       ".cg-detail-row{display:flex;gap:10px;align-items:center;}",
       ".cg-detail-art{flex-shrink:0;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f3f8ee,#e4efd8);border:2px solid #d6e7c6;}",
+      ".cg-detail-art .cg-head{transform-origin:32px 30px;animation:cgSway 3s ease-in-out infinite;}",
+      "@keyframes cgSway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}",
       ".cg-detail-name{font:800 17px Georgia,serif;color:#4a3a28;}",
       ".cg-detail-latin{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#7a6346;margin-bottom:3px;}",
       ".cg-track{display:flex;justify-content:space-between;margin:10px 0 6px;position:relative;}",
@@ -4772,7 +4785,7 @@
       // ---- Phone: the garden opens as a sheet from the bottom of the screen ----
       "@media (max-width:640px){#flora-rpg-overlay{align-items:flex-end;padding:0;}#flora-rpg-panel{max-width:none;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:none;padding-bottom:env(safe-area-inset-bottom,0px);animation:cgSheet .28s ease-out;}.frpg-head{padding-top:16px;position:relative;}.frpg-head::before{content:'';position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#d9c49a;}}",
       "@keyframes cgSheet{from{transform:translateY(40px);opacity:.4;}to{transform:none;opacity:1;}}",
-      "@media (prefers-reduced-motion:reduce){.cg-cloud,.cg-lights,.cg-ready,.cg-visitor,.cg-firefly,.cg-plot.bloom .cg-plant .cg-head,.cg-detail-art .cg-head,#flora-rpg-panel{animation:none !important;}}",
+      "@media (prefers-reduced-motion:reduce){.cg-sway,.cg-bed.bloom,.cg-bee,.cg-visitor,.cg-firefly,.cg-cloudshade,.cg-fly,.cg-wings,.cg-ripple,.cg-fairy,.cg-lamp,.cg-detail-art .cg-head,#flora-rpg-panel{animation:none !important;}.cg-fly,.cg-cloudshade,.cg-bee{display:none;}}",
       // Cozy cleanup: the ".fgs-" card styles below used to live in the battle
       // module (flora-garden-suite.js) and were dark slate. That module is gone,
       // but the Events tab and the Herbarium cabinet still use these class names,
@@ -4826,9 +4839,10 @@
   //    on any phone and costs almost nothing to download).
   //  - STAGE_SCIENCE is one short, true sentence about what the plant is doing
   //    at each stage, shown when you tap a bed.
-  //  - DECOR_SPOTS says where each decoration sits in the garden picture.
   //  - timeOfDay() picks dawn / day / dusk / night from the phone's clock so the
-  //    sky matches real life.
+  //    light in the garden matches real life.
+  //  - plantSvg() is the side-on close-up (seed packets and the detail card);
+  //    topPlantSvg() further down is the view from above used in the beds.
 
   // shape:   which drawing to use (see bloomSvg below)
   // n:       number of petals (where it matters)
@@ -4855,21 +4869,6 @@
     "Green sepals wrap the young flower to protect it while the petals form inside.",
     "Open petals guide pollinators in. When pollen reaches the pistil, new seeds can start."
   ];
-
-  // Where decorations sit. "back" = along the fence, "front" = the patio strip.
-  // left is a % across the garden picture; size is the emoji size in px.
-  const DECOR_SPOTS = {
-    greenhouse:      { zone: "back",  left: 3,  size: 34 },
-    trellis:         { zone: "back",  left: 24, size: 28 },
-    lantern:         { zone: "back",  left: 44, size: 26 },
-    butterfly_house: { zone: "back",  left: 63, size: 28 },
-    birdbath:        { zone: "back",  left: 82, size: 28 },
-    bench:           { zone: "front", left: 4,  size: 30 },
-    watering_can:    { zone: "front", left: 30, size: 26 },
-    tea_table:       { zone: "front", left: 78, size: 28 }
-    // pebbles (stepping stones) and fairy_lights (glowing string on the fence)
-    // are drawn as part of the scene itself, not as a single emoji.
-  };
 
   function timeOfDay() {
     const h = new Date().getHours();
@@ -5011,46 +5010,266 @@
     return s + '</svg>';
   }
 
-  // The little scene pieces that sit around the beds.
-  function sceneBackHtml(tod) {
-    let s = '<div class="cg-sky">';
-    s += '<span class="cg-sun ' + (tod === "night" ? "moon" : "") + '"></span>';
-    if (tod !== "night") s += '<span class="cg-cloud c1"></span><span class="cg-cloud c2"></span>';
-    s += '<div class="cg-fence"></div>';
-    if (state.decor.fairy_lights) s += '<div class="cg-lights"></div>';
-    DECOR.forEach(function (d) {
-      const spot = DECOR_SPOTS[d.id];
-      if (!spot || spot.zone !== "back" || !state.decor[d.id]) return;
-      s += '<span class="cg-deco" title="' + d.name + '" style="left:' + spot.left + '%;font-size:' + spot.size + 'px;">' + d.icon + '</span>';
-    });
-    return s + '</div>';
+  // ===== Visual pass 2: the top-down garden =====
+  // The garden is now one picture seen from above, like looking down from an
+  // upstairs window: a mown lawn with hedges round the edge, wooden raised beds
+  // in tidy rows with grass paths between them, and a stone patio at the bottom.
+  //
+  // How the picture is built (three layers stacked on top of each other):
+  //  1. yardGroundSvg()  - the still background: lawn, hedges, patio, and any
+  //                        decorations you bought in the Shop. One SVG drawing.
+  //  2. the beds         - real buttons laid over the lawn (see BED_BOX below),
+  //                        so tapping works exactly like before. Each bed holds
+  //                        a top-down drawing from topPlantSvg().
+  //  3. yardFxHtml()     - the moving bits: drifting cloud shadows, butterflies,
+  //                        fireflies at night, and the light tint for dawn,
+  //                        dusk and night. None of these can be tapped.
+  //
+  // The drawing area is 400 units wide and 560 tall (a 5:7 portrait shape that
+  // fits a phone). Every position below uses those units.
+  const YARD_W = 400, YARD_H = 560;
+
+  // Where bed number i sits: 3 beds across, 4 rows down, with 24-unit grass
+  // paths between columns and 18-unit paths between rows.
+  function bedBox(i) {
+    const col = i % 3, row = Math.floor(i / 3);
+    return { x: 26 + col * 124, y: 44 + row * 96, w: 100, h: 78 };
+  }
+  // The same box as CSS percentages, for placing the bed buttons.
+  function bedStyle(i) {
+    const b = bedBox(i);
+    return "left:" + (b.x / YARD_W * 100).toFixed(3) + "%;top:" + (b.y / YARD_H * 100).toFixed(3) +
+      "%;width:" + (b.w / YARD_W * 100).toFixed(3) + "%;height:" + (b.h / YARD_H * 100).toFixed(3) + "%;";
   }
 
-  function sceneFrontHtml() {
-    let s = '<div class="cg-patio">';
-    if (state.decor.pebbles) {
-      s += '<div class="cg-stones">';
-      for (let i = 0; i < 6; i++) s += '<i style="left:' + (18 + i * 11) + '%;"></i>';
-      s += '</div>';
-    }
-    let any = !!state.decor.pebbles;
-    DECOR.forEach(function (d) {
-      const spot = DECOR_SPOTS[d.id];
-      if (!spot || spot.zone !== "front" || !state.decor[d.id]) return;
-      any = true;
-      s += '<span class="cg-deco" title="' + d.name + '" style="left:' + spot.left + '%;font-size:' + spot.size + 'px;">' + d.icon + '</span>';
-    });
-    if (!any) s += '<span class="cg-hint">Decorations from the Shop will appear around your garden 🏮</span>';
-    return s + '</div>';
-  }
-
-  function fireflyHtml(tod) {
-    if (tod !== "night" && tod !== "dusk") return "";
+  // A ring of leaves seen from above (a "rosette"), centred on 0,0.
+  // r = leaf length, n = how many leaves, narrow = thin leaves (lavender, thistle).
+  function rosette(r, n, c1, c2, narrow, turn) {
+    const w = r * (narrow ? 0.13 : 0.34);
     let s = "";
-    for (let i = 0; i < 7; i++) {
-      s += '<i class="cg-firefly" style="left:' + (8 + i * 13) + '%;top:' + (20 + (i * 37) % 60) + '%;animation-delay:' + (i * 0.7).toFixed(1) + 's;"></i>';
+    for (let i = 0; i < n; i++) {
+      const a = (360 / n) * i + (turn || 0);
+      s += '<path d="M0 0 C' + w.toFixed(1) + ' ' + (-r * 0.35).toFixed(1) + ' ' + w.toFixed(1) + ' ' + (-r * 0.8).toFixed(1) +
+        ' 0 ' + (-r).toFixed(1) + ' C' + (-w).toFixed(1) + ' ' + (-r * 0.8).toFixed(1) + ' ' + (-w).toFixed(1) + ' ' + (-r * 0.35).toFixed(1) +
+        ' 0 0z" fill="' + (i % 2 ? c2 : c1) + '" transform="rotate(' + a.toFixed(1) + ')"/>';
+      // Midrib: the pale vein down the middle of a leaf.
+      if (!narrow) s += '<path d="M0 -2 L0 ' + (-r * 0.85).toFixed(1) + '" stroke="#cfe6a8" stroke-width=".5" opacity=".6" transform="rotate(' + a.toFixed(1) + ')"/>';
     }
     return s;
+  }
+
+  // The open flower seen from straight above, centred on 0,0.
+  // Most flowers look the same from above as in the close-up drawing, so we
+  // reuse bloomSvg(). A few need their own top view:
+  function topBloom(look) {
+    let s = "", i;
+    switch (look.shape) {
+      case "spike": // lavender: flower spikes lean outwards like the spokes of a wheel
+        for (i = 0; i < 7; i++) {
+          const a = (360 / 7) * i;
+          for (let k = 0; k < 4; k++) {
+            s += '<ellipse cx="' + (k % 2 ? 1 : -1) + '" cy="' + (-4 - k * 2.6).toFixed(1) + '" rx="1.6" ry="1.4" fill="' +
+              (k % 2 ? look.petal : look.mid) + '" transform="rotate(' + a.toFixed(1) + ')"/>';
+          }
+        }
+        return s;
+      case "bells": // bluebell: two arching stems, bells hanging along one side
+        [0, 150].forEach(function (t) {
+          s += '<g transform="rotate(' + t + ')"><path d="M0 0 C4 -6 10 -8 13 -4" stroke="#4f8a38" stroke-width="1.2" fill="none"/>';
+          [[4, -5], [8, -6.5], [12, -4.5]].forEach(function (b) {
+            s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="2.3" fill="' + look.petal + '"/>' +
+              '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="1" fill="' + look.mid + '"/>';
+          });
+          s += '</g>';
+        });
+        return s;
+      case "tuft": // thistle: a round purple brush on a spiny green cup
+        s += '<circle r="5.5" fill="#6f9a4a"/>';
+        for (i = 0; i < 18; i++) {
+          s += '<line x1="0" y1="-1.5" x2="0" y2="-5.2" stroke="' + (i % 2 ? look.petal : look.mid) +
+            '" stroke-width="1.3" stroke-linecap="round" transform="rotate(' + (20 * i) + ')"/>';
+        }
+        return s + '<circle r="1.6" fill="' + look.mid + '"/>';
+      case "star": // jasmine: a vine with several small star-shaped flowers
+        [[-6, -4, 0.5], [6, -3, 0.45], [0, 6, 0.5]].forEach(function (p) {
+          s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')">' + bloomSvg(look, 0, 0) + '</g>';
+        });
+        return s;
+      case "orchid": // ghost orchid: the white flower with its long tails, a bit smaller
+        return '<g transform="scale(.75) translate(0 -6)">' + bloomSvg(look, 0, 0) + '</g>';
+      default:
+        return '<g transform="scale(.8)">' + bloomSvg(look, 0, 0) + '</g>';
+    }
+  }
+
+  // Leaves for each kind of plant, seen from above.
+  function topLeaves(look, stage) {
+    const r = stage === 2 ? 10 : 12.5;
+    switch (look.shape) {
+      case "spike": return rosette(r + 1, 12, "#8fa88a", "#7d9878", true, 8);   // lavender: thin silver-green
+      case "tuft":  return rosette(r + 1, 8, "#6f9a4a", "#5d8a3c", true, 20);   // thistle: narrow, spiny
+      case "bells": return rosette(r, 6, "#4f8a38", "#3f7a2e", true, 0);        // bluebell: long strap leaves
+      case "star":  return rosette(r - 2, 9, "#3f7a3a", "#2f6a2e", false, 0);   // jasmine: small glossy leaves
+      case "rose":  return rosette(r - 1, 5, "#3f7a3a", "#4f8a40", false, 36);  // rose: dark leaves
+      case "orchid":
+        // No leaves at all: flat grey-green roots spread out and do the photosynthesis.
+        return '<path d="M0 0 C-6 4 -10 3 -14 7 M0 0 C6 5 9 2 14 6 M0 0 C-3 -6 -8 -8 -12 -11 M0 0 C4 -5 9 -6 13 -10" stroke="#8fae98" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      default: return rosette(r, 6, "#79b04f", "#5f9640", false, 0);
+    }
+  }
+
+  // Where the plants sit inside a 100 x 78 bed: two staggered rows,
+  // the way a gardener spaces seedlings.
+  const PLANT_SPOTS = [[22, 25], [50, 22], [78, 25], [36, 52], [64, 52]];
+
+  // One bed's contents from above, for a flower at a growth stage
+  // (0 Seed, 1 Sprout, 2 Bud, 3 Bloom).
+  function topPlantSvg(flowerId, stage) {
+    const look = FLOWER_LOOKS[flowerId] || { shape: "default", petal: "#f2a7c3", mid: "#e88bb0" };
+    let s = '<svg class="cg-bedart" viewBox="0 0 100 78" aria-hidden="true">';
+    PLANT_SPOTS.forEach(function (p, k) {
+      // Outer <g> places the plant; inner <g class="cg-sway"> is what the wind moves.
+      // (They are separate because a CSS animation would replace the position.)
+      s += '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><g class="cg-sway" style="animation-delay:-' + (k * 0.7).toFixed(1) + 's">';
+      if (stage <= 0) {
+        // Seed: a little mound of fresh soil with the seed showing.
+        s += '<circle r="5" fill="#8a6440"/><circle r="3.4" fill="#a47548"/>' +
+          '<ellipse rx="1.8" ry="1.2" fill="#e1b878" stroke="#7a5432" stroke-width=".4" transform="rotate(-25)"/>';
+      } else if (stage === 1) {
+        // Sprout: two round seed leaves (cotyledons) opening.
+        s += '<circle r="4" fill="#000" opacity=".15"/>' +
+          '<ellipse cx="-3" cy="0" rx="3.4" ry="2" fill="#86bd59"/><ellipse cx="3" cy="0" rx="3.4" ry="2" fill="#6ea648"/>' +
+          '<circle r=".9" fill="#4f7a32"/>';
+      } else {
+        s += '<circle r="12" fill="#000" opacity=".14" cx="1.5" cy="2"/>'; // shadow under the plant
+        s += topLeaves(look, stage);
+        if (stage === 2) {
+          // Bud: green sepals wrapped round the coming petals.
+          s += '<circle r="3.6" fill="#5f9640"/><circle r="2" fill="' + look.petal + '" cx=".6" cy="-.6"/>';
+        } else {
+          s += '<g class="cg-head2">' + topBloom(look) + '</g>';
+        }
+      }
+      s += '</g></g>';
+    });
+    return s + '</svg>';
+  }
+
+  // Small top-down drawings of the Shop decorations, placed on the patio
+  // and around the edges. Each one is drawn only if you own it.
+  function decorTopSvg(id) {
+    switch (id) {
+      case "greenhouse": // glass panes on a white frame, with plants inside
+        return '<g transform="translate(14 452)"><rect width="84" height="76" rx="4" fill="#d9efe9" stroke="#f7f7f2" stroke-width="3"/>' +
+          '<path d="M42 0V76M0 25H84M0 51H84" stroke="#f7f7f2" stroke-width="2"/>' +
+          '<circle cx="18" cy="14" r="7" fill="#79b04f" opacity=".7"/><circle cx="64" cy="40" r="8" fill="#5f9640" opacity=".7"/><circle cx="22" cy="62" r="6" fill="#e88bb0" opacity=".7"/>' +
+          '<rect width="84" height="76" rx="4" fill="url(#cgGlass)"/></g>';
+      case "bench": // wooden slats
+        return '<g transform="translate(112 470)"><rect width="66" height="30" rx="3" fill="#7a5233"/>' +
+          '<path d="M3 8H63M3 15H63M3 22H63" stroke="#a5754a" stroke-width="5"/></g>';
+      case "birdbath": // stone bowl with water that ripples
+        return '<g transform="translate(200 492)"><circle r="27" fill="#bdb6aa"/><circle r="22" fill="#d4cec4"/>' +
+          '<circle r="18" fill="#8cc4dc"/><circle class="cg-ripple" r="10" fill="none" stroke="#e8f6fc" stroke-width="1.2"/>' +
+          '<circle class="cg-ripple r2" r="10" fill="none" stroke="#e8f6fc" stroke-width="1.2"/></g>';
+      case "tea_table": // round table, two cups, two chairs
+        return '<g transform="translate(286 490)"><circle cx="-26" r="9" fill="#9c6b3f"/><circle cx="26" r="9" fill="#9c6b3f"/>' +
+          '<circle r="18" fill="#f3ead8" stroke="#c9b48c" stroke-width="2"/>' +
+          '<circle cx="-6" cy="-4" r="4" fill="#fff" stroke="#b9c9d6"/><circle cx="-6" cy="-4" r="2.4" fill="#b98a56"/>' +
+          '<circle cx="7" cy="5" r="4" fill="#fff" stroke="#b9c9d6"/><circle cx="7" cy="5" r="2.4" fill="#b98a56"/></g>';
+      case "watering_can": // copper can with its spout
+        return '<g transform="translate(356 466)"><path d="M6 0 L24 -12" stroke="#b87333" stroke-width="3" stroke-linecap="round"/>' +
+          '<circle cx="25" cy="-13" r="3" fill="#9a5f2a"/><ellipse rx="11" ry="9" fill="#c98a4b" stroke="#9a5f2a" stroke-width="1.5"/>' +
+          '<ellipse rx="5" ry="4" fill="#6b4220"/></g>';
+      case "lantern": // two paper lanterns on posts beside the patio steps
+        return '<g class="cg-lantern"><circle cx="150" cy="446" r="16" fill="url(#cgGlow)"/><circle cx="150" cy="446" r="6" fill="#f08a4b" stroke="#b5532a"/>' +
+          '<circle cx="250" cy="446" r="16" fill="url(#cgGlow)"/><circle cx="250" cy="446" r="6" fill="#f08a4b" stroke="#b5532a"/></g>';
+      case "butterfly_house": // little wooden box on a post, roof ridge down the middle
+        return '<g transform="translate(330 8)"><rect width="30" height="24" rx="2" fill="#a5754a"/><path d="M15 0V24" stroke="#7a5233" stroke-width="2"/></g>';
+      case "trellis": // rose arch over the left-hand path, seen from above
+        return '<g transform="translate(130 128)"><rect width="16" height="4" fill="#f4efe4"/><rect y="16" width="16" height="4" fill="#f4efe4"/>' +
+          '<path d="M2 4V16M8 4V16M14 4V16" stroke="#f4efe4" stroke-width="1.6"/>' +
+          '<circle cx="3" cy="2" r="3" fill="#e0344f"/><circle cx="12" cy="18" r="3" fill="#e0344f"/><circle cx="13" cy="9" r="2.4" fill="#f06b84"/><circle cx="4" cy="12" r="2.2" fill="#3f7a3a"/></g>';
+      case "fairy_lights": // a string of tiny lights along the top hedge
+        let s = '<path d="M0 30 Q50 40 100 30 T200 30 T300 30 T400 30" stroke="#5a4a3a" stroke-width=".8" fill="none"/><g class="cg-fairy">';
+        for (let x = 12; x < 400; x += 25) s += '<circle cx="' + x + '" cy="' + (31 + Math.sin(x / 16) * 3).toFixed(1) + '" r="2.3" fill="#fff2a8"/>';
+        return s + '</g>';
+      default: return "";
+    }
+  }
+
+  // The still background picture: lawn, hedges, patio, decorations.
+  function yardGroundSvg() {
+    let s = '<svg class="cg-ground" viewBox="0 0 ' + YARD_W + ' ' + YARD_H + '" aria-hidden="true">' +
+      '<defs>' +
+      // Mown stripes: lawns look striped because the mower bends the grass
+      // one way, then the other, so the light catches it differently.
+      '<pattern id="cgMow" width="64" height="560" patternUnits="userSpaceOnUse"><rect width="32" height="560" fill="#9ccc74"/><rect x="32" width="32" height="560" fill="#8fc268"/></pattern>' +
+      '<pattern id="cgFlag" width="44" height="34" patternUnits="userSpaceOnUse"><rect width="44" height="34" fill="#cbbfa9"/>' +
+      '<rect x="1.5" y="1.5" width="19" height="14" rx="2" fill="#ddd2bd"/><rect x="22.5" y="1.5" width="20" height="14" rx="2" fill="#d6caB3"/>' +
+      '<rect x="1.5" y="18" width="27" height="14" rx="2" fill="#d8cdb8"/><rect x="30" y="18" width="12.5" height="14" rx="2" fill="#e0d6c3"/></pattern>' +
+      '<radialGradient id="cgGlow"><stop offset="0" stop-color="#ffd88a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="cgGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="' + YARD_W + '" height="' + YARD_H + '" fill="url(#cgMow)"/>';
+
+    // Hedges: rows of overlapping round shrubs along the top and both sides.
+    let hedge = "";
+    for (let x = 0; x <= YARD_W; x += 17) hedge += '<circle cx="' + x + '" cy="' + (12 + (x % 3)) + '" r="16"/>';
+    for (let y = 30; y <= 430; y += 17) hedge += '<circle cx="' + (2 + (y % 4)) + '" cy="' + y + '" r="11"/><circle cx="' + (398 - (y % 4)) + '" cy="' + y + '" r="11"/>';
+    s += '<g fill="#3f7a3a">' + hedge + '</g>';
+    // Lighter tops on the shrubs, as if the sun is shining from the upper left.
+    let tops = "";
+    for (let x = 0; x <= YARD_W; x += 17) tops += '<circle cx="' + (x - 4) + '" cy="' + (8 + (x % 3)) + '" r="8"/>';
+    s += '<g fill="#5b9a48" opacity=".75">' + tops + '</g>';
+    // A big tree just out of view casts a soft shadow onto the top-right corner.
+    s += '<ellipse cx="380" cy="40" rx="92" ry="64" fill="#1f3a1a" opacity=".16"/>';
+
+    // Patio of flagstones at the bottom, with a low brick edge.
+    s += '<rect x="0" y="434" width="' + YARD_W + '" height="' + (YARD_H - 434) + '" fill="url(#cgFlag)"/>' +
+      '<rect x="0" y="430" width="' + YARD_W + '" height="6" fill="#b37a55"/>';
+
+    // Pebble Path: stepping stones up the middle grass path.
+    if (state.decor.pebbles) {
+      let st = '<g fill="#e3ddd2" stroke="#b9b0a1" stroke-width="1">';
+      for (let y = 420; y > 30; y -= 26) st += '<ellipse cx="' + (262 + (y % 52 ? 3 : -3)) + '" cy="' + y + '" rx="9" ry="7"/>';
+      s += st + '</g>';
+    }
+    DECOR.forEach(function (d) { if (state.decor[d.id]) s += decorTopSvg(d.id); });
+    return s + '</svg>';
+  }
+
+  // A small butterfly. The wings flap by squashing sideways (scaleX).
+  function butterflySvg(c1, c2) {
+    return '<svg viewBox="-10 -8 20 16" aria-hidden="true"><g class="cg-wings">' +
+      '<path d="M0 0 C-4 -9 -11 -6 -8 0 C-10 5 -4 7 0 1z" fill="' + c1 + '"/>' +
+      '<path d="M0 0 C4 -9 11 -6 8 0 C10 5 4 7 0 1z" fill="' + c1 + '"/>' +
+      '<circle cx="-5" cy="-3" r="1.4" fill="' + c2 + '"/><circle cx="5" cy="-3" r="1.4" fill="' + c2 + '"/></g>' +
+      '<ellipse rx="1" ry="5" fill="#2b2230"/></svg>';
+  }
+
+  // The moving layer: light for the time of day, cloud shadows, butterflies,
+  // and fireflies after sunset. Nothing here can be tapped.
+  function yardFxHtml(tod) {
+    let s = '<div class="cg-fx">';
+    if (tod === "day" || tod === "dawn") s += '<i class="cg-cloudshade c1"></i><i class="cg-cloudshade c2"></i>';
+    if (tod !== "night") {
+      // More butterflies once you have a Butterfly House.
+      const flies = [["#f39a2b", "#2b2230"], ["#f7e58a", "#e3a43a"], ["#8fb8f0", "#fff"]];
+      if (state.decor.butterfly_house) flies.push(["#f2a7c3", "#fff"], ["#fffdf6", "#f2c230"]);
+      flies.forEach(function (c, i) {
+        s += '<span class="cg-fly f' + (i % 3) + '" style="animation-delay:-' + (i * 4.5) + 's;">' + butterflySvg(c[0], c[1]) + '</span>';
+      });
+    } else {
+      for (let i = 0; i < 9; i++) {
+        s += '<i class="cg-firefly" style="left:' + (8 + i * 10) + '%;top:' + (12 + (i * 37) % 70) + '%;animation-delay:-' + (i * 0.6).toFixed(1) + 's;"></i>';
+      }
+    }
+    s += '<i class="cg-tint"></i>';
+    // After the tint, so lantern light stays warm and bright at dusk and night.
+    if (state.decor.lantern && (tod === "dusk" || tod === "night")) {
+      s += '<i class="cg-lamp" style="left:37.5%;"></i><i class="cg-lamp" style="left:62.5%;"></i>';
+    }
+    return s + '</div>';
   }
 
   // Seed packet button for the "choose a seed" picker.
@@ -5074,26 +5293,27 @@
     return s + '</div>';
   }
 
-  // One raised garden bed. It shows the plant drawing, a wooden plant label with
-  // the common name and the scientific (Latin) name, and a small growth bar.
+  // One raised garden bed, seen from above. It's a real button laid over the
+  // lawn picture at its spot (bedStyle), holding the plants drawn from above,
+  // and a small plant marker with the common name and the scientific name.
   function plotHtml(p, i) {
     const sel = selectedPlot === i ? " sel" : "";
     if (!p) {
-      return '<button class="cg-plot empty' + sel + '" data-plot="' + i + '" aria-label="Empty bed, tap to plant">' +
-        '<span class="cg-soil"></span><span class="cg-add">＋ Plant</span></button>';
+      return '<button class="cg-bed empty' + sel + '" style="' + bedStyle(i) + '" data-plot="' + i + '" aria-label="Empty bed, tap to plant">' +
+        '<span class="cg-add">＋</span></button>';
     }
     const f = getFlower(p.flowerId);
     const st = growthStage(p.growth);
     const next = STAGES[st + 1];
     const pct = next ? Math.round(((p.growth - STAGES[st].at) / (next.at - STAGES[st].at)) * 100) : 100;
-    return '<button class="cg-plot' + (st === 3 ? " bloom" : "") + sel + '" data-plot="' + i + '" aria-label="' +
-      (f ? f.name : "Flower") + ', ' + STAGES[st].name + '">' +
-      '<span class="cg-soil"></span>' +
-      plantSvg(p.flowerId, st) +
-      '<span class="cg-label"><b>' + (f ? f.name : "") + '</b><i>' + (f ? f.latin : "") + '</i></span>' +
-      // A bloom shows a "ready" tag; anything still growing shows its growth bar.
-      (st === 3 ? '<span class="cg-ready">✿ Ready to harvest</span>'
-                : '<span class="mini"><i style="width:' + Math.max(4, pct) + '%"></i></span>') + '</button>';
+    return '<button class="cg-bed' + (st === 3 ? " bloom" : "") + sel + '" style="' + bedStyle(i) + '" data-plot="' + i + '" aria-label="' +
+      (f ? f.name : "Flower") + ', ' + STAGES[st].name + (st === 3 ? ", ready to harvest" : "") + '">' +
+      topPlantSvg(p.flowerId, st) +
+      // Bees come to visit a bed that's in full bloom (that's pollination!).
+      (st === 3 ? '<i class="cg-bee"></i><i class="cg-bee b2"></i>' : '') +
+      '<span class="cg-marker' + (st === 3 ? " ready" : "") + '"><b>' + (st === 3 ? "✿ " : "") + (f ? f.name : "") + '</b><i>' + (f ? f.latin : "") + '</i>' +
+      // A thin growth bar while it's still growing.
+      (st === 3 ? '' : '<u><s style="width:' + Math.max(4, pct) + '%"></s></u>') + '</span></button>';
   }
 
   function gardenTabHtml() {
@@ -5111,27 +5331,28 @@
       '<div class="cg-sign-sub">' + (lv.level >= MAX_LEVEL ? "Your garden is fully grown. Just enjoy it." : lv.into + " / " + lv.span + " XP to Level " + (lv.level + 1) + ". Every match helps!") + '</div>' +
       '</div></div>';
 
-    // The garden picture: sky and fence at the back, beds on the lawn, patio in front.
-    html += '<div class="cg-scene tod-' + tod + '">';
-    html += sceneBackHtml(tod);
-    html += '<div class="cg-lawn">' + fireflyHtml(tod);
+    // The garden picture, seen from above (see "Visual pass 2" in the art code).
+    html += '<div class="cg-yard tod-' + tod + '">';
+    html += yardGroundSvg();
+    for (let i = 0; i < total; i++) {
+      if (i < state.plots.length) html += plotHtml(state.plots[i], i);
+      else {
+        // Beds you haven't earned yet are just marked out on the lawn with
+        // string and stakes. Only the next one to open says when.
+        const unlockAt = (function () { for (let l = 1; l <= MAX_LEVEL; l++) { if (plotCount(l) > i) return l; } return MAX_LEVEL; })();
+        const isNext = i === state.plots.length;
+        html += '<div class="cg-future' + (isNext ? " next" : "") + '" style="' + bedStyle(i) + '">' +
+          (isNext ? '<span>Opens at Lv ' + unlockAt + '</span>' : '') + '</div>';
+      }
+    }
     if (state.visitor) {
       html += '<button class="cg-visitor" id="cg-visitor" aria-label="Say hello to ' + state.visitor.name + '">' +
         state.visitor.icon + '<span>Say hi!</span></button>';
     }
-    html += '<div class="cg-plots">';
-    // Only show one row of locked beds (the next ones you'll earn) so the
-    // garden doesn't fill up with padlocks.
-    const shown = Math.min(total, Math.ceil((state.plots.length + 1) / 3) * 3);
-    for (let i = 0; i < shown; i++) {
-      if (i < state.plots.length) html += plotHtml(state.plots[i], i);
-      else {
-        const unlockAt = (function () { for (let l = 1; l <= MAX_LEVEL; l++) { if (plotCount(l) > i) return l; } return MAX_LEVEL; })();
-        html += '<div class="cg-plot cg-lock"><span>🔒</span>Opens at Lv ' + unlockAt + '</div>';
-      }
+    if (!DECOR.some(function (d) { return state.decor[d.id]; })) {
+      html += '<span class="cg-hint">Decorations from the Shop will appear here 🏮</span>';
     }
-    html += '</div></div>';
-    html += sceneFrontHtml();
+    html += yardFxHtml(tod);
     html += '</div>';
 
     // What happens when you tap a bed (the "detail card").
