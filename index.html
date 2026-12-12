@@ -4709,19 +4709,19 @@
       ".tod-dusk .cg-lawn{filter:saturate(.9) brightness(.93);}",
       ".tod-night .cg-lawn{filter:saturate(.75) brightness(.7);}",
       ".cg-plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1;}",
-      ".cg-plot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:122px;padding:6px 4px 8px;border-radius:16px;border:4px solid #b98a56;background:#6e4c30;box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 3px 0 #8a6238;cursor:pointer;color:#4a3a28;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s;}",
+      ".cg-plot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:128px;padding:4px 4px 8px;border-radius:16px;border:4px solid #b98a56;background:#6e4c30;box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 3px 0 #8a6238;cursor:pointer;color:#4a3a28;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s;}",
       ".cg-plot:active{transform:scale(.96);}",
       ".cg-soil{position:absolute;inset:0;border-radius:11px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 3px,transparent 3px 10px),radial-gradient(circle at 30% 20%,#86603d,#5e4029);pointer-events:none;}",
       ".cg-plot.sel{border-color:#fff3c4;box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 0 0 3px #ffd66b,0 3px 0 #8a6238;}",
       ".cg-plot.empty{justify-content:center;}",
       ".cg-plot.empty .cg-soil{opacity:.75;}",
       ".cg-add{position:relative;background:rgba(255,248,232,.92);color:#5a8f3e;border-radius:999px;padding:5px 10px;font-weight:800;font-size:12px;box-shadow:0 2px 0 rgba(0,0,0,.15);}",
-      ".cg-plant{position:relative;width:64px;height:64px;margin-bottom:2px;}",
+      ".cg-plant{position:relative;width:76px;height:76px;margin-bottom:-6px;}",
       ".cg-plot.bloom .cg-plant .cg-head,.cg-detail-art .cg-head{transform-origin:32px 30px;animation:cgSway 3s ease-in-out infinite;}",
       ".cg-plot.bloom{box-shadow:inset 0 3px 6px rgba(0,0,0,.3),0 0 16px rgba(255,236,150,.85),0 3px 0 #8a6238;}",
       "@keyframes cgSway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}",
-      ".cg-ready{position:absolute;top:5px;left:50%;transform:translateX(-50%);background:#f2c35b;color:#4a3a28;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;z-index:1;animation:cgPulse 1.8s ease-in-out infinite;}",
-      "@keyframes cgPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.08);}}",
+      ".cg-ready{position:relative;margin-top:4px;background:#f2c35b;color:#4a3a28;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;animation:cgPulse 1.8s ease-in-out infinite;}",
+      "@keyframes cgPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}",
       ".cg-label{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;background:#fdf3dc;border:1px solid #d9b98a;border-radius:7px;padding:3px 3px 2px;line-height:1.15;box-shadow:0 2px 0 rgba(0,0,0,.18);}",
       ".cg-label b{font-size:11px;font-weight:800;color:#4a3a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}",
       ".cg-label i{font-family:Georgia,serif;font-size:9.5px;color:#7a6346;overflow-wrap:anywhere;}",
@@ -5089,10 +5089,11 @@
     return '<button class="cg-plot' + (st === 3 ? " bloom" : "") + sel + '" data-plot="' + i + '" aria-label="' +
       (f ? f.name : "Flower") + ', ' + STAGES[st].name + '">' +
       '<span class="cg-soil"></span>' +
-      (st === 3 ? '<span class="cg-ready">Ready ✿</span>' : '') +
       plantSvg(p.flowerId, st) +
       '<span class="cg-label"><b>' + (f ? f.name : "") + '</b><i>' + (f ? f.latin : "") + '</i></span>' +
-      '<span class="mini"><i style="width:' + Math.max(4, pct) + '%"></i></span></button>';
+      // A bloom shows a "ready" tag; anything still growing shows its growth bar.
+      (st === 3 ? '<span class="cg-ready">✿ Ready to harvest</span>'
+                : '<span class="mini"><i style="width:' + Math.max(4, pct) + '%"></i></span>') + '</button>';
   }
 
   function gardenTabHtml() {
