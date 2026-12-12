@@ -4678,20 +4678,101 @@
       ".frpg-bar{height:10px;background:#efe3c9;border-radius:999px;overflow:hidden;margin:4px 0;}",
       ".frpg-bar > i{display:block;height:100%;background:linear-gradient(90deg,#a7d08c,#7fb069);transition:width .3s;border-radius:999px;}",
       ".frpg-bar.gold > i{background:linear-gradient(90deg,#f6d77a,#e9b949);}",
-      ".cg-scene{background:linear-gradient(#cfe9f7 0%,#eaf6e3 38%,#c9e3a8 38%,#a9cf86 100%);border-radius:16px;padding:10px 8px 12px;border:1px solid #d9c9a0;position:relative;}",
-      ".cg-decor{display:flex;flex-wrap:wrap;gap:4px;min-height:26px;font-size:20px;justify-content:center;padding-bottom:6px;}",
-      ".cg-plots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}",
-      ".cg-plot{background:linear-gradient(#a37b52,#8a6642);border:2px solid #6f5233;border-radius:14px;padding:6px 2px;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#fff8eb;font-weight:700;font-size:10px;position:relative;}",
-      ".cg-plot.sel{outline:3px solid #fff6d6;}",
-      ".cg-plot.empty{background:rgba(163,123,82,.45);border-style:dashed;}",
-      ".cg-plot.bloom{box-shadow:0 0 14px rgba(255,236,150,.9);animation:cgSway 2.4s ease-in-out infinite;}",
-      ".cg-plot .em{font-size:30px;line-height:1.1;}",
-      ".cg-plot .mini{width:80%;height:4px;background:rgba(0,0,0,.25);border-radius:3px;margin-top:4px;overflow:hidden;}",
-      ".cg-plot .mini i{display:block;height:100%;background:#ffe9a8;}",
-      ".cg-lock{background:rgba(120,100,80,.25);border:2px dashed #b9a787;color:#8a7358;cursor:default;}",
-      "@keyframes cgSway{0%,100%{transform:rotate(-1.5deg);}50%{transform:rotate(1.5deg);}}",
-      ".cg-visitor{position:absolute;top:6px;right:10px;font-size:34px;cursor:pointer;animation:cgHop 1.4s ease-in-out infinite;background:none;border:none;}",
-      "@keyframes cgHop{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}",
+      // ---- Garden sign (level card) ----
+      ".cg-sign{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff7e6,#fbeccd);border:2px solid #e2c38f;border-radius:16px;padding:9px 12px;margin-bottom:10px;box-shadow:0 2px 0 #d7b37a;}",
+      ".cg-lvl{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px Georgia,serif;color:#fff;background:radial-gradient(circle at 35% 30%,#a8d68a,#5e9a48);border:2px solid #fff6dc;box-shadow:0 2px 6px rgba(70,110,50,.35);}",
+      ".cg-sign-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;}",
+      ".cg-sign-top strong{font:800 15px Georgia,serif;color:#4a3a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+      ".cg-sign-top span{font-size:11px;color:#8a7358;font-weight:700;white-space:nowrap;}",
+      ".cg-sign-sub{font-size:11px;color:#8a7358;}",
+      // ---- The garden picture ----
+      ".cg-scene{position:relative;border-radius:20px;overflow:hidden;border:2px solid #d9c49a;background:#9cc97a;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);}",
+      ".cg-sky{position:relative;height:78px;background:linear-gradient(#bfe3f5,#e8f6fd);overflow:hidden;}",
+      ".tod-dawn .cg-sky{background:linear-gradient(#ffcfae,#fdebcf);}",
+      ".tod-dusk .cg-sky{background:linear-gradient(#e9a07e,#cfa3c9);}",
+      ".tod-night .cg-sky{background:linear-gradient(#1f2a52,#45508a);}",
+      ".cg-sun{position:absolute;top:10px;right:16px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff6c2,#ffd65a);box-shadow:0 0 18px 6px rgba(255,222,110,.55);}",
+      ".tod-dusk .cg-sun{top:30px;background:radial-gradient(circle,#ffe2b0,#ff9e5e);box-shadow:0 0 18px 6px rgba(255,150,90,.5);}",
+      ".cg-sun.moon{background:radial-gradient(circle at 60% 40%,#fffdf0,#e6e4cf);box-shadow:0 0 16px 4px rgba(230,230,255,.35);}",
+      ".cg-cloud{position:absolute;height:12px;width:44px;border-radius:12px;background:rgba(255,255,255,.85);animation:cgDrift 38s linear infinite;}",
+      ".cg-cloud::before{content:'';position:absolute;left:10px;top:-7px;width:20px;height:16px;border-radius:50%;background:inherit;}",
+      ".cg-cloud.c1{top:12px;left:-50px;}",
+      ".cg-cloud.c2{top:28px;left:-50px;width:34px;animation-duration:52s;animation-delay:-20s;opacity:.8;}",
+      "@keyframes cgDrift{from{transform:translateX(0);}to{transform:translateX(480px);}}",
+      ".cg-fence{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#fbf3e1 0 9px,transparent 9px 16px),linear-gradient(transparent 6px,#eadbb9 6px 10px,transparent 10px 16px,#eadbb9 16px 20px,transparent 20px);border-bottom:3px solid #6f9a4f;}",
+      ".tod-night .cg-fence{filter:brightness(.62);}",
+      ".cg-lights{position:absolute;left:0;right:0;bottom:20px;height:10px;background:radial-gradient(circle,#fff2a8 0 2px,rgba(255,230,120,.5) 3px,transparent 5px) 0 0/22px 10px repeat-x;animation:cgTwinkle 2.6s ease-in-out infinite;}",
+      "@keyframes cgTwinkle{0%,100%{opacity:.75;}50%{opacity:1;}}",
+      ".cg-deco{position:absolute;bottom:2px;line-height:1;filter:drop-shadow(0 3px 2px rgba(50,40,20,.3));}",
+      // ---- Lawn and beds ----
+      ".cg-lawn{position:relative;padding:12px 10px 10px;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.6px) 0 0/14px 14px,repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 26px,rgba(0,0,0,.025) 26px 52px),linear-gradient(#a7d283,#8fc26c);}",
+      ".tod-dusk .cg-lawn{filter:saturate(.9) brightness(.93);}",
+      ".tod-night .cg-lawn{filter:saturate(.75) brightness(.7);}",
+      ".cg-plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1;}",
+      ".cg-plot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:122px;padding:6px 4px 8px;border-radius:16px;border:4px solid #b98a56;background:#6e4c30;box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 3px 0 #8a6238;cursor:pointer;color:#4a3a28;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s;}",
+      ".cg-plot:active{transform:scale(.96);}",
+      ".cg-soil{position:absolute;inset:0;border-radius:11px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 3px,transparent 3px 10px),radial-gradient(circle at 30% 20%,#86603d,#5e4029);pointer-events:none;}",
+      ".cg-plot.sel{border-color:#fff3c4;box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 0 0 3px #ffd66b,0 3px 0 #8a6238;}",
+      ".cg-plot.empty{justify-content:center;}",
+      ".cg-plot.empty .cg-soil{opacity:.75;}",
+      ".cg-add{position:relative;background:rgba(255,248,232,.92);color:#5a8f3e;border-radius:999px;padding:5px 10px;font-weight:800;font-size:12px;box-shadow:0 2px 0 rgba(0,0,0,.15);}",
+      ".cg-plant{position:relative;width:64px;height:64px;margin-bottom:2px;}",
+      ".cg-plot.bloom .cg-plant .cg-head,.cg-detail-art .cg-head{transform-origin:32px 30px;animation:cgSway 3s ease-in-out infinite;}",
+      ".cg-plot.bloom{box-shadow:inset 0 3px 6px rgba(0,0,0,.3),0 0 16px rgba(255,236,150,.85),0 3px 0 #8a6238;}",
+      "@keyframes cgSway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}",
+      ".cg-ready{position:absolute;top:5px;left:50%;transform:translateX(-50%);background:#f2c35b;color:#4a3a28;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;z-index:1;animation:cgPulse 1.8s ease-in-out infinite;}",
+      "@keyframes cgPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.08);}}",
+      ".cg-label{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;background:#fdf3dc;border:1px solid #d9b98a;border-radius:7px;padding:3px 3px 2px;line-height:1.15;box-shadow:0 2px 0 rgba(0,0,0,.18);}",
+      ".cg-label b{font-size:11px;font-weight:800;color:#4a3a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}",
+      ".cg-label i{font-family:Georgia,serif;font-size:9.5px;color:#7a6346;overflow-wrap:anywhere;}",
+      ".cg-plot .mini{position:relative;width:86%;height:5px;background:rgba(0,0,0,.3);border-radius:3px;margin-top:5px;overflow:hidden;}",
+      ".cg-plot .mini i{display:block;height:100%;background:linear-gradient(90deg,#c8e89e,#ffe9a8);border-radius:3px;}",
+      ".cg-lock{cursor:default;justify-content:center;gap:4px;background:rgba(255,255,255,.16);border:3px dashed rgba(255,255,255,.55);box-shadow:none;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 2px rgba(40,60,20,.5);text-align:center;}",
+      ".cg-lock span{font-size:22px;}",
+      ".cg-visitor{position:absolute;z-index:3;top:42%;left:4%;display:flex;flex-direction:column;align-items:center;background:none;border:none;font-size:34px;line-height:1;cursor:pointer;animation:cgWander 9s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(40,50,20,.3));padding:6px;}",
+      ".cg-visitor span{font:800 10px system-ui,sans-serif;background:#fff8eb;color:#4a3a28;border-radius:999px;padding:2px 7px;margin-top:2px;box-shadow:0 2px 4px rgba(0,0,0,.18);}",
+      "@keyframes cgWander{0%,100%{transform:translate(0,0);}25%{transform:translate(90px,-14px);}50%{transform:translate(220px,8px);}75%{transform:translate(110px,18px);}}",
+      ".cg-firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6a0;box-shadow:0 0 8px 3px rgba(255,240,120,.7);animation:cgFly 4.5s ease-in-out infinite;z-index:2;pointer-events:none;}",
+      "@keyframes cgFly{0%,100%{transform:translate(0,0);opacity:.2;}50%{transform:translate(14px,-18px);opacity:1;}}",
+      // ---- Patio strip in front ----
+      ".cg-patio{position:relative;height:56px;background:linear-gradient(#cdb48a,#bba074);border-top:3px solid #a98d62;}",
+      ".tod-night .cg-patio{filter:brightness(.7);}",
+      ".cg-stones i{position:absolute;top:16px;width:26px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ece6dc,#b8afa1);box-shadow:0 2px 0 rgba(0,0,0,.2);}",
+      ".cg-stones i:nth-child(odd){top:26px;}",
+      ".cg-patio .cg-deco{bottom:8px;}",
+      ".cg-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 14px;text-align:center;font-size:11px;font-weight:700;color:#6b5640;}",
+      // ---- Detail card and seed packets ----
+      ".cg-detail{margin-top:10px;background:#fff;border:2px solid #efdcb8;border-radius:18px;padding:12px;scroll-margin-bottom:12px;}",
+      ".cg-detail-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}",
+      ".cg-detail-head strong{font:800 15px Georgia,serif;}",
+      ".cg-detail-head span{font-size:12px;color:#8a7358;font-weight:700;}",
+      ".cg-packets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}",
+      ".cg-packet{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:14px 4px 8px;min-height:118px;border-radius:12px;border:1px solid #e2cfa9;background:linear-gradient(var(--band) 0 9px,#fffaf0 9px);box-shadow:0 2px 0 #e0c99c;cursor:pointer;font:inherit;color:#4a3a28;-webkit-tap-highlight-color:transparent;}",
+      ".cg-packet:active{transform:scale(.96);}",
+      ".cg-packet-art{width:46px;height:46px;}",
+      ".cg-pname{font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;}",
+      ".cg-platin{font-family:Georgia,serif;font-style:italic;font-size:9.5px;color:#7a6346;line-height:1.15;text-align:center;overflow-wrap:anywhere;}",
+      ".cg-packet.locked{filter:grayscale(.85);opacity:.6;cursor:not-allowed;}",
+      ".cg-plock{font-size:10px;font-weight:800;color:#6b5640;margin-top:2px;}",
+      ".cg-detail-row{display:flex;gap:10px;align-items:center;}",
+      ".cg-detail-art{flex-shrink:0;width:84px;height:84px;background:radial-gradient(circle at 50% 85%,#e9dcc2 0 40%,transparent 41%);}",
+      ".cg-detail-name{font:800 17px Georgia,serif;color:#4a3a28;}",
+      ".cg-detail-latin{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#7a6346;margin-bottom:3px;}",
+      ".cg-track{display:flex;justify-content:space-between;margin:10px 0 6px;position:relative;}",
+      ".cg-track::before{content:'';position:absolute;left:12%;right:12%;top:13px;height:3px;background:#efe3c9;border-radius:2px;}",
+      ".cg-track span{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;font-size:10px;font-weight:700;color:#b3a083;}",
+      ".cg-track b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#f6efe0;border:2px solid #efe3c9;font-size:14px;}",
+      ".cg-track .done{color:#5a8f3e;}",
+      ".cg-track .done b{background:#e4f2d8;border-color:#a7d08c;}",
+      ".cg-track .now{color:#4a3a28;}",
+      ".cg-track .now b{background:#fff3c4;border-color:#f2c35b;box-shadow:0 0 0 3px rgba(242,195,91,.3);}",
+      ".cg-science{font-size:12px;line-height:1.4;background:#f3f8ee;border:1px solid #cfe3c0;border-radius:12px;padding:8px 10px;color:#3f5a32;}",
+      ".cg-tip{font-size:12px;color:#8a7358;margin-top:6px;}",
+      ".frpg-btn.cg-big{min-height:42px;padding:10px 14px;font-size:13px;border-radius:12px;flex:1;}",
+      // ---- Phone: the garden opens as a sheet from the bottom of the screen ----
+      "@media (max-width:640px){#flora-rpg-overlay{align-items:flex-end;padding:0;}#flora-rpg-panel{max-width:none;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:none;padding-bottom:env(safe-area-inset-bottom,0px);animation:cgSheet .28s ease-out;}.frpg-head{padding-top:16px;position:relative;}.frpg-head::before{content:'';position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#d9c49a;}}",
+      "@keyframes cgSheet{from{transform:translateY(40px);opacity:.4;}to{transform:none;opacity:1;}}",
+      "@media (prefers-reduced-motion:reduce){.cg-cloud,.cg-lights,.cg-ready,.cg-visitor,.cg-firefly,.cg-plot.bloom .cg-plant .cg-head,.cg-detail-art .cg-head,#flora-rpg-panel{animation:none !important;}}",
       // Cozy cleanup: the ".fgs-" card styles below used to live in the battle
       // module (flora-garden-suite.js) and were dark slate. That module is gone,
       // but the Events tab and the Herbarium cabinet still use these class names,
@@ -4730,76 +4811,356 @@
       (vip ? '<span class="frpg-pill" style="border-color:#e9b949;color:#a8741a;">🌿 Perennial</span>' : '');
   }
 
+  // ===== Garden art (Dec 2026 visual pass) =====
+  // Everything in this block only DRAWS the garden. It doesn't change saves,
+  // prices, XP or any rule; the game logic above is untouched.
+  //
+  // Plain-words tour:
+  //  - FLOWER_LOOKS says what each flower looks like when it blooms: how many
+  //    petals, what shape, and its colours. The shapes follow the real plants
+  //    (a poppy has 4 papery petals, lavender is a spike of tiny buds, a ghost
+  //    orchid has no leaves at all), so the garden quietly teaches what each
+  //    species looks like.
+  //  - plantSvg() turns a flower + growth stage into a small picture (an SVG,
+  //    which is a drawing made of shapes instead of a photo, so it stays sharp
+  //    on any phone and costs almost nothing to download).
+  //  - STAGE_SCIENCE is one short, true sentence about what the plant is doing
+  //    at each stage, shown when you tap a bed.
+  //  - DECOR_SPOTS says where each decoration sits in the garden picture.
+  //  - timeOfDay() picks dawn / day / dusk / night from the phone's clock so the
+  //    sky matches real life.
+
+  // shape:   which drawing to use (see bloomSvg below)
+  // n:       number of petals (where it matters)
+  // petal:   petal colour, mid: a second petal colour, eye: the flower's centre
+  const FLOWER_LOOKS = {
+    sunflower:    { shape: "ray",    n: 16, petal: "#f6c234", mid: "#e9a91c", eye: "#6b3f1d", eyeR: 6.5, len: 9, w: 3.2 },
+    red_poppy:    { shape: "cup",    n: 4,  petal: "#e8473a", mid: "#c7322a", eye: "#2b2230", eyeR: 3.2, r: 7.5 },
+    hibiscus:     { shape: "cup",    n: 5,  petal: "#f06ba8", mid: "#d94b8c", eye: "#a3134f", eyeR: 2.6, r: 7.5, stamen: true },
+    marigold:     { shape: "pompom", n: 14, petal: "#f99a2a", mid: "#e5761a", eye: "#b8560f" },
+    lavender:     { shape: "spike",  petal: "#a77bdb", mid: "#8b5cc7" },
+    bluebell:     { shape: "bells",  petal: "#5b7fe0", mid: "#3f63c9" },
+    thistle:      { shape: "tuft",   petal: "#9b6be0", mid: "#7b4cc6" },
+    daisy:        { shape: "ray",    n: 20, petal: "#ffffff", mid: "#f6d6e3", eye: "#f2c230", eyeR: 4.2, len: 8, w: 2.1 },
+    chamomile:    { shape: "ray",    n: 13, petal: "#ffffff", mid: "#f3f3ea", eye: "#f5c518", eyeR: 5, len: 6.5, w: 2.4, dome: true },
+    jasmine:      { shape: "star",   n: 5,  petal: "#fffdf6", mid: "#f3ecd9", eye: "#f2d06b" },
+    ghost_orchid: { shape: "orchid", petal: "#fbfdfb", mid: "#d9f2ea", eye: "#c9e6dc", leafless: true },
+    rose:         { shape: "rose",   petal: "#e0344f", mid: "#b51f3c", eye: "#8f1530" }
+  };
+
+  // One true sentence per growth stage (Seed, Sprout, Bud, Bloom).
+  const STAGE_SCIENCE = [
+    "Inside the seed coat, a tiny embryo waits for water and warmth before it germinates.",
+    "The first seed leaves (cotyledons) have opened and are making food from sunlight.",
+    "Green sepals wrap the young flower to protect it while the petals form inside.",
+    "Open petals guide pollinators in. When pollen reaches the pistil, new seeds can start."
+  ];
+
+  // Where decorations sit. "back" = along the fence, "front" = the patio strip.
+  // left is a % across the garden picture; size is the emoji size in px.
+  const DECOR_SPOTS = {
+    greenhouse:      { zone: "back",  left: 3,  size: 34 },
+    trellis:         { zone: "back",  left: 24, size: 28 },
+    lantern:         { zone: "back",  left: 44, size: 26 },
+    butterfly_house: { zone: "back",  left: 63, size: 28 },
+    birdbath:        { zone: "back",  left: 82, size: 28 },
+    bench:           { zone: "front", left: 4,  size: 30 },
+    watering_can:    { zone: "front", left: 30, size: 26 },
+    tea_table:       { zone: "front", left: 78, size: 28 }
+    // pebbles (stepping stones) and fairy_lights (glowing string on the fence)
+    // are drawn as part of the scene itself, not as a single emoji.
+  };
+
+  function timeOfDay() {
+    const h = new Date().getHours();
+    if (h >= 5 && h < 8) return "dawn";
+    if (h >= 8 && h < 17) return "day";
+    if (h >= 17 && h < 20) return "dusk";
+    return "night";
+  }
+
+  // Small helper: build an SVG <ellipse> rotated around the flower's centre.
+  function petalEllipse(cx, cy, dist, rx, ry, angle, fill) {
+    return '<ellipse cx="' + cx + '" cy="' + (cy - dist) + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill +
+      '" transform="rotate(' + angle.toFixed(1) + ' ' + cx + ' ' + cy + ')"/>';
+  }
+
+  // Draws just the flower head for a bloom, centred at (cx, cy).
+  function bloomSvg(look, cx, cy) {
+    let s = "";
+    let i;
+    switch (look.shape) {
+      case "ray": // daisy family: many thin petals around a disc of tiny florets
+        for (i = 0; i < look.n; i++) {
+          s += petalEllipse(cx, cy, look.len * 0.75, look.w, look.len * 0.62, (360 / look.n) * i, i % 2 ? look.mid : look.petal);
+        }
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + look.eyeR + '" fill="' + look.eye + '"/>';
+        if (look.dome) s += '<circle cx="' + (cx - 1.4) + '" cy="' + (cy - 1.6) + '" r="' + (look.eyeR * 0.45) + '" fill="#fff3a8" opacity=".7"/>';
+        else s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (look.eyeR * 0.55) + '" fill="#000" opacity=".18"/>';
+        break;
+      case "cup": // poppy / hibiscus: a few big rounded petals
+        for (i = 0; i < look.n; i++) {
+          const a = ((360 / look.n) * i - 90) * Math.PI / 180;
+          s += '<circle cx="' + (cx + Math.cos(a) * look.r * 0.62).toFixed(1) + '" cy="' + (cy + Math.sin(a) * look.r * 0.62).toFixed(1) +
+            '" r="' + look.r + '" fill="' + (i % 2 ? look.mid : look.petal) + '" opacity=".96"/>';
+        }
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + look.eyeR + '" fill="' + look.eye + '"/>';
+        if (look.stamen) {
+          s += '<path d="M' + cx + ' ' + cy + ' q5 -4 9 -10" stroke="#ffd34d" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="' + (cx + 9) + '" cy="' + (cy - 10) + '" r="1.8" fill="#ffd34d"/>';
+        }
+        break;
+      case "pompom": // marigold: ruffled rings of short petals
+        for (i = 0; i < look.n; i++) s += petalEllipse(cx, cy, 6.5, 3.6, 3.6, (360 / look.n) * i, look.mid);
+        for (i = 0; i < 10; i++) s += petalEllipse(cx, cy, 3.6, 3.2, 3.2, 36 * i + 18, look.petal);
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + look.eye + '"/>';
+        break;
+      case "spike": // lavender: a tall spike of tiny buds
+        for (i = 0; i < 7; i++) {
+          const y = cy + 10 - i * 3.6;
+          const w = 3.4 - i * 0.25;
+          s += '<ellipse cx="' + (cx - 2.2) + '" cy="' + y + '" rx="' + w + '" ry="2.3" fill="' + look.mid + '"/>' +
+            '<ellipse cx="' + (cx + 2.2) + '" cy="' + (y - 1.2) + '" rx="' + w + '" ry="2.3" fill="' + look.petal + '"/>';
+        }
+        break;
+      case "bells": // bluebell: bells hanging from one side of an arching stem
+        s += '<path d="M' + cx + ' ' + (cy + 12) + ' C' + cx + ' ' + (cy - 4) + ' ' + (cx + 8) + ' ' + (cy - 10) + ' ' + (cx + 14) + ' ' + (cy - 6) + '" stroke="#5a8f3e" stroke-width="2" fill="none"/>';
+        [[2, 6], [6, -2], [11, -5]].forEach(function (b) {
+          const bx = cx + b[0], by = cy + b[1];
+          s += '<path d="M' + (bx - 3.4) + ' ' + (by + 1) + ' q3.4 -6 6.8 0 l1 4 q-4.4 2 -8.8 0z" fill="' + look.petal + '"/>' +
+            '<path d="M' + (bx - 4.4) + ' ' + (by + 5) + ' q4.4 1.6 8.8 0" stroke="' + look.mid + '" stroke-width="1.2" fill="none"/>';
+        });
+        break;
+      case "tuft": // thistle: a spiny green cup with a purple brush on top
+        for (i = 0; i < 11; i++) {
+          const a = (-150 + i * 12) * Math.PI / 180;
+          s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a) * 10).toFixed(1) + '" y2="' + (cy + Math.sin(a) * 10).toFixed(1) +
+            '" stroke="' + (i % 2 ? look.petal : look.mid) + '" stroke-width="2.2" stroke-linecap="round"/>';
+        }
+        s += '<ellipse cx="' + cx + '" cy="' + (cy + 4) + '" rx="6" ry="5.5" fill="#6f9a4a"/>' +
+          '<path d="M' + (cx - 5) + ' ' + (cy + 2) + ' l10 5 M' + (cx + 5) + ' ' + (cy + 2) + ' l-10 5" stroke="#4f7a32" stroke-width="1"/>';
+        break;
+      case "star": // jasmine: five pointed petals, waxy white
+        for (i = 0; i < look.n; i++) {
+          s += '<path d="M' + cx + ' ' + cy + ' q-3.4 -6 0 -11 q3.4 5 0 11z" fill="' + (i % 2 ? look.mid : look.petal) +
+            '" stroke="#e6dcc0" stroke-width=".5" transform="rotate(' + (72 * i) + ' ' + cx + ' ' + cy + ')"/>';
+        }
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="1.8" fill="' + look.eye + '"/>';
+        break;
+      case "orchid": // ghost orchid: white lip with two long curling tails
+        s += '<path d="M' + (cx - 2) + ' ' + (cy + 2) + ' C' + (cx - 6) + ' ' + (cy + 10) + ' ' + (cx - 12) + ' ' + (cy + 14) + ' ' + (cx - 9) + ' ' + (cy + 19) +
+          ' M' + (cx + 2) + ' ' + (cy + 2) + ' C' + (cx + 6) + ' ' + (cy + 10) + ' ' + (cx + 12) + ' ' + (cy + 14) + ' ' + (cx + 9) + ' ' + (cy + 19) +
+          '" stroke="' + look.petal + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        s += petalEllipse(cx, cy, 5, 2, 5, -55, look.mid) + petalEllipse(cx, cy, 5, 2, 5, 55, look.mid) + petalEllipse(cx, cy, 5, 2, 5.5, 0, look.mid);
+        s += '<path d="M' + (cx - 6) + ' ' + (cy + 1) + ' q6 9 12 0 q-6 3 -12 0z" fill="' + look.petal + '" stroke="#cfe7de" stroke-width=".6"/>';
+        break;
+      case "rose": // rose: petals wrapped in a spiral
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="9.5" fill="' + look.mid + '"/>';
+        s += '<circle cx="' + (cx - 1) + '" cy="' + (cy - 1) + '" r="7.2" fill="' + look.petal + '"/>';
+        s += '<path d="M' + (cx - 5) + ' ' + cy + ' a5 5 0 1 1 5 5 a3.4 3.4 0 1 1 -3 -4 a1.8 1.8 0 1 1 2 2" stroke="' + look.eye + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+        break;
+      default:
+        for (i = 0; i < 5; i++) s += petalEllipse(cx, cy, 5, 4, 5, 72 * i, "#f2a7c3");
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#f6d36b"/>';
+    }
+    return s;
+  }
+
+  // The whole plant for a growth stage (0 Seed, 1 Sprout, 2 Bud, 3 Bloom).
+  // Drawn in a 64 x 64 box; the soil line is at y = 58.
+  function plantSvg(flowerId, stage, cls) {
+    const look = FLOWER_LOOKS[flowerId] || { shape: "default", petal: "#f2a7c3", mid: "#e88bb0" };
+    const stem = "#5a8f3e", leaf = "#79b04f", leafDark = "#5f9640";
+    let s = '<svg class="' + (cls || "cg-plant") + '" viewBox="0 0 64 64" aria-hidden="true">';
+    s += '<ellipse cx="32" cy="58" rx="15" ry="3.6" fill="#3e2a1a" opacity=".45"/>'; // soft shadow
+
+    if (stage <= 0) {
+      // Seed: a little mound of soil with the seed peeking out.
+      s += '<path d="M18 58 q14 -12 28 0z" fill="#7a5434"/>' +
+        '<ellipse cx="32" cy="52" rx="4" ry="2.8" fill="#c79a5b" transform="rotate(-20 32 52)"/>' +
+        '<path d="M30 51 q2 -1 4 0" stroke="#f3e1b8" stroke-width=".8" fill="none"/>';
+    } else if (stage === 1) {
+      // Sprout: a short stem with two round seed leaves (cotyledons).
+      s += '<path d="M32 58 q-1 -9 0 -16" stroke="' + stem + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="25.5" cy="41" rx="6.5" ry="3.6" fill="' + leaf + '" transform="rotate(-24 25.5 41)"/>' +
+        '<ellipse cx="38.5" cy="40" rx="6.5" ry="3.6" fill="' + leafDark + '" transform="rotate(24 38.5 40)"/>';
+    } else {
+      const top = stage === 2 ? 24 : 20;
+      if (!look.leafless) {
+        s += '<path d="M32 58 C31 46 33 36 32 ' + top + '" stroke="' + stem + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+          '<path d="M32 48 q-11 -3 -14 -11 q9 0 14 8z" fill="' + leaf + '"/>' +
+          '<path d="M32 42 q11 -2 14 -10 q-9 0 -14 7z" fill="' + leafDark + '"/>';
+      } else {
+        // The ghost orchid has no leaves: its flat green roots do the photosynthesis.
+        s += '<path d="M22 56 q10 -6 20 0 M24 58 q-6 -2 -10 1 M40 58 q6 -2 10 1" stroke="#7fa68c" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+          '<path d="M32 56 C33 46 31 36 32 ' + top + '" stroke="#9bb8a4" stroke-width="1.4" fill="none"/>';
+      }
+      if (stage === 2) {
+        // Bud: a closed flower wrapped in green sepals.
+        s += '<ellipse cx="32" cy="' + (top - 3) + '" rx="4.6" ry="6.4" fill="' + look.petal + '"/>' +
+          '<path d="M27.4 ' + (top - 1) + ' q4.6 -9 9.2 0 q-4.6 4 -9.2 0z" fill="' + leafDark + '"/>';
+      } else {
+        // Bloom: the species' own flower head (see bloomSvg).
+        s += '<g class="cg-head">' + bloomSvg(look, 32, look.shape === "spike" ? 18 : 16) + '</g>';
+      }
+    }
+    return s + '</svg>';
+  }
+
+  // The little scene pieces that sit around the beds.
+  function sceneBackHtml(tod) {
+    let s = '<div class="cg-sky">';
+    s += '<span class="cg-sun ' + (tod === "night" ? "moon" : "") + '"></span>';
+    if (tod !== "night") s += '<span class="cg-cloud c1"></span><span class="cg-cloud c2"></span>';
+    s += '<div class="cg-fence"></div>';
+    if (state.decor.fairy_lights) s += '<div class="cg-lights"></div>';
+    DECOR.forEach(function (d) {
+      const spot = DECOR_SPOTS[d.id];
+      if (!spot || spot.zone !== "back" || !state.decor[d.id]) return;
+      s += '<span class="cg-deco" title="' + d.name + '" style="left:' + spot.left + '%;font-size:' + spot.size + 'px;">' + d.icon + '</span>';
+    });
+    return s + '</div>';
+  }
+
+  function sceneFrontHtml() {
+    let s = '<div class="cg-patio">';
+    if (state.decor.pebbles) {
+      s += '<div class="cg-stones">';
+      for (let i = 0; i < 6; i++) s += '<i style="left:' + (18 + i * 11) + '%;"></i>';
+      s += '</div>';
+    }
+    let any = !!state.decor.pebbles;
+    DECOR.forEach(function (d) {
+      const spot = DECOR_SPOTS[d.id];
+      if (!spot || spot.zone !== "front" || !state.decor[d.id]) return;
+      any = true;
+      s += '<span class="cg-deco" title="' + d.name + '" style="left:' + spot.left + '%;font-size:' + spot.size + 'px;">' + d.icon + '</span>';
+    });
+    if (!any) s += '<span class="cg-hint">Decorations from the Shop will appear around your garden 🏮</span>';
+    return s + '</div>';
+  }
+
+  function fireflyHtml(tod) {
+    if (tod !== "night" && tod !== "dusk") return "";
+    let s = "";
+    for (let i = 0; i < 7; i++) {
+      s += '<i class="cg-firefly" style="left:' + (8 + i * 13) + '%;top:' + (20 + (i * 37) % 60) + '%;animation-delay:' + (i * 0.7).toFixed(1) + 's;"></i>';
+    }
+    return s;
+  }
+
+  // Seed packet button for the "choose a seed" picker.
+  function seedPacketHtml(f, ok, need) {
+    const look = FLOWER_LOOKS[f.id] || {};
+    return '<button class="cg-packet' + (ok ? "" : " locked") + '" data-plant="' + f.id + '" ' + (ok ? "" : "disabled") +
+      ' style="--band:' + (look.petal || f.color) + ';">' +
+      plantSvg(f.id, 3, "cg-packet-art") +
+      '<span class="cg-pname">' + f.name + '</span>' +
+      '<span class="cg-platin">' + f.latin + '</span>' +
+      (ok ? '' : '<span class="cg-plock">🔒 Lv ' + need + '</span>') +
+      '</button>';
+  }
+
+  // Seed -> Sprout -> Bud -> Bloom dots, with the current stage lit up.
+  function stageTrackHtml(st) {
+    let s = '<div class="cg-track">';
+    STAGES.forEach(function (stg, i) {
+      s += '<span class="' + (i < st ? "done" : i === st ? "now" : "") + '"><b>' + stg.icon + '</b>' + stg.name + '</span>';
+    });
+    return s + '</div>';
+  }
+
+  // One raised garden bed. It shows the plant drawing, a wooden plant label with
+  // the common name and the scientific (Latin) name, and a small growth bar.
   function plotHtml(p, i) {
+    const sel = selectedPlot === i ? " sel" : "";
     if (!p) {
-      return '<div class="cg-plot empty ' + (selectedPlot === i ? "sel" : "") + '" data-plot="' + i + '"><div class="em">➕</div>Plant</div>';
+      return '<button class="cg-plot empty' + sel + '" data-plot="' + i + '" aria-label="Empty bed, tap to plant">' +
+        '<span class="cg-soil"></span><span class="cg-add">＋ Plant</span></button>';
     }
     const f = getFlower(p.flowerId);
     const st = growthStage(p.growth);
     const next = STAGES[st + 1];
     const pct = next ? Math.round(((p.growth - STAGES[st].at) / (next.at - STAGES[st].at)) * 100) : 100;
-    const bloomEmoji = f && f.id === "sunflower" ? "🌻" : f && f.id === "rose" ? "🌹" : f && f.id === "hibiscus" ? "🌺" : f && f.id === "lavender" ? "🪻" : "🌸";
-    const em = st === 3 ? bloomEmoji : STAGES[st].icon;
-    return '<div class="cg-plot ' + (st === 3 ? "bloom" : "") + ' ' + (selectedPlot === i ? "sel" : "") + '" data-plot="' + i + '">' +
-      '<div class="em">' + em + '</div>' + (f ? f.name : "") +
-      '<div style="font-weight:600;opacity:.85;">' + STAGES[st].name + '</div>' +
-      '<div class="mini"><i style="width:' + pct + '%"></i></div></div>';
+    return '<button class="cg-plot' + (st === 3 ? " bloom" : "") + sel + '" data-plot="' + i + '" aria-label="' +
+      (f ? f.name : "Flower") + ', ' + STAGES[st].name + '">' +
+      '<span class="cg-soil"></span>' +
+      (st === 3 ? '<span class="cg-ready">Ready ✿</span>' : '') +
+      plantSvg(p.flowerId, st) +
+      '<span class="cg-label"><b>' + (f ? f.name : "") + '</b><i>' + (f ? f.latin : "") + '</i></span>' +
+      '<span class="mini"><i style="width:' + Math.max(4, pct) + '%"></i></span></button>';
   }
 
   function gardenTabHtml() {
     ensurePlots();
     const lv = levelFor(state.gardenXp);
+    const tod = timeOfDay();
     const total = 12;
-    let html = '<div class="frpg-card" style="margin-bottom:10px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>🌷 Garden Level ' + lv.level + ' — ' + lv.title + '</strong>' +
-      '<span style="font-size:11px;color:#8a7358;font-weight:700;">Cozy ' + cozyScore() + ' ☕</span></div>' +
-      '<div class="frpg-bar gold"><i style="width:' + lv.pct + '%"></i></div>' +
-      '<div style="font-size:11px;color:#8a7358;">' + (lv.level >= MAX_LEVEL ? "Your garden is fully grown — just enjoy it." : lv.into + " / " + lv.span + " XP to the next level. Every match helps!") + '</div></div>';
 
-    html += '<div class="cg-scene">';
-    if (state.visitor) html += '<button class="cg-visitor" id="cg-visitor" title="Say hello">' + state.visitor.icon + '</button>';
-    const placed = DECOR.filter(function (d) { return state.decor[d.id]; });
-    html += '<div class="cg-decor">' + (placed.length ? placed.map(function (d) { return '<span title="' + d.name + '">' + d.icon + '</span>'; }).join("") : '<span style="font-size:11px;color:#6b8a5a;">Add decorations from the Shop 🏮</span>') + '</div>';
+    // Garden sign: level, title and progress to the next level.
+    let html = '<div class="cg-sign">' +
+      '<span class="cg-lvl">' + lv.level + '</span>' +
+      '<div style="flex:1;min-width:0;">' +
+      '<div class="cg-sign-top"><strong>' + lv.title + '</strong><span>Cozy ' + cozyScore() + ' ☕</span></div>' +
+      '<div class="frpg-bar gold"><i style="width:' + lv.pct + '%"></i></div>' +
+      '<div class="cg-sign-sub">' + (lv.level >= MAX_LEVEL ? "Your garden is fully grown. Just enjoy it." : lv.into + " / " + lv.span + " XP to Level " + (lv.level + 1) + ". Every match helps!") + '</div>' +
+      '</div></div>';
+
+    // The garden picture: sky and fence at the back, beds on the lawn, patio in front.
+    html += '<div class="cg-scene tod-' + tod + '">';
+    html += sceneBackHtml(tod);
+    html += '<div class="cg-lawn">' + fireflyHtml(tod);
+    if (state.visitor) {
+      html += '<button class="cg-visitor" id="cg-visitor" aria-label="Say hello to ' + state.visitor.name + '">' +
+        state.visitor.icon + '<span>Say hi!</span></button>';
+    }
     html += '<div class="cg-plots">';
     for (let i = 0; i < total; i++) {
       if (i < state.plots.length) html += plotHtml(state.plots[i], i);
       else {
         const unlockAt = (function () { for (let l = 1; l <= MAX_LEVEL; l++) { if (plotCount(l) > i) return l; } return MAX_LEVEL; })();
-        html += '<div class="cg-plot cg-lock"><div class="em">🔒</div>Lv ' + unlockAt + '</div>';
+        html += '<div class="cg-plot cg-lock"><span>🔒</span>Opens at Lv ' + unlockAt + '</div>';
       }
     }
     html += '</div></div>';
+    html += sceneFrontHtml();
+    html += '</div>';
 
-    // selected plot actions
+    // What happens when you tap a bed (the "detail card").
     if (selectedPlot >= 0 && selectedPlot < state.plots.length) {
       const p = state.plots[selectedPlot];
-      html += '<div class="frpg-card" style="margin-top:10px;">';
+      html += '<div class="cg-detail" id="cg-detail">';
       if (!p) {
-        html += '<strong>Choose a seed packet (10 💧)</strong><div class="frpg-grid" style="margin-top:6px;">';
+        html += '<div class="cg-detail-head"><strong>Choose a seed packet</strong><span>10 💧 each</span></div>' +
+          '<div class="cg-packets">';
         FLOWERS.forEach(function (f, idx) {
           const need = flowerUnlockLevel(idx);
-          const ok = lv.level >= need;
-          html += '<button class="frpg-btn ' + (ok ? "primary" : "") + '" style="margin:0;text-align:left;" data-plant="' + f.id + '" ' + (ok ? "" : "disabled") + '>' +
-            f.name + (ok ? "" : " (Lv " + need + ")") + '</button>';
+          html += seedPacketHtml(f, lv.level >= need, need);
         });
         html += '</div>';
       } else {
         const f = getFlower(p.flowerId);
         const st = growthStage(p.growth);
-        html += '<strong>' + (f ? f.name : "Flower") + ' — ' + STAGES[st].name + '</strong>' +
+        html += '<div class="cg-detail-row">' + plantSvg(p.flowerId, st, "cg-detail-art") +
+          '<div style="flex:1;min-width:0;">' +
+          '<div class="cg-detail-name">' + (f ? f.name : "Flower") + '</div>' +
+          '<div class="cg-detail-latin">' + (f ? f.latin : "") + '</div>' +
           '<div class="frpg-flavor">' + (COZY_NOTES[p.flowerId] || "") + '</div>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          (st === 3 ? '<button class="frpg-btn gold" id="cg-harvest">💐 Harvest bloom</button>' : '<button class="frpg-btn primary" id="cg-water">💧 Water (5)</button>') +
-          '<button class="frpg-btn" id="cg-remove">Clear plot</button></div>' +
-          '<div style="font-size:11px;color:#8a7358;">Matching ' + (f ? f.name : "this flower") + ' on the board helps it grow fastest.</div>';
+          '</div></div>' +
+          stageTrackHtml(st) +
+          '<div class="cg-science"><b>🔬 ' + STAGES[st].name + ':</b> ' + STAGE_SCIENCE[st] + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
+          (st === 3 ? '<button class="frpg-btn gold cg-big" id="cg-harvest">💐 Harvest bloom</button>' : '<button class="frpg-btn primary cg-big" id="cg-water">💧 Water (5)</button>') +
+          '<button class="frpg-btn cg-big" id="cg-remove">Clear bed</button></div>' +
+          '<div class="cg-tip">Matching ' + (f ? f.name : "this flower") + ' on the board helps it grow fastest.</div>';
       }
       html += '</div>';
     } else {
-      html += '<div style="font-size:12px;color:#8a7358;margin-top:8px;text-align:center;">Tap a plot to plant or tend it. Matches on the board water your garden.</div>';
+      html += '<div class="cg-tip" style="text-align:center;margin-top:10px;">Tap a bed to plant or tend it. Matches on the board water your whole garden.</div>';
     }
 
     const claimed = state.dailyKey === dayKey();
-    html += '<button class="frpg-btn ' + (claimed ? "" : "gold") + '" id="cg-morning" style="width:100%;margin-top:10px;" ' + (claimed ? "disabled" : "") + '>' +
+    html += '<button class="frpg-btn ' + (claimed ? "" : "gold") + ' cg-big" id="cg-morning" style="width:100%;margin-top:10px;" ' + (claimed ? "disabled" : "") + '>' +
       (claimed ? "☀️ Morning dew collected" : "☀️ Collect morning dew (+30 💧)") + '</button>';
     return html;
   }
@@ -4892,6 +5253,9 @@
         const i = Number(el.dataset.plot);
         selectedPlot = selectedPlot === i ? -1 : i;
         renderModalContent();
+        // On a phone the detail card can be below the fold, so bring it into view.
+        const det = document.getElementById("cg-detail");
+        if (det && det.scrollIntoView) det.scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
     });
     body.querySelectorAll("[data-plant]").forEach(function (b) { b.onclick = function () { plantFlower(selectedPlot, b.dataset.plant); }; });
