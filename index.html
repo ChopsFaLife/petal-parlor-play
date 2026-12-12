@@ -4787,6 +4787,18 @@
       "@media (max-width:640px){#flora-rpg-overlay{align-items:flex-end;padding:0;}#flora-rpg-panel{max-width:none;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:none;padding-bottom:env(safe-area-inset-bottom,0px);animation:cgSheet .28s ease-out;}.frpg-head{padding-top:16px;position:relative;}.frpg-head::before{content:'';position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#d9c49a;}}",
       "@keyframes cgSheet{from{transform:translateY(40px);opacity:.4;}to{transform:none;opacity:1;}}",
       "@media (prefers-reduced-motion:reduce){.cg-sway,.cg-bed.bloom,.cg-bee,.cg-visitor,.cg-firefly,.cg-cloudshade,.cg-fly,.cg-wings,.cg-ripple,.cg-fairy,.cg-lamp,.cg-detail-art .cg-head,#flora-rpg-panel{animation:none !important;}.cg-fly,.cg-cloudshade,.cg-bee{display:none;}}",
+      // Visual pass 2: garden paths instead of tabs
+      "#flora-rpg-panel .frpg-tabs{display:none !important;}",
+      ".cg-paths{margin-top:12px;padding:10px 10px 12px;border-radius:16px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 0 2px,transparent 3px) 0 0/14px 13px,radial-gradient(circle at 70% 60%,rgba(120,95,60,.18) 0 2px,transparent 3px) 0 0/17px 15px,linear-gradient(#e9dcc0,#dccba6);border:2px solid #cdb68a;box-shadow:inset 0 2px 6px rgba(90,70,40,.18);}",
+      ".cg-paths-title{font:700 12px Georgia,serif;color:#7a6142;letter-spacing:.04em;margin:0 0 8px 2px;}",
+      ".cg-posts{display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center;}",
+      ".cg-post{position:relative;display:flex;align-items:center;gap:6px;min-height:40px;padding:8px 20px 8px 12px;border:none;cursor:pointer;color:#fff8e8;font:700 13px system-ui,sans-serif;text-shadow:0 1px 0 rgba(60,35,15,.5);background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,transparent 3px 9px),linear-gradient(#b07a48,#8d5d34);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);transform:rotate(var(--tilt,0deg));filter:drop-shadow(0 2px 0 #6b4424);transition:transform .15s;}",
+      ".cg-post:active{transform:rotate(var(--tilt,0deg)) scale(.95);}",
+      ".cg-post-ico{font-size:17px;line-height:1;}",
+      ".frpg-place{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:8px 12px;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.3) 0 2px,transparent 3px) 0 0/15px 13px,linear-gradient(#e9dcc0,#dccba6);border-bottom:1px solid #cdb68a;}",
+      ".frpg-place[hidden]{display:none;}",
+      ".frpg-place-back{flex-shrink:0;display:flex;align-items:center;gap:5px;min-height:36px;padding:6px 12px 6px 18px;border:none;cursor:pointer;color:#fff;font:700 13px system-ui,sans-serif;text-shadow:0 1px 0 rgba(30,60,20,.45);background:linear-gradient(#8cc06f,#5e9a48);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);filter:drop-shadow(0 2px 0 #3f7030);}",
+      ".frpg-place-name{font:700 14px Georgia,serif;color:#5d4a33;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
       // Cozy cleanup: the ".fgs-" card styles below used to live in the battle
       // module (flora-garden-suite.js) and were dark slate. That module is gone,
       // but the Events tab and the Herbarium cabinet still use these class names,
@@ -5389,10 +5401,74 @@
       html += '<div class="cg-tip" style="text-align:center;margin-top:10px;">Tap a bed to plant or tend it. Matches on the board water your whole garden.</div>';
     }
 
+    // Garden paths (visual pass 2, no tabs): wooden signposts that lead to
+    // the Shop, Almanac, Stories and the rest. See placeSignsHtml below.
+    html += placeSignsHtml();
+
     const claimed = state.dailyKey === dayKey();
     html += '<button class="frpg-btn ' + (claimed ? "" : "gold") + ' cg-big" id="cg-morning" style="width:100%;margin-top:10px;" ' + (claimed ? "disabled" : "") + '>' +
       (claimed ? "☀️ Morning dew collected" : "☀️ Collect morning dew (+30 💧)") + '</button>';
     return html;
+  }
+
+
+  // ===== Visual pass 2: garden paths instead of tabs =====
+  // Chris asked for the row of tabs at the top of the garden panel to go.
+  // The tab buttons still exist (hidden with CSS), because several other
+  // parts of the game add their own tab button and listen for clicks on it
+  // (Pass, Store, Biomes, Quiz, Events). Keeping them hidden means none of
+  // that code has to change: a signpost simply "clicks" the hidden button.
+
+  // An emoji for each place. Anything new that another module adds later
+  // still gets a signpost, with the plain wooden sign 🪧.
+  const PLACE_ICONS = {
+    garden: "🌷", shop: "🧺", store: "🎁", almanac: "📖", notes: "📬",
+    dossiers: "📜", pass: "🎟️", biomes: "🌍", quiz: "❓", events: "🎪"
+  };
+
+  // All the hidden tab buttons, in the order they were added.
+  function placeButtons() {
+    return Array.prototype.slice.call(document.querySelectorAll("#flora-rpg-panel .frpg-tab"));
+  }
+
+  // Builds the "garden paths" area under the garden: a strip of gravel with
+  // a wooden arrow sign for every place except the garden itself.
+  function placeSignsHtml() {
+    let signs = "";
+    placeButtons().forEach(function (btn, n) {
+      const id = btn.dataset.tab;
+      if (!id || id === "garden") return;
+      // Alternate the tilt a little so the signs look hammered in by hand.
+      const tilt = [-3, 2, -1.5, 3, -2.5, 1][n % 6];
+      signs += '<button class="cg-post" data-goto="' + id + '" style="--tilt:' + tilt + 'deg">' +
+        '<span class="cg-post-ico">' + (PLACE_ICONS[id] || "🪧") + '</span>' +
+        '<span class="cg-post-word">' + btn.textContent + '</span></button>';
+    });
+    if (!signs) return "";
+    return '<nav class="cg-paths" aria-label="Garden paths">' +
+      '<div class="cg-paths-title">Garden paths</div>' +
+      '<div class="cg-posts">' + signs + '</div></nav>';
+  }
+
+  // Walk to a place: click its hidden tab button, so whichever part of the
+  // game owns that place draws it exactly as before.
+  function goToPlace(id) {
+    const btn = document.querySelector('#flora-rpg-panel .frpg-tab[data-tab="' + id + '"]');
+    if (btn) btn.click();
+    updatePlaceBar();
+  }
+
+  // The little bar under the header. In the garden it is hidden. Anywhere
+  // else it shows where you are and a "Back to the garden" button.
+  function updatePlaceBar() {
+    const bar = document.getElementById("frpg-place");
+    if (!bar) return;
+    const on = document.querySelector("#flora-rpg-panel .frpg-tab.active");
+    const id = on ? on.dataset.tab : "garden";
+    if (id === "garden") { bar.hidden = true; return; }
+    bar.hidden = false;
+    const name = document.getElementById("frpg-place-name");
+    if (name) name.textContent = (PLACE_ICONS[id] || "🪧") + " " + on.textContent;
   }
 
   function shopTabHtml() {
@@ -5494,6 +5570,8 @@
     const rm = document.getElementById("cg-remove"); if (rm) rm.onclick = function () { removePlot(selectedPlot); };
     const vz = document.getElementById("cg-visitor"); if (vz) vz.onclick = greetVisitor;
     const md = document.getElementById("cg-morning"); if (md) md.onclick = claimMorningDew;
+    body.querySelectorAll("[data-goto]").forEach(function (b) { b.onclick = function () { goToPlace(b.dataset.goto); }; });
+    updatePlaceBar();
     body.querySelectorAll("[data-buy]").forEach(function (b) { b.onclick = function () { buyDecor(b.dataset.buy); }; });
     body.querySelectorAll("[data-claim-note]").forEach(function (b) { b.onclick = function () { claimNote(b.dataset.claimNote); }; });
     body.querySelectorAll("[data-adv-dossier]").forEach(function (b) { b.onclick = function () { advanceDossier(b.dataset.advDossier); }; });
@@ -5537,6 +5615,10 @@
       '    <button class="frpg-tab" data-tab="notes">Notes</button>' +
       '    <button class="frpg-tab" data-tab="dossiers">Stories</button>' +
       '  </div>' +
+      '  <div id="frpg-place" class="frpg-place" hidden>' +
+      '    <button id="frpg-place-back" class="frpg-place-back">🌷 Back to the garden</button>' +
+      '    <div id="frpg-place-name" class="frpg-place-name"></div>' +
+      '  </div>' +
       '  <div id="flora-rpg-body" class="frpg-body"></div>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -5552,6 +5634,15 @@
         renderModalContent();
       };
     });
+
+    // Visual pass 2: "Back to the garden" clicks the hidden Garden tab.
+    document.getElementById("frpg-place-back").onclick = function () { goToPlace("garden"); };
+    // Every place redraws the panel body, so watching the body for changes
+    // keeps the place bar right whichever part of the game drew it.
+    const placeBody = document.getElementById("flora-rpg-body");
+    if (window.MutationObserver && placeBody) {
+      new MutationObserver(updatePlaceBar).observe(placeBody, { childList: true });
+    }
 
     renderHud();
     startScoreAutoBridge();
