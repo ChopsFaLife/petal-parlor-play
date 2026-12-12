@@ -5454,7 +5454,12 @@
   // game owns that place draws it exactly as before.
   function goToPlace(id) {
     const btn = document.querySelector('#flora-rpg-panel .frpg-tab[data-tab="' + id + '"]');
+    // Start each place at its top (the signposts are far down the garden,
+    // and not every place resets the scroll by itself).
+    const bEl = document.getElementById("flora-rpg-body");
+    if (bEl) bEl.scrollTop = 0;
     if (btn) btn.click();
+    if (bEl) bEl.scrollTop = 0;
     updatePlaceBar();
   }
 
