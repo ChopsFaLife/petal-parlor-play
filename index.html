@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>(function(){var h=location.hash;if(h.indexOf("full")>=0)localStorage.setItem("petal_parlor_garden_v1","{\"gardenXp\": 99999, \"plots\": [{\"flowerId\": \"sunflower\", \"growth\": 70}, {\"flowerId\": \"red_poppy\", \"growth\": 70}, {\"flowerId\": \"hibiscus\", \"growth\": 70}, {\"flowerId\": \"marigold\", \"growth\": 70}, {\"flowerId\": \"lavender\", \"growth\": 70}, {\"flowerId\": \"bluebell\", \"growth\": 70}, {\"flowerId\": \"thistle\", \"growth\": 70}, {\"flowerId\": \"daisy\", \"growth\": 70}, {\"flowerId\": \"chamomile\", \"growth\": 70}, {\"flowerId\": \"jasmine\", \"growth\": 35}, {\"flowerId\": \"ghost_orchid\", \"growth\": 15}, null], \"decor\": {\"pebbles\": true, \"watering_can\": true, \"bench\": true, \"birdbath\": true, \"lantern\": true, \"tea_table\": true, \"butterfly_house\": true, \"trellis\": true, \"fairy_lights\": true, \"greenhouse\": true}, \"visitor\": {\"icon\": \"\\ud83d\\udc1e\", \"name\": \"a ladybug\"}}");if(h.indexOf("start")>=0)localStorage.setItem("petal_parlor_garden_v1","{\"gardenXp\": 5, \"plots\": [{\"flowerId\": \"sunflower\", \"growth\": 70}, {\"flowerId\": \"daisy\", \"growth\": 20}, null], \"decor\": {}}");})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0c1f17" />
@@ -4871,6 +4871,7 @@
   ];
 
   function timeOfDay() {
+    var m=location.hash.match(/tod=(\w+)/); if (m) return m[1];
     const h = new Date().getHours();
     if (h >= 5 && h < 8) return "dawn";
     if (h >= 8 && h < 17) return "day";
