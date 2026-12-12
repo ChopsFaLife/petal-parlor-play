@@ -4749,13 +4749,13 @@
       ".cg-packets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}",
       ".cg-packet{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:14px 4px 8px;min-height:118px;border-radius:12px;border:1px solid #e2cfa9;background:linear-gradient(var(--band) 0 9px,#fffaf0 9px);box-shadow:0 2px 0 #e0c99c;cursor:pointer;font:inherit;color:#4a3a28;-webkit-tap-highlight-color:transparent;}",
       ".cg-packet:active{transform:scale(.96);}",
-      ".cg-packet-art{width:46px;height:46px;}",
+      ".cg-packet-art{width:54px;height:54px;}",
       ".cg-pname{font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;}",
       ".cg-platin{font-family:Georgia,serif;font-style:italic;font-size:9.5px;color:#7a6346;line-height:1.15;text-align:center;overflow-wrap:anywhere;}",
       ".cg-packet.locked{filter:grayscale(.85);opacity:.6;cursor:not-allowed;}",
       ".cg-plock{font-size:10px;font-weight:800;color:#6b5640;margin-top:2px;}",
       ".cg-detail-row{display:flex;gap:10px;align-items:center;}",
-      ".cg-detail-art{flex-shrink:0;width:84px;height:84px;background:radial-gradient(circle at 50% 85%,#e9dcc2 0 40%,transparent 41%);}",
+      ".cg-detail-art{flex-shrink:0;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f3f8ee,#e4efd8);border:2px solid #d6e7c6;}",
       ".cg-detail-name{font:800 17px Georgia,serif;color:#4a3a28;}",
       ".cg-detail-latin{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#7a6346;margin-bottom:3px;}",
       ".cg-track{display:flex;justify-content:space-between;margin:10px 0 6px;position:relative;}",
@@ -4841,10 +4841,10 @@
     lavender:     { shape: "spike",  petal: "#a77bdb", mid: "#8b5cc7" },
     bluebell:     { shape: "bells",  petal: "#5b7fe0", mid: "#3f63c9" },
     thistle:      { shape: "tuft",   petal: "#9b6be0", mid: "#7b4cc6" },
-    daisy:        { shape: "ray",    n: 20, petal: "#ffffff", mid: "#f6d6e3", eye: "#f2c230", eyeR: 4.2, len: 8, w: 2.1 },
-    chamomile:    { shape: "ray",    n: 13, petal: "#ffffff", mid: "#f3f3ea", eye: "#f5c518", eyeR: 5, len: 6.5, w: 2.4, dome: true },
+    daisy:        { shape: "ray",    n: 20, petal: "#ffffff", mid: "#f6d6e3", eye: "#f2c230", eyeR: 4.2, len: 8, w: 2.1, edge: "#d9cdb6" },
+    chamomile:    { shape: "ray",    n: 13, petal: "#ffffff", mid: "#f3f3ea", eye: "#f5c518", eyeR: 5, len: 6.5, w: 2.4, dome: true, edge: "#d9cdb6" },
     jasmine:      { shape: "star",   n: 5,  petal: "#fffdf6", mid: "#f3ecd9", eye: "#f2d06b" },
-    ghost_orchid: { shape: "orchid", petal: "#fbfdfb", mid: "#d9f2ea", eye: "#c9e6dc", leafless: true },
+    ghost_orchid: { shape: "orchid", petal: "#fbfdfb", mid: "#d9f2ea", eye: "#c9e6dc", leafless: true, edge: "#b9d3c8" },
     rose:         { shape: "rose",   petal: "#e0344f", mid: "#b51f3c", eye: "#8f1530" }
   };
 
@@ -4880,8 +4880,11 @@
   }
 
   // Small helper: build an SVG <ellipse> rotated around the flower's centre.
-  function petalEllipse(cx, cy, dist, rx, ry, angle, fill) {
+  // "edge" is an optional thin outline, used on white petals so they still
+  // show up against the cream background.
+  function petalEllipse(cx, cy, dist, rx, ry, angle, fill, edge) {
     return '<ellipse cx="' + cx + '" cy="' + (cy - dist) + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill +
+      (edge ? '" stroke="' + edge + '" stroke-width=".6' : '') +
       '" transform="rotate(' + angle.toFixed(1) + ' ' + cx + ' ' + cy + ')"/>';
   }
 
@@ -4892,7 +4895,7 @@
     switch (look.shape) {
       case "ray": // daisy family: many thin petals around a disc of tiny florets
         for (i = 0; i < look.n; i++) {
-          s += petalEllipse(cx, cy, look.len * 0.75, look.w, look.len * 0.62, (360 / look.n) * i, i % 2 ? look.mid : look.petal);
+          s += petalEllipse(cx, cy, look.len * 0.75, look.w, look.len * 0.62, (360 / look.n) * i, i % 2 ? look.mid : look.petal, look.edge);
         }
         s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + look.eyeR + '" fill="' + look.eye + '"/>';
         if (look.dome) s += '<circle cx="' + (cx - 1.4) + '" cy="' + (cy - 1.6) + '" r="' + (look.eyeR * 0.45) + '" fill="#fff3a8" opacity=".7"/>';
@@ -4943,15 +4946,15 @@
       case "star": // jasmine: five pointed petals, waxy white
         for (i = 0; i < look.n; i++) {
           s += '<path d="M' + cx + ' ' + cy + ' q-3.4 -6 0 -11 q3.4 5 0 11z" fill="' + (i % 2 ? look.mid : look.petal) +
-            '" stroke="#e6dcc0" stroke-width=".5" transform="rotate(' + (72 * i) + ' ' + cx + ' ' + cy + ')"/>';
+            '" stroke="#d3c6a6" stroke-width=".7" transform="rotate(' + (72 * i) + ' ' + cx + ' ' + cy + ')"/>';
         }
         s += '<circle cx="' + cx + '" cy="' + cy + '" r="1.8" fill="' + look.eye + '"/>';
         break;
       case "orchid": // ghost orchid: white lip with two long curling tails
         s += '<path d="M' + (cx - 2) + ' ' + (cy + 2) + ' C' + (cx - 6) + ' ' + (cy + 10) + ' ' + (cx - 12) + ' ' + (cy + 14) + ' ' + (cx - 9) + ' ' + (cy + 19) +
           ' M' + (cx + 2) + ' ' + (cy + 2) + ' C' + (cx + 6) + ' ' + (cy + 10) + ' ' + (cx + 12) + ' ' + (cy + 14) + ' ' + (cx + 9) + ' ' + (cy + 19) +
-          '" stroke="' + look.petal + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-        s += petalEllipse(cx, cy, 5, 2, 5, -55, look.mid) + petalEllipse(cx, cy, 5, 2, 5, 55, look.mid) + petalEllipse(cx, cy, 5, 2, 5.5, 0, look.mid);
+          '" stroke="' + look.edge + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        s += petalEllipse(cx, cy, 5, 2, 5, -55, look.mid, look.edge) + petalEllipse(cx, cy, 5, 2, 5, 55, look.mid, look.edge) + petalEllipse(cx, cy, 5, 2, 5.5, 0, look.mid, look.edge);
         s += '<path d="M' + (cx - 6) + ' ' + (cy + 1) + ' q6 9 12 0 q-6 3 -12 0z" fill="' + look.petal + '" stroke="#cfe7de" stroke-width=".6"/>';
         break;
       case "rose": // rose: petals wrapped in a spiral
@@ -4976,9 +4979,10 @@
 
     if (stage <= 0) {
       // Seed: a little mound of soil with the seed peeking out.
-      s += '<path d="M18 58 q14 -12 28 0z" fill="#7a5434"/>' +
-        '<ellipse cx="32" cy="52" rx="4" ry="2.8" fill="#c79a5b" transform="rotate(-20 32 52)"/>' +
-        '<path d="M30 51 q2 -1 4 0" stroke="#f3e1b8" stroke-width=".8" fill="none"/>';
+      s += '<path d="M14 58 q18 -16 36 0z" fill="#a47548"/>' +
+        '<path d="M20 55 q12 -9 24 0" stroke="#c39566" stroke-width="1.4" fill="none" opacity=".8"/>' +
+        '<ellipse cx="33" cy="49" rx="6" ry="4" fill="#e1b878" stroke="#8a6238" stroke-width=".8" transform="rotate(-20 33 49)"/>' +
+        '<path d="M29.5 48 q3 -2 6 -1" stroke="#fff3d6" stroke-width="1" fill="none" stroke-linecap="round"/>';
     } else if (stage === 1) {
       // Sprout: a short stem with two round seed leaves (cotyledons).
       s += '<path d="M32 58 q-1 -9 0 -16" stroke="' + stem + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
@@ -5115,7 +5119,10 @@
         state.visitor.icon + '<span>Say hi!</span></button>';
     }
     html += '<div class="cg-plots">';
-    for (let i = 0; i < total; i++) {
+    // Only show one row of locked beds (the next ones you'll earn) so the
+    // garden doesn't fill up with padlocks.
+    const shown = Math.min(total, Math.ceil((state.plots.length + 1) / 3) * 3);
+    for (let i = 0; i < shown; i++) {
       if (i < state.plots.length) html += plotHtml(state.plots[i], i);
       else {
         const unlockAt = (function () { for (let l = 1; l <= MAX_LEVEL; l++) { if (plotCount(l) > i) return l; } return MAX_LEVEL; })();
