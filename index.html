@@ -6519,6 +6519,367 @@
     }
   };
 
+  // ===== Story scene pictures (Dec 19) ======================================
+  // Every chapter of every Field Story now has its own little moving picture,
+  // shown in a gold frame above Professor Rowan's card. Each picture is an
+  // SVG "scene" built from reusable pieces (sky, sun, hills, props, flowers,
+  // floating particles), so 30 pictures cost very little space.
+  //
+  // How to read it:
+  //  - Every piece is a function that returns SVG text.
+  //  - SCENES[storyId] is a list of 5 functions, one per chapter, that stack
+  //    pieces from back (sky) to front (flowers, particles).
+  //  - Moving parts have class names starting with "fs-"; their animations
+  //    are in the styles at the bottom of this section.
+  // The picture's drawing area is 320 wide x 200 tall.
+  const SW = 320, SH = 200;
+  const INK = "#2a1f18"; // the outline colour, same family as the game's art
+  let sceneUid = 0;      // makes gradient names unique per picture
+
+  function flowerArt(id) { return window.PPFlowerArt ? window.PPFlowerArt.url(id) : null; }
+
+  // --- backgrounds ---
+  function sky(u, top, bottom) {
+    return '<defs><linearGradient id="sky' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + top + '"/><stop offset="1" stop-color="' + bottom + '"/></linearGradient>' +
+      '<radialGradient id="glow' + u + '"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="mglow' + u + '"><stop offset="0" stop-color="#eef4ff" stop-opacity=".9"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="' + SW + '" height="' + SH + '" fill="url(#sky' + u + ')"/>';
+  }
+  function sun(u, x, y, r, col) {
+    let rays = '<g class="fs-spin" style="transform-origin:' + x + 'px ' + y + 'px">';
+    for (let i = 0; i < 12; i++) {
+      const a = i * 30 * Math.PI / 180;
+      rays += '<path d="M' + (x + Math.cos(a) * (r + 4)).toFixed(1) + ' ' + (y + Math.sin(a) * (r + 4)).toFixed(1) + ' L' + (x + Math.cos(a) * (r + 16)).toFixed(1) + ' ' + (y + Math.sin(a) * (r + 16)).toFixed(1) + '" stroke="#ffe9a3" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>';
+    }
+    return '<circle class="fs-breathe" cx="' + x + '" cy="' + y + '" r="' + (r * 3.2) + '" fill="url(#glow' + u + ')"/>' + rays + '</g>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (col || "#ffd25a") + '" stroke="#f3a93a" stroke-width="1.5"/>';
+  }
+  function moon(u, x, y) {
+    return '<circle class="fs-breathe" cx="' + x + '" cy="' + y + '" r="40" fill="url(#mglow' + u + ')"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#f4f1e6"/><circle cx="' + (x + 6) + '" cy="' + (y - 4) + '" r="12" fill="' + "#1c2448" + '" opacity=".9"/>';
+  }
+  function stars(n, maxY) {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const x = (i * 97) % SW, y = (i * 53) % (maxY || 90);
+      s += '<circle class="fs-twinkle" cx="' + x + '" cy="' + y + '" r="' + (1 + (i % 3) * 0.5) + '" fill="#fffbe6" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's"/>';
+    }
+    return s;
+  }
+  function clouds(col, op) {
+    return '<g class="fs-drift" fill="' + (col || "#fff") + '" opacity="' + (op || 0.8) + '">' +
+      '<g transform="translate(40 34)"><ellipse rx="26" ry="9"/><ellipse cx="14" cy="-6" rx="14" ry="9"/><ellipse cx="-10" cy="-4" rx="12" ry="8"/></g>' +
+      '<g transform="translate(220 22)"><ellipse rx="30" ry="9"/><ellipse cx="-12" cy="-7" rx="15" ry="10"/><ellipse cx="12" cy="-5" rx="11" ry="7"/></g></g>';
+  }
+  function mountains(col, snow, baseY) {
+    const b = baseY || 130;
+    let s = '<path d="M0 ' + b + ' L50 ' + (b - 62) + ' L92 ' + (b - 24) + ' L140 ' + (b - 84) + ' L196 ' + (b - 30) + ' L246 ' + (b - 70) + ' L320 ' + (b - 20) + ' V' + SH + ' H0Z" fill="' + col + '"/>';
+    if (snow) s += '<path d="M50 ' + (b - 62) + ' L40 ' + (b - 50) + ' L50 ' + (b - 53) + ' L58 ' + (b - 48) + ' Z M140 ' + (b - 84) + ' L126 ' + (b - 66) + ' L138 ' + (b - 70) + ' L148 ' + (b - 62) + ' L154 ' + (b - 68) + ' Z M246 ' + (b - 70) + ' L234 ' + (b - 56) + ' L246 ' + (b - 59) + ' L256 ' + (b - 54) + ' Z" fill="#f7fbff"/>';
+    return s;
+  }
+  function hills(col, y, amp) {
+    const a = amp || 14;
+    return '<path d="M0 ' + y + ' Q80 ' + (y - a) + ' 160 ' + y + ' T320 ' + y + ' V' + SH + ' H0Z" fill="' + col + '"/>';
+  }
+  // Rows of a crop running off toward the horizon (lavender, tulips, poppies).
+  function fieldRows(c1, c2, horizon) {
+    let s = '<rect y="' + horizon + '" width="' + SW + '" height="' + (SH - horizon) + '" fill="' + c2 + '"/>';
+    for (let i = -6; i <= 6; i++) {
+      s += '<path d="M' + (160 + i * 4) + ' ' + horizon + ' L' + (160 + i * 60 - 16) + ' ' + SH + ' L' + (160 + i * 60 + 16) + ' ' + SH + ' Z" fill="' + c1 + '"/>';
+    }
+    return s;
+  }
+  // The flower of the story, using the hand-inked flower art when available.
+  function bloom(id, x, y, size, delay) {
+    const art = flowerArt(id);
+    const inner = art ? '<image href="' + art + '" x="' + (-size / 2) + '" y="' + (-size / 2) + '" width="' + size + '" height="' + size + '"/>'
+      : '<circle r="' + (size / 3) + '" fill="#f2a7c3" stroke="' + INK + '"/>';
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="fs-sway" style="animation-delay:-' + (delay || 0) + 's">' + inner + '</g></g>';
+  }
+  function bloomRow(id, y, size, n, x0, x1) {
+    let s = "";
+    for (let i = 0; i < n; i++) s += bloom(id, x0 + (x1 - x0) * (i / Math.max(1, n - 1)) + ((i * 37) % 9 - 4), y + ((i * 17) % 7), size, i * 0.6);
+    return s;
+  }
+  // Floating bits: petals, fireflies, snow, pollen or golden sparkles.
+  function particles(kind, n) {
+    const col = { petal: "#ffb3c7", firefly: "#fff3a0", snow: "#ffffff", pollen: "#ffe27a", sparkle: "#fff6c8", red: "#e8473a", lilac: "#c9a8ff" }[kind] || "#fff";
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const x = (i * 71 + 13) % SW, y = (i * 43 + 7) % SH;
+      const shape = kind === "petal" || kind === "red" || kind === "lilac" ? '<ellipse rx="3" ry="1.8" fill="' + col + '"/>'
+        : kind === "sparkle" ? '<path d="M0 -4 L1 -1 L4 0 L1 1 L0 4 L-1 1 L-4 0 L-1 -1Z" fill="' + col + '"/>'
+        : '<circle r="' + (kind === "snow" ? 1.8 : 1.6) + '" fill="' + col + '"' + (kind === "firefly" ? ' class="fs-flick"' : '') + '/>';
+      s += '<g transform="translate(' + x + ' ' + y + ')"><g class="fs-float ' + kind + '" style="animation-delay:-' + (i * 0.73).toFixed(2) + 's;animation-duration:' + (5 + (i % 4)) + 's">' + shape + '</g></g>';
+    }
+    return s;
+  }
+
+  // --- props (the thing each chapter is about) ---
+  function seal(u, x, y) {
+    // A gold Heirloom Seal medal with a shine sweeping across it (clipped to the medal).
+    return '<defs><clipPath id="sealc' + u + '"><circle r="24"/></clipPath></defs><g transform="translate(' + x + ' ' + y + ')" class="fs-pop">' +
+      '<path d="M-10 14 L-16 38 L-6 33 L0 42 L4 16Z M10 14 L16 38 L6 33 L0 42 L-4 16Z" fill="#c7354a" stroke="' + INK + '" stroke-width="1.4"/>' +
+      '<circle r="24" fill="#f2c14e" stroke="' + INK + '" stroke-width="2"/><circle r="18" fill="none" stroke="#fff0b3" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+      '<path d="M0 -10 L3 -3 L10 -3 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -3 L-3 -3Z" fill="#fffbe6" stroke="#b07a10" stroke-width="1"/>' +
+      '<g clip-path="url(#sealc' + u + ')"><rect class="fs-shine" x="-30" y="-30" width="10" height="60" fill="#fff" opacity=".55" transform="skewX(-20)"/></g></g>';
+  }
+  function windmill(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-10 0 L-6 -40 H6 L10 0Z" fill="#8a5a3a" stroke="' + INK + '" stroke-width="1.4"/>' +
+      '<path d="M-8 -40 L0 -50 L8 -40Z" fill="#5a3a2a" stroke="' + INK + '" stroke-width="1.2"/>' +
+      '<g class="fs-spin-slow" style="transform-origin:0px -42px">' + [0, 90, 180, 270].map(function (a) {
+        return '<rect x="-3" y="-78" width="6" height="34" fill="#f4ecd8" stroke="' + INK + '" stroke-width="1.1" transform="rotate(' + a + ' 0 -42)"/>';
+      }).join("") + '</g><circle cx="0" cy="-42" r="3" fill="' + INK + '"/></g>';
+  }
+  function gate(x, y) {
+    let bars = "";
+    for (let i = 0; i < 7; i++) bars += '<path d="M' + (x - 30 + i * 10) + ' ' + y + ' V' + (y - 58) + '" stroke="#2b2b2b" stroke-width="3"/><circle cx="' + (x - 30 + i * 10) + '" cy="' + (y - 60) + '" r="2.6" fill="#c9a24a"/>';
+    return '<rect x="0" y="' + (y - 50) + '" width="' + (x - 34) + '" height="50" fill="#a8553a"/><rect x="' + (x + 34) + '" y="' + (y - 50) + '" width="' + (SW - x - 34) + '" height="50" fill="#a8553a"/>' +
+      '<path d="M0 ' + (y - 36) + ' H' + (x - 34) + ' M0 ' + (y - 22) + ' H' + (x - 34) + ' M' + (x + 34) + ' ' + (y - 36) + ' H320 M' + (x + 34) + ' ' + (y - 22) + ' H320" stroke="#7d3a26" stroke-width="1.2"/>' +
+      bars + '<path d="M' + (x - 32) + ' ' + (y - 40) + ' H' + (x + 32) + '" stroke="#2b2b2b" stroke-width="3"/>' +
+      '<g class="fs-swing" style="transform-origin:' + x + 'px ' + (y - 40) + 'px"><path d="M' + (x - 6) + ' ' + (y - 34) + ' a6 6 0 0 1 12 0" fill="none" stroke="#c9a24a" stroke-width="2.4"/><rect x="' + (x - 8) + '" y="' + (y - 34) + '" width="16" height="13" rx="2" fill="#e3b341" stroke="' + INK + '" stroke-width="1.3"/></g>';
+  }
+  function brokenTulip(x, y, s) {
+    // One tulip with red "flames" on white: the harmless mosaic virus look.
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" class="fs-sway-big">' +
+      '<path d="M0 60 C-2 30 2 10 0 0" stroke="#3f7a3a" stroke-width="4" fill="none"/><path d="M0 46 C-16 40 -24 22 -18 10 C-10 22 -4 32 0 40" fill="#4f8a40" stroke="' + INK + '" stroke-width="1.2"/>' +
+      '<path d="M-20 -6 C-22 -30 -8 -40 0 -36 C8 -40 22 -30 20 -6 C14 4 -14 4 -20 -6Z" fill="#fff6ef" stroke="' + INK + '" stroke-width="1.6"/>' +
+      '<path d="M-14 -4 C-16 -18 -12 -26 -8 -30 C-9 -20 -6 -12 -4 -2Z M2 -2 C0 -14 4 -26 6 -34 C8 -22 10 -12 8 -2Z M12 -4 C14 -14 16 -20 16 -24 C18 -16 16 -8 14 -2Z" fill="#d7263d" opacity=".9"/>' +
+      '<path d="M0 -36 C-4 -24 -4 -10 0 2" stroke="' + INK + '" stroke-width="1" fill="none" opacity=".5"/></g>';
+  }
+  function magnifier(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')" class="fs-bob"><circle r="22" fill="#dff4ff" fill-opacity=".35" stroke="#b8892f" stroke-width="5"/><path d="M14 16 L32 36" stroke="#6b3f1d" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M-12 -8 A15 15 0 0 1 -2 -16" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+  }
+  function canalHouses(baseY) {
+    const cols = ["#b8573e", "#7c4a3a", "#c98a4b", "#8d5b46", "#a44a3a", "#6f4a3a"];
+    let s = "";
+    for (let i = 0; i < 6; i++) {
+      const x = i * 54, h = 62 + (i % 3) * 12, w = 50;
+      s += '<path d="M' + x + ' ' + baseY + ' V' + (baseY - h) + ' L' + (x + w / 2) + ' ' + (baseY - h - 18) + ' L' + (x + w) + ' ' + (baseY - h) + ' V' + baseY + 'Z" fill="' + cols[i] + '" stroke="' + INK + '" stroke-width="1.2"/>';
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) s += '<rect class="fs-window" x="' + (x + 10 + c * 20) + '" y="' + (baseY - h + 10 + r * 18) + '" width="9" height="11" fill="#ffe7a3" stroke="' + INK + '" stroke-width=".8" style="animation-delay:-' + ((i * 3 + r + c) * 0.7).toFixed(1) + 's"/>';
+    }
+    return s + '<rect y="' + baseY + '" width="' + SW + '" height="' + (SH - baseY) + '" fill="#3f6f8a"/>' +
+      '<g class="fs-shimmer" stroke="#cfeaff" stroke-width="1.4" opacity=".6"><path d="M20 ' + (baseY + 10) + ' H60 M120 ' + (baseY + 18) + ' H170 M230 ' + (baseY + 12) + ' H280 M70 ' + (baseY + 28) + ' H110"/></g>';
+  }
+  function bulbOnCushion(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><circle class="fs-breathe" r="36" fill="#ffe27a" opacity=".35"/>' +
+      '<ellipse cy="14" rx="30" ry="9" fill="#7c2d4a" stroke="' + INK + '" stroke-width="1.4"/><path d="M-26 12 Q0 22 26 12" stroke="#e3b341" stroke-width="1.6" fill="none"/>' +
+      '<path d="M0 -22 C-12 -10 -14 4 -8 10 H8 C14 4 12 -10 0 -22Z" fill="#d8b48a" stroke="' + INK + '" stroke-width="1.5"/><path d="M0 -22 V-32" stroke="#6fae5a" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M-4 -6 C-6 0 -6 4 -4 8" stroke="#fff3e0" stroke-width="1.6" fill="none"/></g>';
+  }
+  function frostField(u) {
+    return '<rect y="140" width="' + SW + '" height="60" fill="#dfeaf6"/>' + '<g opacity=".9">' + [30, 80, 130, 190, 240, 290].map(function (x, i) {
+      return '<g transform="translate(' + x + ' ' + (150 + (i % 2) * 14) + ')"><path d="M0 20 V0" stroke="#5f8a6a" stroke-width="2.4"/><path d="M-6 0 C-7 -10 -2 -14 0 -12 C2 -14 7 -10 6 0Z" fill="#c43a52" stroke="' + INK + '" stroke-width="1"/><path d="M-6 -2 C-4 -8 4 -8 6 -2" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/></g>';
+    }).join("") + '</g>';
+  }
+  function cypress(x, y, h) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-6 0 Q-8 -' + (h * 0.6) + ' 0 -' + h + ' Q8 -' + (h * 0.6) + ' 6 0Z" fill="#1f3a2a"/>' +
+      '<path d="M0 -' + (h * 0.9) + ' C-14 -' + (h * 0.7) + ' -16 -' + (h * 0.4) + ' -14 -' + (h * 0.2) + ' M0 -' + (h * 0.8) + ' C14 -' + (h * 0.6) + ' 16 -' + (h * 0.3) + ' 12 -' + (h * 0.1) + '" stroke="#7e9a7a" stroke-width="2" fill="none" opacity=".7"/></g>';
+  }
+  function mist(y) {
+    return '<g class="fs-drift" fill="#e8f4f0" opacity=".35"><ellipse cx="80" cy="' + y + '" rx="110" ry="12"/><ellipse cx="250" cy="' + (y + 8) + '" rx="100" ry="10"/></g>';
+  }
+  function trunk(x) {
+    return '<path d="M' + (x - 34) + ' 200 C' + (x - 28) + ' 140 ' + (x - 36) + ' 60 ' + (x - 24) + ' 0 H' + (x + 26) + ' C' + (x + 36) + ' 60 ' + (x + 30) + ' 140 ' + (x + 36) + ' 200Z" fill="#5a4636" stroke="' + INK + '" stroke-width="1.6"/>' +
+      '<path d="M' + (x - 14) + ' 20 C' + (x - 18) + ' 80 ' + (x - 10) + ' 140 ' + (x - 16) + ' 200 M' + (x + 10) + ' 10 C' + (x + 16) + ' 70 ' + (x + 8) + ' 150 ' + (x + 14) + ' 200" stroke="#3d2f24" stroke-width="2" fill="none"/>';
+  }
+  function orchidRoots(x, y) {
+    return '<g stroke="#9fc7b0" stroke-width="3.4" fill="none" stroke-linecap="round" class="fs-glowline">' +
+      '<path d="M' + x + ' ' + y + ' C' + (x - 20) + ' ' + (y + 10) + ' ' + (x - 30) + ' ' + (y + 30) + ' ' + (x - 26) + ' ' + (y + 60) + '"/>' +
+      '<path d="M' + x + ' ' + y + ' C' + (x + 18) + ' ' + (y + 14) + ' ' + (x + 24) + ' ' + (y + 40) + ' ' + (x + 20) + ' ' + (y + 70) + '"/>' +
+      '<path d="M' + x + ' ' + y + ' C' + (x - 6) + ' ' + (y - 20) + ' ' + (x - 20) + ' ' + (y - 30) + ' ' + (x - 30) + ' ' + (y - 40) + '"/></g>';
+  }
+  function sunbeams() {
+    return '<g class="fs-beams" fill="#fff6c8" opacity=".22"><path d="M40 0 L90 0 L170 200 L110 200Z"/><path d="M140 0 L170 0 L230 200 L200 200Z"/></g>';
+  }
+  function moth(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')" class="fs-hover"><path d="M0 0 L-40 18" stroke="' + INK + '" stroke-width="1"/>' +
+      '<g class="fs-flap"><path d="M0 0 C10 -22 34 -20 30 -6 C26 2 10 2 0 0Z M0 0 C10 18 30 18 26 8 C22 2 8 2 0 0Z" fill="#9a8a7a" stroke="' + INK + '" stroke-width="1.1"/>' +
+      '<path d="M8 -8 C14 -12 20 -12 24 -8 M8 7 C14 10 18 10 22 8" stroke="#e3c9a8" stroke-width="1.2" fill="none"/></g>' +
+      '<ellipse cx="2" rx="9" ry="4" fill="#6b5a4a" stroke="' + INK + '" stroke-width="1"/></g>';
+  }
+  function wisps() {
+    return '<g fill="none" stroke="#e6fff4" stroke-width="2" stroke-linecap="round" class="fs-wisp" opacity=".7">' +
+      '<path d="M60 150 C80 120 50 100 80 70 C100 50 90 30 110 20"/><path d="M200 160 C220 130 190 110 220 80 C240 60 230 40 250 30"/></g>';
+  }
+  function pot(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-22 -26 H22 L18 4 Q0 12 -18 4Z" fill="#b5653a" stroke="' + INK + '" stroke-width="1.6"/>' +
+      '<rect x="-25" y="-32" width="50" height="8" rx="3" fill="#c97c4a" stroke="' + INK + '" stroke-width="1.4"/>' +
+      '<path d="M-16 -16 H16 M-14 -8 H14" stroke="#7a3a1f" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+      [-10, -2, 6, 12, -6].map(function (sx, i) { return '<ellipse cx="' + sx + '" cy="' + (-36 - (i % 2) * 3) + '" rx="2.4" ry="3.6" fill="#3b2a1e" stroke="#e8d9b5" stroke-width=".8" transform="rotate(' + (i * 25) + ' ' + sx + ' ' + (-36 - (i % 2) * 3) + ')"/>'; }).join("") + '</g>';
+  }
+  function sunArc(u) {
+    return '<path d="M30 150 Q160 -10 290 150" stroke="#fff3c4" stroke-width="2" stroke-dasharray="5 6" fill="none" opacity=".8"/>' +
+      // The sun travels along the dashed arc (SMIL animateMotion = "move along this path").
+      '<g><circle r="26" fill="url(#glow' + u + ')"/><circle r="12" fill="#ffd25a" stroke="#f3a93a" stroke-width="1.5"/>' +
+      '<animateMotion dur="9s" repeatCount="indefinite" path="M30 150 Q160 -10 290 150"/></g>';
+  }
+  function fibonacciHead(x, y, r) {
+    let s = '<g transform="translate(' + x + ' ' + y + ')">';
+    for (let i = 0; i < 22; i++) s += '<ellipse cx="0" cy="' + (-r - 10) + '" rx="7" ry="14" fill="#ffcc2a" stroke="' + INK + '" stroke-width="1" transform="rotate(' + (i * 16.4) + ')"/>';
+    s += '<circle r="' + r + '" fill="#5a3214" stroke="' + INK + '" stroke-width="1.6"/>';
+    for (let i = 1; i < 140; i++) {
+      const rr = (r - 3) * Math.sqrt(i / 140), th = i * 2.39996;
+      s += '<circle class="fs-seed" cx="' + (Math.cos(th) * rr).toFixed(1) + '" cy="' + (Math.sin(th) * rr).toFixed(1) + '" r="1.5" fill="' + (i % 8 === 0 ? "#ffe27a" : "#c9882c") + '" style="animation-delay:' + (i * 0.03).toFixed(2) + 's"/>';
+    }
+    return s + '</g>';
+  }
+  function soilSection(topY, withRoots, metals) {
+    let s = '<rect y="' + topY + '" width="' + SW + '" height="' + (SH - topY) + '" fill="#6b4a2e"/>' +
+      '<rect y="' + (topY + 26) + '" width="' + SW + '" height="' + (SH - topY - 26) + '" fill="#5a3d26"/>' +
+      '<rect y="' + topY + '" width="' + SW + '" height="5" fill="#4f8a40"/>';
+    for (let i = 0; i < 26; i++) s += '<circle cx="' + ((i * 53) % SW) + '" cy="' + (topY + 10 + (i * 29) % (SH - topY - 12)) + '" r="' + (1.5 + i % 3) + '" fill="#8a6a4a" opacity=".6"/>';
+    if (withRoots) s += '<g stroke="#e9d9b5" stroke-width="1.8" fill="none" class="fs-grow">' + [60, 160, 260].map(function (x) {
+      return '<path d="M' + x + ' ' + topY + ' C' + (x - 6) + ' ' + (topY + 30) + ' ' + (x + 8) + ' ' + (topY + 50) + ' ' + (x - 4) + ' ' + (SH - 6) + ' M' + x + ' ' + (topY + 20) + ' C' + (x + 20) + ' ' + (topY + 30) + ' ' + (x + 26) + ' ' + (topY + 44) + ' ' + (x + 34) + ' ' + (topY + 60) + '"/>';
+    }).join("") + '</g>';
+    if (metals) for (let i = 0; i < 10; i++) s += '<circle class="fs-rise" cx="' + (40 + i * 26) + '" cy="' + (SH - 10 - (i % 3) * 14) + '" r="2.6" fill="#9fb0c4" stroke="#e8f0ff" stroke-width=".8" style="animation-delay:-' + (i * 0.6) + 's"/>';
+    return s;
+  }
+  function sleepingSeeds(topY) {
+    let s = "";
+    [[70, topY + 40], [160, topY + 56], [250, topY + 36]].forEach(function (p, i) {
+      s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="6" ry="4" fill="#2b1d14" stroke="#c9b48c" stroke-width="1"/>' +
+        '<text class="fs-zzz" x="' + (p[0] + 6) + '" y="' + (p[1] - 8) + '" font-size="10" font-weight="700" fill="#f4ead2" style="animation-delay:-' + i + 's">z z</text>';
+    });
+    return s;
+  }
+  function arches(baseY) {
+    let s = '<rect y="' + (baseY - 70) + '" width="' + SW + '" height="70" fill="#e6d3b0" stroke="' + INK + '" stroke-width="1.2"/>';
+    for (let i = 0; i < 5; i++) s += '<path d="M' + (14 + i * 62) + ' ' + baseY + ' V' + (baseY - 36) + ' A22 22 0 0 1 ' + (58 + i * 62) + ' ' + (baseY - 36) + ' V' + baseY + 'Z" fill="#7a6a58" stroke="' + INK + '" stroke-width="1.2"/>';
+    return s + '<rect y="' + baseY + '" width="' + SW + '" height="' + (SH - baseY) + '" fill="#6fb3c8"/>' +
+      '<g class="fs-shimmer" stroke="#e8fbff" stroke-width="1.6" opacity=".7"><path d="M30 ' + (baseY + 12) + ' H80 M150 ' + (baseY + 20) + ' H200 M240 ' + (baseY + 10) + ' H290"/></g>';
+  }
+  function rocks(y) {
+    return '<path d="M0 ' + y + ' L40 ' + (y - 20) + ' L70 ' + (y - 6) + ' L110 ' + (y - 34) + ' L150 ' + (y - 12) + ' L200 ' + (y - 40) + ' L250 ' + (y - 14) + ' L320 ' + (y - 30) + ' V200 H0Z" fill="#cfc6b4" stroke="' + INK + '" stroke-width="1.2"/>' +
+      '<path d="M40 ' + (y - 20) + ' L52 ' + (y + 10) + ' M110 ' + (y - 34) + ' L120 ' + y + ' M200 ' + (y - 40) + ' L188 ' + (y - 4) + '" stroke="#a89e8a" stroke-width="1.4"/>';
+  }
+  function bees(n) {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      s += '<g transform="translate(' + (50 + i * 55) + ' ' + (70 + (i % 2) * 30) + ')"><g class="fs-bee" style="animation-delay:-' + (i * 0.9) + 's">' +
+        '<ellipse rx="6" ry="4.2" fill="#f5c518" stroke="' + INK + '" stroke-width="1"/><path d="M-1 -4 V4 M2.5 -3.6 V3.6" stroke="' + INK + '" stroke-width="1.6"/>' +
+        '<ellipse class="fs-buzz" cx="-1" cy="-5" rx="4" ry="2.6" fill="#e8f6ff" opacity=".85"/></g></g>';
+    }
+    return s;
+  }
+  function still(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><ellipse cy="10" rx="34" ry="8" fill="#000" opacity=".2"/>' +
+      '<path d="M-26 8 C-32 -18 -18 -34 0 -34 C18 -34 32 -18 26 8Z" fill="#c97c40" stroke="' + INK + '" stroke-width="1.8"/>' +
+      '<path d="M-14 -20 C-10 -28 -2 -30 4 -30" stroke="#ffd9b0" stroke-width="2" fill="none"/>' +
+      '<path d="M0 -34 V-46 C0 -54 30 -54 46 -30 V0" stroke="' + INK + '" stroke-width="6" fill="none"/><path d="M0 -34 V-46 C0 -54 30 -54 46 -30 V0" stroke="#d8955a" stroke-width="3.4" fill="none"/>' +
+      '<circle cx="46" cy="6" r="6" fill="#bfe0ff" stroke="' + INK + '" stroke-width="1.2"/>' +
+      '<g class="fs-steam2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"><path d="M-6 -60 C-10 -70 -2 -76 -6 -86"/><path d="M8 -62 C4 -72 12 -78 8 -88"/></g></g>';
+  }
+  function cliff() {
+    return '<path d="M0 60 L120 70 L140 200 H0Z" fill="#9a958a" stroke="' + INK + '" stroke-width="1.4"/><path d="M20 90 L60 96 M30 130 L80 136 M10 170 L70 176" stroke="#7a756a" stroke-width="2"/>' +
+      '<path d="M200 0 C190 60 220 120 200 200" stroke="#c9a24a" stroke-width="2.6" fill="none" class="fs-swing" style="transform-origin:200px 0px"/>' +
+      '<g transform="translate(250 150)"><rect x="-2" y="0" width="4" height="40" fill="#7a5233"/><rect x="-30" y="-24" width="60" height="26" rx="3" fill="#f4ecd8" stroke="' + INK + '" stroke-width="1.4"/>' +
+      '<text x="0" y="-12" text-anchor="middle" font-size="8" font-weight="800" fill="#2f6a3a">PROTECTED</text><text x="0" y="-3" text-anchor="middle" font-size="6.5" font-weight="700" fill="#5a4a3a">please don\'t pick</text></g>';
+  }
+  function snowBlanket(u) {
+    return '<path d="M0 120 Q80 108 160 120 T320 116 V200 H0Z" fill="#f4f8ff"/><path d="M0 126 Q80 114 160 126 T320 122" stroke="#d6e4f5" stroke-width="3" fill="none"/>' +
+      '<rect y="130" width="' + SW + '" height="70" fill="#6b4a2e" opacity=".9"/>' +
+      '<path d="M120 150 C140 140 180 146 200 156 C180 162 150 162 120 150Z" fill="#c9a77a" stroke="' + INK + '" stroke-width="1.2" class="fs-breathe-slow"/>' +
+      '<path d="M140 152 V140 M160 150 V136 M180 154 V142" stroke="#8fae86" stroke-width="2"/>';
+  }
+  function uvRays(u) {
+    let s = '<g class="fs-rays">';
+    for (let i = 0; i < 6; i++) s += '<path d="M' + (40 + i * 10) + ' 0 L' + (110 + i * 30) + ' 120" stroke="#c9a8ff" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>';
+    return s + '</g>';
+  }
+  function capsule(x, y) {
+    let s = '<g transform="translate(' + x + ' ' + y + ')"><path d="M0 60 V14" stroke="#5f8a4a" stroke-width="4"/>' +
+      '<path d="M-20 -4 C-22 -26 22 -26 20 -4 C18 12 -18 12 -20 -4Z" fill="#9fbf7a" stroke="' + INK + '" stroke-width="1.6"/>' +
+      '<path d="M-20 -14 H20" stroke="' + INK + '" stroke-width="1.2"/><path d="M-16 -22 L-4 -14 M0 -24 V-14 M16 -22 L4 -14" stroke="#6f8f4a" stroke-width="1.4"/>' +
+      '<g fill="#3b2a1e">';
+    for (let i = 0; i < 14; i++) s += '<circle class="fs-fall" cx="' + (-14 + (i % 7) * 5) + '" cy="8" r="1.6" style="animation-delay:-' + (i * 0.25).toFixed(2) + 's"/>';
+    return s + '</g></g>';
+  }
+  function bigPetal(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')" class="fs-flutter"><path d="M0 0 C-40 -10 -50 -50 -10 -60 C10 -66 40 -50 36 -20 C34 0 14 6 0 0Z" fill="#e8473a" stroke="' + INK + '" stroke-width="1.6"/>' +
+      '<path d="M-6 -6 C-20 -20 -24 -40 -10 -52 M6 -8 C6 -24 14 -40 26 -44" stroke="#ff8b7a" stroke-width="1.4" fill="none"/><path d="M-4 -2 C0 -6 4 -6 6 -2" stroke="#2b2230" stroke-width="4" stroke-linecap="round"/></g>';
+  }
+  function surgeField(u) {
+    // A red wave of poppies springing up across turned soil.
+    let s = '<rect y="130" width="' + SW + '" height="70" fill="#7a5233"/>';
+    for (let i = 0; i < 26; i++) {
+      const x = (i * 37) % SW, yy = 140 + (i * 19) % 50;
+      s += '<g transform="translate(' + x + ' ' + yy + ')"><g class="fs-popup" style="animation-delay:' + (i * 0.12).toFixed(2) + 's"><path d="M0 12 V0" stroke="#4f8a40" stroke-width="1.6"/><circle r="' + (4 + i % 3) + '" fill="#e8473a" stroke="' + INK + '" stroke-width=".8"/><circle r="1.4" fill="#2b2230"/></g></g>';
+    }
+    return s;
+  }
+
+  // --- the 30 chapter pictures ---
+  const SCENES = {
+    dos_tulip: [
+      function (u) { return sky(u, "#ffe3c2", "#fff6e6") + clouds() + hills("#8fbf6a", 150) + gate(160, 168) + bloomRow("red_tulip", 186, 26, 8, 14, 306) + particles("petal", 8); },
+      function (u) { return sky(u, "#fde8ef", "#fff7f2") + '<circle cx="160" cy="100" r="70" fill="#fff" opacity=".45"/>' + brokenTulip(150, 100, 1.4) + magnifier(210, 92) + particles("sparkle", 10); },
+      function (u) { return sky(u, "#f7c98a", "#ffe8c2") + sun(u, 270, 40, 14) + canalHouses(150) + bulbOnCushion(160, 160) + particles("sparkle", 12); },
+      function (u) { return sky(u, "#1e2b52", "#6b82b8") + moon(u, 250, 40) + stars(24, 100) + hills("#b9cbe6", 140) + frostField(u) + particles("snow", 26); },
+      function (u) { return sky(u, "#ffb36b", "#ffe6c4") + sun(u, 160, 96, 18) + fieldRows("#e0344f", "#f2c14e", 120) + windmill(60, 120) + seal(u, 250, 70) + particles("sparkle", 14); }
+    ],
+    dos_orchid: [
+      function (u) { return sky(u, "#3a3f6e", "#8a7fb0") + stars(14, 70) + '<rect y="150" width="320" height="50" fill="#2f5a5a"/>' + cypress(50, 160, 120) + cypress(110, 156, 90) + cypress(250, 162, 130) + mist(140) + bloom("ghost_orchid", 200, 96, 50) + particles("firefly", 14); },
+      function (u) { return sky(u, "#4f7a5a", "#a9cf9a") + sunbeams() + trunk(160) + orchidRoots(160, 80) + bloom("ghost_orchid", 160, 74, 44) + particles("pollen", 10); },
+      function (u) { return sky(u, "#141b3a", "#3a3f6e") + moon(u, 60, 40) + stars(26, 120) + bloom("ghost_orchid", 220, 120, 60) + moth(150, 90) + particles("firefly", 10); },
+      function (u) { return sky(u, "#ff9f7a", "#ffd9b8") + sun(u, 60, 150, 16) + '<rect y="160" width="320" height="40" fill="#5a8a8a"/>' + wisps() + bloom("ghost_orchid", 200, 100, 64) + particles("sparkle", 12); },
+      function (u) { return sky(u, "#162a3a", "#2f5a5a") + stars(30, 120) + cypress(40, 200, 150) + cypress(290, 200, 160) + mist(170) + bloomRow("ghost_orchid", 170, 30, 5, 60, 260) + seal(u, 160, 80) + particles("firefly", 14); }
+    ],
+    dos_sunflower: [
+      function (u) { return sky(u, "#ffcf8a", "#fff0d4") + sun(u, 250, 60, 16) + hills("#c9a86a", 150) + pot(110, 176) + bloomRow("sunflower", 150, 34, 3, 190, 290) + particles("pollen", 10); },
+      function (u) { return sky(u, "#9fd4ff", "#e9f6ff") + sunArc(u) + hills("#8fbf6a", 160) + bloomRow("sunflower", 160, 36, 5, 40, 280) + particles("pollen", 10); },
+      function (u) { return sky(u, "#ffe9a8", "#fff7dc") + fibonacciHead(160, 100, 54) + particles("sparkle", 10); },
+      function (u) { return sky(u, "#bfe3ff", "#eef8ff") + sun(u, 50, 34, 12) + bloomRow("sunflower", 84, 40, 3, 60, 260) + soilSection(110, true, true); },
+      function (u) { return sky(u, "#ffb347", "#ffe6a8") + sun(u, 160, 70, 20) + hills("#9fbf6a", 130) + bloomRow("sunflower", 150, 30, 8, 10, 310) + bloomRow("sunflower", 182, 40, 6, 20, 300) + seal(u, 260, 60) + particles("sparkle", 16); }
+    ],
+    dos_lavender: [
+      function (u) { return sky(u, "#ffe4c4", "#fff6e8") + arches(150) + bloomRow("lavender", 176, 30, 6, 20, 300) + particles("lilac", 10); },
+      function (u) { return sky(u, "#a8c8ff", "#eaf2ff") + sun(u, 260, 40, 13) + mountains("#b8b0a2", false, 140) + rocks(170) + bloomRow("lavender", 160, 30, 4, 50, 270) + particles("lilac", 8); },
+      function (u) { return sky(u, "#cfe6ff", "#f3f8ff") + fieldRows("#8b5cc7", "#6fae5a", 110) + bees(5) + particles("pollen", 10); },
+      function (u) { return sky(u, "#f4e4d4", "#fff6ec") + '<rect y="150" width="320" height="50" fill="#c9a77a"/>' + still(150, 150) + bloomRow("lavender", 178, 30, 3, 40, 100) + particles("lilac", 8); },
+      function (u) { return sky(u, "#ff9f7a", "#ffd9e8") + sun(u, 160, 100, 18) + fieldRows("#7a4cc0", "#c9a8ff", 112) + seal(u, 260, 56) + particles("lilac", 14); }
+    ],
+    dos_edelweiss: [
+      function (u) { return sky(u, "#7fb2ff", "#dceaff") + mountains("#8a93a8", true, 150) + hills("#9cbf8a", 170) + bloomRow("edelweiss", 176, 30, 4, 40, 280) + particles("snow", 10); },
+      function (u) { return sky(u, "#5d8fff", "#cfe0ff") + sun(u, 40, 30, 14, "#fff6c8") + uvRays(u) + bloom("edelweiss", 200, 124, 110) + particles("sparkle", 10); },
+      function (u) { return sky(u, "#9fb2d6", "#e6eef8") + mountains("#b9c3d6", true, 120) + snowBlanket(u) + particles("snow", 30); },
+      function (u) { return sky(u, "#8fc0ff", "#e8f2ff") + cliff() + bloom("edelweiss", 110, 66, 36) + particles("snow", 6); },
+      function (u) { return sky(u, "#1b2a5a", "#4a5f9a") + stars(32, 110) + mountains("#3f4f7a", true, 150) + hills("#2f4a3a", 176) + bloomRow("edelweiss", 180, 28, 5, 40, 280) + seal(u, 160, 70) + particles("sparkle", 12); }
+    ],
+    dos_poppy: [
+      function (u) { return sky(u, "#c9e6ff", "#eef8ff") + clouds() + soilSection(90, false, false) + sleepingSeeds(90); },
+      function (u) { return sky(u, "#ffd9a8", "#fff2dc") + sun(u, 60, 50, 15) + hills("#9fbf6a", 132) + surgeField(u) + particles("red", 10); },
+      function (u) { return sky(u, "#fbe9e4", "#fff8f4") + clouds("#fff", .9) + bigPetal(190, 130) + particles("red", 14); },
+      function (u) { return sky(u, "#ff8f6a", "#ffd2b0") + sun(u, 160, 110, 22) + hills("#7a9a5a", 130) + bloomRow("corn_poppy", 150, 30, 7, 10, 310) + bloomRow("corn_poppy", 184, 42, 5, 20, 300) + particles("red", 10); },
+      function (u) { return sky(u, "#ffe3b0", "#fff6e2") + hills("#9fbf6a", 160) + capsule(110, 110) + seal(u, 230, 80) + particles("sparkle", 14); }
+    ]
+  };
+
+  // The finished picture for one chapter.
+  function storySceneSvg(storyId, chapterIdx) {
+    const list = SCENES[storyId];
+    if (!list) return "";
+    const fn = list[Math.max(0, Math.min(list.length - 1, chapterIdx))];
+    const u = "s" + (++sceneUid);
+    return '<svg class="fstory-scene" viewBox="0 0 ' + SW + ' ' + SH + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + fn(u) + '</svg>';
+  }
+
+  // The Edelweiss story was showing the lavender painting by mistake. Until
+  // it gets its own painting, it uses an alpine backdrop drawn here (no
+  // flower pictures inside, because a background image can't load them).
+  const ALPINE_BG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 560" preserveAspectRatio="xMidYMid slice">' +
+    '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fd8"/><stop offset=".55" stop-color="#cfe0f6"/><stop offset="1" stop-color="#e8f2fb"/></linearGradient></defs>' +
+    '<rect width="320" height="560" fill="url(#a)"/>' +
+    '<path d="M0 300 L60 180 L110 250 L170 130 L230 240 L280 170 L320 220 V560 H0Z" fill="#8a93a8"/>' +
+    '<path d="M60 180 L48 204 L60 198 L70 208Z M170 130 L152 166 L168 158 L180 172 L188 160Z M280 170 L266 196 L280 190 L290 200Z" fill="#fff"/>' +
+    '<path d="M0 360 L80 300 L150 340 L220 290 L320 340 V560 H0Z" fill="#6f7d96"/>' +
+    '<path d="M0 420 Q80 390 160 420 T320 410 V560 H0Z" fill="#9cbf8a"/><path d="M0 470 Q90 440 170 470 T320 460 V560 H0Z" fill="#7fae6a"/></svg>');
+
+  // Which chapter picture is showing when you revisit a finished story.
+  let viewIdx = null;
+
   function injectStoryStyles() {
     if (document.getElementById("flora-story-styles")) return;
     const s = document.createElement("style");
@@ -6544,6 +6905,81 @@
       ".fstory-actions{display:flex;gap:8px;align-items:center;}",
       ".fstory-btn{flex:1;padding:10px 12px;border:none;border-radius:10px;font:800 13px system-ui,sans-serif;cursor:pointer;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 4px 14px rgba(22,163,74,.35);}",
       ".fstory-btn.gold{background:linear-gradient(135deg,#eab308,#ca8a04);color:#0f172a;}",
+      // ---- Dec 19: chapter pictures, slow camera drift, glow ----
+      // The painted backdrop slowly drifts and zooms (a "Ken Burns" move).
+      "#flora-story-overlay.open{animation:fsKen 28s ease-in-out infinite alternate;}",
+      "@keyframes fsKen{0%{background-size:auto 104%;background-position:45% 40%;}100%{background-size:auto 116%;background-position:58% 55%;}}",
+      ".fstory-mid{position:relative;z-index:2;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 14px;}",
+      ".fstory-frame{position:relative;width:100%;max-width:480px;aspect-ratio:16/10;max-height:100%;border-radius:18px;overflow:hidden;border:3px solid #f2c14e;box-shadow:0 0 0 2px rgba(42,31,24,.65),0 0 26px rgba(255,214,120,.6),0 14px 30px rgba(0,0,0,.5);animation:fsFrameIn .7s cubic-bezier(.2,1.4,.4,1);background:#fff8ea;}",
+      ".fstory-frame::after{content:'';position:absolute;inset:0;border-radius:15px;pointer-events:none;box-shadow:inset 0 0 18px rgba(255,240,200,.55);}",
+      ".fstory-scene{display:block;width:100%;height:100%;}",
+      "@keyframes fsFrameIn{0%{transform:scale(.85) translateY(10px);opacity:0;}100%{transform:none;opacity:1;}}",
+      ".fstory-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(20,30,24,.6);color:#fff;font:800 18px system-ui,sans-serif;cursor:pointer;}",
+      ".fstory-nav.prev{left:6px;}.fstory-nav.next{right:6px;}",
+      ".fstory-nav:disabled{opacity:.3;}",
+      ".fstory-card{animation:fsCardIn .5s ease-out;}",
+      "@keyframes fsCardIn{from{transform:translateY(14px);opacity:0;}to{transform:none;opacity:1;}}",
+      // Moving parts inside the pictures.
+      ".fs-spin{animation:fsSpin 24s linear infinite;}",
+      ".fs-spin-slow{animation:fsSpin 9s linear infinite;}",
+      "@keyframes fsSpin{to{transform:rotate(360deg);}}",
+      ".fs-breathe{transform-box:fill-box;transform-origin:center;animation:fsBreathe 3.6s ease-in-out infinite;}",
+      ".fs-breathe-slow{transform-box:fill-box;transform-origin:center;animation:fsBreathe 6s ease-in-out infinite;}",
+      "@keyframes fsBreathe{0%,100%{transform:scale(.92);opacity:.8;}50%{transform:scale(1.08);opacity:1;}}",
+      ".fs-twinkle{animation:fsTwinkle 2.6s ease-in-out infinite;}",
+      "@keyframes fsTwinkle{0%,100%{opacity:.25;}50%{opacity:1;}}",
+      ".fs-drift{animation:fsDrift 16s ease-in-out infinite alternate;}",
+      "@keyframes fsDrift{from{transform:translateX(-14px);}to{transform:translateX(14px);}}",
+      ".fs-sway{transform-origin:0 0;animation:fsSway 3.4s ease-in-out infinite;}",
+      ".fs-sway-big{transform-box:fill-box;transform-origin:50% 100%;animation:fsSway 4.4s ease-in-out infinite;}",
+      "@keyframes fsSway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}",
+      ".fs-float{animation:fsFloat 6s ease-in-out infinite;}",
+      ".fs-float.snow{animation-name:fsSnow;}",
+      ".fs-float.red,.fs-float.petal,.fs-float.lilac{animation-name:fsPetal;}",
+      "@keyframes fsFloat{0%,100%{transform:translate(0,0);opacity:.2;}50%{transform:translate(6px,-12px);opacity:1;}}",
+      "@keyframes fsSnow{0%{transform:translate(0,-20px);opacity:0;}20%{opacity:1;}100%{transform:translate(10px,40px);opacity:0;}}",
+      "@keyframes fsPetal{0%{transform:translate(-10px,-16px) rotate(0);opacity:0;}20%{opacity:1;}100%{transform:translate(30px,30px) rotate(220deg);opacity:0;}}",
+      ".fs-flick{animation:fsTwinkle 1.4s ease-in-out infinite;}",
+      ".fs-pop{animation:fsPop 2.8s ease-in-out infinite;}",
+      "@keyframes fsPop{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}",
+      ".fs-pop{transform-box:fill-box;transform-origin:center;}",
+      ".fs-shine{animation:fsShine 3.2s ease-in-out infinite;}",
+      "@keyframes fsShine{0%,60%{transform:translateX(0) skewX(-20deg);}100%{transform:translateX(70px) skewX(-20deg);}}",
+      ".fs-swing{animation:fsSwing 3s ease-in-out infinite;}",
+      "@keyframes fsSwing{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}",
+      ".fs-bob{animation:fsBob 3s ease-in-out infinite;}",
+      "@keyframes fsBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}",
+      ".fs-window{animation:fsTwinkle 4s ease-in-out infinite;}",
+      ".fs-shimmer{animation:fsDrift 3s ease-in-out infinite alternate;}",
+      ".fs-glowline{filter:drop-shadow(0 0 3px rgba(200,255,230,.9));animation:fsTwinkle 3s ease-in-out infinite;}",
+      ".fs-beams{animation:fsTwinkle 5s ease-in-out infinite;}",
+      ".fs-hover{animation:fsHover 5s ease-in-out infinite;}",
+      "@keyframes fsHover{0%,100%{transform:translate(0,0);}50%{transform:translate(24px,-10px);}}",
+      ".fs-flap{transform-box:fill-box;transform-origin:0% 50%;animation:fsFlap .3s ease-in-out infinite alternate;}",
+      "@keyframes fsFlap{from{transform:scaleY(1);}to{transform:scaleY(.4);}}",
+      ".fs-wisp{stroke-dasharray:12 10;animation:fsWisp 4s linear infinite;}",
+      "@keyframes fsWisp{to{stroke-dashoffset:-88;}}",
+      ".fs-seed{animation:fsSeed 3.6s ease-in-out infinite;}",
+      "@keyframes fsSeed{0%,100%{opacity:.6;}50%{opacity:1;}}",
+      ".fs-grow{stroke-dasharray:240;stroke-dashoffset:240;animation:fsGrow 5s ease-out infinite;}",
+      "@keyframes fsGrow{0%{stroke-dashoffset:240;}60%,100%{stroke-dashoffset:0;}}",
+      ".fs-rise{animation:fsRise 4s ease-in infinite;}",
+      "@keyframes fsRise{0%{transform:translateY(0);opacity:0;}20%{opacity:1;}100%{transform:translateY(-70px);opacity:0;}}",
+      ".fs-zzz{animation:fsZ 3s ease-in-out infinite;}",
+      "@keyframes fsZ{0%{transform:translateY(4px);opacity:0;}50%{opacity:1;}100%{transform:translateY(-8px);opacity:0;}}",
+      ".fs-bee{animation:fsHover 3s ease-in-out infinite;}",
+      ".fs-buzz{animation:fsTwinkle .2s linear infinite;}",
+      ".fs-steam2 path{animation:dcSteam 2.6s ease-in-out infinite;}",
+      ".fs-steam2 path+path{animation-delay:-1.3s;}",
+      "@keyframes dcSteam{0%{opacity:0;transform:translateY(3px);}40%{opacity:.85;}100%{opacity:0;transform:translateY(-8px);}}",
+      ".fs-rays{animation:fsTwinkle 2.2s ease-in-out infinite;}",
+      ".fs-fall{animation:fsFall 2.2s ease-in infinite;}",
+      "@keyframes fsFall{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(46px);opacity:0;}}",
+      ".fs-flutter{animation:fsFlutter 5s ease-in-out infinite;}",
+      "@keyframes fsFlutter{0%,100%{transform:translate(0,0) rotate(0);}50%{transform:translate(-30px,-14px) rotate(-18deg);}}",
+      ".fs-popup{transform-box:fill-box;transform-origin:50% 100%;animation:fsPopup 4s ease-out infinite;}",
+      "@keyframes fsPopup{0%{transform:scale(0);}25%,100%{transform:scale(1);}}",
+      "@media (prefers-reduced-motion:reduce){#flora-story-overlay.open,.fstory-frame,.fstory-card,.fstory-scene *{animation:none !important;}}",
       ".fstory-btn.secondary{flex:0 0 auto;background:#334155;color:#f8fafc;box-shadow:none;}",
       "@media (orientation: landscape) and (max-height: 520px){.fstory-top{padding:6px 12px;}.fstory-bottom{max-width:640px;padding:0 12px 8px;}.fstory-card{padding:8px 12px;}.fstory-avatar{width:40px;height:40px;}.fstory-quote{font-size:12px;margin-bottom:5px;}.fstory-task,.fstory-caption{padding:4px 8px;margin-bottom:5px;font-size:10px;}.fstory-btn{padding:7px 10px;font-size:12px;}}"
     ].join("");
@@ -6561,10 +6997,12 @@
     const st = window.FloraRPG ? window.FloraRPG.getState() : { dossierProgress: {} };
     const prog = (st.dossierProgress && st.dossierProgress[currentDossierId]) || 0;
     const done = prog >= d.chapters.length;
-    const idx = done ? d.chapters.length - 1 : prog;
+    // A finished story can be flipped through chapter by chapter (‹ ›).
+    if (!done) viewIdx = null;
+    const idx = done ? (viewIdx === null ? d.chapters.length - 1 : viewIdx) : prog;
     const ch = d.chapters[idx];
 
-    ov.style.backgroundImage = 'url("' + d.bg + '"), ' + d.fallback;
+    ov.style.backgroundImage = 'url("' + (currentDossierId === "dos_edelweiss" ? ALPINE_BG : d.bg) + '"), ' + d.fallback;
     ov.innerHTML =
       '<div id="flora-story-scrim"></div>' +
       '<div class="fstory-top">' +
@@ -6574,6 +7012,11 @@
       '  </div>' +
       '  <button class="fstory-close" id="fstory-close-btn">✕ Close</button>' +
       '</div>' +
+      // Dec 19: this chapter's own moving picture, in a glowing gold frame.
+      '<div class="fstory-mid"><div class="fstory-frame">' + storySceneSvg(currentDossierId, idx) +
+      (done ? '<button class="fstory-nav prev" id="fstory-prev" ' + (idx === 0 ? 'disabled' : '') + ' aria-label="Previous chapter">‹</button>' +
+        '<button class="fstory-nav next" id="fstory-next" ' + (idx === d.chapters.length - 1 ? 'disabled' : '') + ' aria-label="Next chapter">›</button>' : '') +
+      '</div></div>' +
       '<div class="fstory-bottom">' +
       '  <div class="fstory-card">' +
       '    <div class="fstory-speaker-row">' +
@@ -6592,6 +7035,9 @@
       '</div>';
 
     document.getElementById("fstory-close-btn").onclick = closeStory;
+    const pv = document.getElementById("fstory-prev"), nx = document.getElementById("fstory-next");
+    if (pv) pv.onclick = function () { viewIdx = Math.max(0, idx - 1); renderStory(); };
+    if (nx) nx.onclick = function () { viewIdx = Math.min(d.chapters.length - 1, idx + 1); renderStory(); };
     const doneBtn = document.getElementById("fstory-done-btn");
     if (doneBtn) doneBtn.onclick = closeStory;
     const advBtn = document.getElementById("fstory-adv-btn");
@@ -6615,6 +7061,7 @@
       document.body.appendChild(ov);
     }
     currentDossierId = dossierId;
+    viewIdx = null;
     ov.classList.add("open");
     renderStory();
   }
