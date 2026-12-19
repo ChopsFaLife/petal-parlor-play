@@ -6672,7 +6672,7 @@
 
   // Where each stem's flower sits in the bouquet (x, y in a 120 x 150 box),
   // in the order they're added: centre first, then fanning out.
-  const BQ_SLOTS = [[60, 46], [41, 54], [79, 54], [51, 31], [69, 31], [28, 68], [92, 68]];
+  const BQ_SLOTS = [[60, 42], [39, 50], [81, 50], [50, 25], [70, 25], [25, 64], [95, 64]];
 
   // Draws a bouquet as SVG. stems = list of flower ids.
   function bouquetSvg(stems, ribbon, wrap, cls) {
@@ -6696,8 +6696,8 @@
     stems.forEach(function (id, k) {
       const p = BQ_SLOTS[k], art = window.PPFlowerArt ? window.PPFlowerArt.url(id) : null;
       s += '<g class="bq-bob" style="animation-delay:-' + (k * 0.55).toFixed(2) + 's">';
-      s += art ? '<image href="' + art + '" x="' + (p[0] - 17) + '" y="' + (p[1] - 17) + '" width="34" height="34"/>'
-        : '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(1.4)">' + bloomSvg(FLOWER_LOOKS[id] || { shape: "default" }, 0, 0) + '</g>';
+      s += art ? '<image href="' + art + '" x="' + (p[0] - 21) + '" y="' + (p[1] - 21) + '" width="42" height="42"/>'
+        : '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(1.7)">' + bloomSvg(FLOWER_LOOKS[id] || { shape: "default" }, 0, 0) + '</g>';
       s += '</g>';
     });
     // 5. the front of the paper cone, with two fold lines
