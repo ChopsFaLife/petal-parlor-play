@@ -347,6 +347,91 @@
       animation: gentleFloat 3.6s ease-in-out infinite;
     }
   </style>
+  <!-- ===== Lighter effects for slower phones (Dec 19) =====================
+       Runs before the page is drawn, so a slow phone never has to draw the
+       heavy version first. It decides between FULL and LIGHT effects and
+       puts the class "pp-lite" on <html> for LIGHT. The CSS block right
+       below, and the board's particle code, read that.
+
+       How it decides (the "auto" setting, the default):
+         1. Phones that tell us they are small (3 GB of memory or less, or 4
+            processor cores or fewer) start in LIGHT straight away.
+         2. Everyone else starts in FULL, and the game quietly counts how many
+            frames per second it manages over 4 seconds. Under 40 fps means
+            the phone is struggling, so it switches to LIGHT and remembers
+            that for next time. It only ever turns effects DOWN by itself.
+       The ✨ button on the main menu lets the player pick FULL or LIGHT
+       themselves, which overrides all of this.
+       Saved in localStorage: pp_effects = "auto" | "full" | "lite", and
+       pp_effects_auto = "lite" once the frame count found a slow phone. -->
+  <script>
+    (function () {
+      var pref = "auto", autoLite = false;
+      try { pref = localStorage.getItem("pp_effects") || "auto"; autoLite = localStorage.getItem("pp_effects_auto") === "lite"; } catch (e) {}
+      function smallPhone() {
+        var mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
+        return (mem && mem <= 3) || (cores && cores <= 4);
+      }
+      function apply(lite) {
+        window.PP_LITE = !!lite;
+        document.documentElement.classList.toggle("pp-lite", !!lite);
+      }
+      apply(pref === "lite" || (pref === "auto" && (autoLite || smallPhone())));
+
+      // The frame counter (only in auto mode, only while in FULL).
+      function probe() {
+        if (pref !== "auto" || window.PP_LITE || document.hidden) return;
+        var frames = 0, start = 0;
+        function tick(t) {
+          if (!start) start = t;
+          frames++;
+          if (t - start < 4000) { requestAnimationFrame(tick); return; }
+          var fps = frames * 1000 / (t - start);
+          if (fps < 40 && !document.hidden) {
+            try { localStorage.setItem("pp_effects_auto", "lite"); } catch (e) {}
+            apply(true);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      window.addEventListener("load", function () { setTimeout(probe, 1500); });
+
+      // Used by the ✨ button on the menu.
+      window.PPEffects = {
+        isLite: function () { return !!window.PP_LITE; },
+        set: function (lite) {
+          pref = lite ? "lite" : "full";
+          try { localStorage.setItem("pp_effects", pref); } catch (e) {}
+          apply(lite);
+        }
+      };
+    })();
+  </script>
+  <style>
+    /* LIGHT effects: what gets switched off. The heaviest work for a phone
+       is blur (the frosted-glass panels re-blur everything behind them on
+       every frame while things move), big glows, and many things moving at
+       once. The game itself, the flower art and the colours stay the same. */
+    html.pp-lite #pp-ambient { display: none; }
+    html.pp-lite * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    html.pp-lite .glass-panel { background: linear-gradient(160deg, rgb(24, 58, 43), rgb(12, 31, 23)); }
+    html.pp-lite #screen-menu h1 { animation: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .55)); }
+    html.pp-lite #screen-menu .btn-game::after { display: none; }
+    html.pp-lite #btn-open-blitz, html.pp-lite #btn-open-journey, html.pp-lite #btn-open-namedrop,
+    html.pp-lite #menu-flower-crest > div, html.pp-lite .float-slow { animation: none !important; }
+    html.pp-lite #board-frame { animation: none; filter: none; }
+    html.pp-lite .cg-bloomglow, html.pp-lite .cg-cloudshade { display: none; }
+    html.pp-lite .cg-sway, html.pp-lite .cg-budpulse, html.pp-lite .bq-bob, html.pp-lite .pp-sparkle-strip,
+    html.pp-lite .pp-sparkle-card::before, html.pp-lite #flora-story-overlay.open { animation: none !important; }
+    /* the ✨ switch on the menu: dimmed while LIGHT is on */
+    #btn-toggle-fx { font-size: 15px; }
+    html.pp-lite #btn-toggle-fx { opacity: .55; filter: grayscale(.6); }
+    #pp-fx-toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 999; max-width: 86%;
+      background: rgba(12, 31, 23, .96); color: #fde68a; border: 1px solid rgba(253, 230, 138, .45); border-radius: 14px;
+      padding: 9px 14px; font: 700 13px/1.35 "Plus Jakarta Sans", sans-serif; text-align: center; pointer-events: none;
+      opacity: 0; transition: opacity .25s; }
+    #pp-fx-toast.show { opacity: 1; }
+  </style>
 </head>
 <body>
   <div id="app-shell">
@@ -368,6 +453,25 @@
           box.appendChild(el);
         }
       })();
+
+      // The ✨ switch: tap to swap between full and light effects. A short
+      // note at the bottom says which one is on now.
+      document.addEventListener("DOMContentLoaded", function () {
+        var btn = document.getElementById("btn-toggle-fx");
+        if (!btn || !window.PPEffects) return;
+        var note = document.createElement("div");
+        note.id = "pp-fx-toast";
+        document.body.appendChild(note);
+        var timer = null;
+        btn.addEventListener("click", function () {
+          var lite = !window.PPEffects.isLite();
+          window.PPEffects.set(lite);
+          note.textContent = lite ? "Light effects on: smoother on older phones" : "Full sparkle effects on ✨";
+          note.classList.add("show");
+          clearTimeout(timer);
+          timer = setTimeout(function () { note.classList.remove("show"); }, 2200);
+        });
+      });
     </script>
     <!-- ========================================================= -->
     <!-- SCREEN 1: MAIN MENU                                       -->
@@ -389,6 +493,8 @@
           <button id="btn-toggle-sound-menu" title="Toggle Sound Effects" class="btn-game glass-panel w-9 h-9 rounded-full flex items-center justify-center text-emerald-100">
             <!-- Sound icon injected by JS -->
           </button>
+          <!-- Dec 19: Full / Light effects switch (see "Lighter effects" in <head>) -->
+          <button id="btn-toggle-fx" title="Sparkle effects: full or light" aria-label="Sparkle effects" class="btn-game glass-panel w-9 h-9 rounded-full flex items-center justify-center">✨</button>
         </div>
       </div>
 
@@ -3545,8 +3651,9 @@
 
       // A big ring of gold and white stars for catching a sparkle flower.
       spawnSparkleBurst(gx, gy) {
-        for (let i = 0; i < 26; i++) {
-          const a = (i / 26) * Math.PI * 2, sp = 2.4 + Math.random() * 3.2;
+        const n = window.PP_LITE ? 12 : 26;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2, sp = 2.4 + Math.random() * 3.2;
           this.particles.push({
             x: gx, y: gy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8,
             size: 4 + Math.random() * 5, rot: 0, vrot: (Math.random() - 0.5) * 5,
@@ -3557,6 +3664,8 @@
       }
 
       spawnParticles(gx, gy, color, count = 8) {
+        // Light effects: half as many petals and no glowing stars.
+        if (window.PP_LITE) count = Math.ceil(count / 2);
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = 1.2 + Math.random() * 3.4;
@@ -3572,7 +3681,7 @@
             maxLife: 0.8
           });
           // Glow pass (Dec 19): every third bit is a glowing four-point star.
-          if (i % 3 === 0) {
+          if (i % 3 === 0 && !window.PP_LITE) {
             this.particles.push({
               x: gx, y: gy,
               vx: Math.cos(angle + 0.6) * speed * 0.8,
@@ -3942,8 +4051,8 @@
           if (p.star) {
             // A glowing sparkle: 'lighter' adds its light to what's under it.
             ctx.globalCompositeOperation = 'lighter';
-            ctx.shadowColor = '#ffe9a3';
-            ctx.shadowBlur = 12;
+            // (light effects skip the blur: it's the costly part)
+            if (!window.PP_LITE) { ctx.shadowColor = '#ffe9a3'; ctx.shadowBlur = 12; }
             const r = p.size, q = p.size * 0.28;
             ctx.moveTo(0, -r); ctx.lineTo(q, -q); ctx.lineTo(r, 0); ctx.lineTo(q, q);
             ctx.lineTo(0, r); ctx.lineTo(-q, q); ctx.lineTo(-r, 0); ctx.lineTo(-q, -q); ctx.closePath();
