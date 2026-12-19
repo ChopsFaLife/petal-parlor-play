@@ -6,3 +6,7 @@ www/
 *.jks
 *.keystore
 keystore.properties
+# Android Studio's own settings for your PC (made when you open android/;
+# not part of the game, so they stay out of the repo)
+android/.idea/
+.idea/
