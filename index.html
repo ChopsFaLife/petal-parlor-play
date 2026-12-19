@@ -6661,8 +6661,12 @@
           if (opt.id === q.target.id) cls += " correct";
           else if (q.pickedId === opt.id) cls += " wrong";
         }
+        // Play-store polish (Dec 18): the scientific name used to sit next to
+        // every choice, so "Which flower is Matricaria chamomilla?" showed the
+        // answer in plain sight. Now the Latin names only appear AFTER you
+        // pick, as the lesson, so the quiz really tests your memory.
         html += '<button class="' + cls + '" data-quiz-pick="' + opt.id + '" ' + (q.answered ? "disabled" : "") + '>' +
-          opt.name + ' <span style="color:#8a7358;font-style:italic;font-weight:400;">(' + opt.latin + ')</span></button>';
+          opt.name + (q.answered ? ' <span style="color:#8a7358;font-style:italic;font-weight:400;">(' + opt.latin + ')</span>' : '') + '</button>';
       });
 
       if (quizFeedback) {
