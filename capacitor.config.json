@@ -1,0 +1,8 @@
+{
+  "appId": "com.chopzterlabs.petalparlor",
+  "appName": "Petal Parlor",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f231c"
+  }
+}

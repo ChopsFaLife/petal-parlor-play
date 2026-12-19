@@ -23,9 +23,24 @@
 </style>
 
   <!-- Botanical Display & Clean UI Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Play-store polish (Dec 18): the two fonts (Fraunces for headings,
+       Plus Jakarta Sans for text) used to load from Google Fonts over the
+       internet. They now ship inside the game in the fonts/ folder, so:
+       the game looks right offline, the Android app needs no network at all,
+       and no player data (IP address) goes to Google. Both fonts are free
+       under the SIL Open Font License (see fonts/OFL-*.txt).
+       Each @font-face below = "when CSS asks for this family at this weight,
+       use this file". -->
+  <style>
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/fraunces-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 800; font-display: swap; src: url('fonts/fraunces-latin-800-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 500; font-display: swap; src: url('fonts/fraunces-latin-500-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
+  </style>
 
   <style>
     :root {
@@ -103,6 +118,16 @@
       overflow: hidden;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* While a board is in play (see showScreen in the main script), hide
+       the garden dock and give its 68px strip back to the board. body.class
+       beats the dock's plain "body" rule, so this !important wins. */
+    body.pp-in-game {
+      padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    }
+    body.pp-in-game #flora-rpg-dock {
+      display: none !important;
     }
 
     @media (min-width: 520px) {
@@ -3580,6 +3605,11 @@
       $('screen-menu').classList.toggle('flex', name === 'menu');
       $('screen-game').classList.toggle('hidden', name !== 'game');
       $('screen-game').classList.toggle('flex', name === 'game');
+      // Play-store polish (Dec 18): mark the page while a board is being
+      // played. CSS below uses this class to hide the garden dock during a
+      // match, because opening the garden mid-Blitz let the 60s timer keep
+      // running behind it, and the board gets the dock's strip of screen.
+      document.body.classList.toggle('pp-in-game', name === 'game');
       if (name === 'menu') {
         engine.stopGame();
         refreshMenuStats();

@@ -48,10 +48,9 @@ self.addEventListener("fetch", function (event) {
 
   event.respondWith(
     fetch(req).then(function (res) {
-      // Save a copy of good answers from our own site and Google Fonts.
+      // Save a copy of good answers from our own site (game, icons, fonts/).
       var url = new URL(req.url);
-      var cacheable = res && res.ok &&
-        (url.origin === self.location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname));
+      var cacheable = res && res.ok && url.origin === self.location.origin;
       if (cacheable) {
         var copy = res.clone();
         caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });

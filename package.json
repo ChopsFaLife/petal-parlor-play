@@ -1,0 +1,18 @@
+{
+  "name": "petal-parlor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Petal Parlor: cozy flower match-3. Web game (GitHub Pages) + Android app (Capacitor).",
+  "scripts": {
+    "copy-web": "node scripts/copy-web.js",
+    "sync": "node scripts/copy-web.js && npx cap sync android",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1"
+  }
+}

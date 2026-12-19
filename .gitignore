@@ -1,0 +1,8 @@
+# Installed tools (npm install puts them here; never commit)
+node_modules/
+# Copy of the game made by scripts/copy-web.js for the Android app
+www/
+# SIGNING KEYS: never commit these. The repo is PUBLIC.
+*.jks
+*.keystore
+keystore.properties
