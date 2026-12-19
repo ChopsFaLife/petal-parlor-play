@@ -41,7 +41,7 @@ Made with love for flower lovers of every age.
 ## Graphics (all in this `store/` folder)
 - **App icon 512×512:** `../icon-512.png`
 - **Feature graphic 1024×500:** `feature-graphic-1024x500.png`
-- **Phone screenshots (need 2 to 8):** `phone-1-menu.png`, `phone-2-blitz.png`, `phone-3-garden.png`, `phone-4-herbarium.png`
+- **Phone screenshots (need 2 to 8):** `phone-1-menu.png`, `phone-2-blitz.png`, `phone-3-garden.png`, `phone-4-quiz.png`
 
 ## App content answers
 - **Privacy policy URL:** https://chopsfalife.github.io/petal-parlor-play/privacy.html
