@@ -5061,7 +5061,18 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return DEMO ? demoState() : defaultState();
-      return Object.assign(defaultState(), JSON.parse(raw));
+      const parsed = JSON.parse(raw);
+      const st = Object.assign(defaultState(), parsed);
+      // Bouquet maker (Dec 19): a save from before the flower basket existed.
+      // Gardeners who have harvested before get one stem of each flower they
+      // have planted, so the Bouquets place isn't empty on their first visit.
+      if (!parsed.basket) {
+        st.basket = DEMO ? demoState().basket : {};
+        if (!DEMO && st.totalBlooms > 0) (st.plots || []).forEach(function (p) {
+          if (p && p.flowerId) st.basket[p.flowerId] = (st.basket[p.flowerId] || 0) + 1;
+        });
+      }
+      return st;
     } catch (e) {
       return defaultState();
     }
