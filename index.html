@@ -6325,6 +6325,26 @@
     if (name) name.textContent = (PLACE_ICONS[id] || "🪧") + " " + on.textContent;
   }
 
+  // Shop pictures for the two decorations that are painted INTO the ground
+  // (the pebble path and the fairy lights along the hedge). They can't be
+  // picked up and moved, so they have no sprite in DECOR_ART; these small
+  // drawings just show what you're buying. Viewbox is 48 x 40.
+  const SHOP_ONLY_ART = {
+    // Four flat stepping stones winding up a strip of grass.
+    pebbles: '<path d="M14 40 Q22 20 30 0 L40 0 Q32 20 26 40Z" fill="#8fbf6a"/>' +
+      '<g fill="#e3ddd2" stroke="#9e9485" stroke-width="1.2">' +
+      '<ellipse cx="20" cy="34" rx="7" ry="4.6"/><ellipse cx="25" cy="23" rx="6.4" ry="4.2"/>' +
+      '<ellipse cx="30" cy="13" rx="5.6" ry="3.8"/><ellipse cx="34" cy="5" rx="4.6" ry="3"/></g>' +
+      '<g fill="#fff" opacity=".7"><ellipse cx="18" cy="32.6" rx="3" ry="1.2"/><ellipse cx="23.5" cy="21.8" rx="2.6" ry="1"/></g>',
+    // A drooping string of glowing bulbs; the cg-fairy class makes them twinkle.
+    fairy_lights: '<path d="M2 10 Q14 22 24 12 T46 12" stroke="#5a4a3a" stroke-width="1.2" fill="none"/>' +
+      '<g class="cg-fairy">' +
+      '<circle cx="7" cy="15" r="3.2" fill="#fff2a8"/><circle cx="15" cy="18.5" r="3.2" fill="#ffd27a"/>' +
+      '<circle cx="24" cy="12.5" r="3.2" fill="#fff2a8"/><circle cx="33" cy="9" r="3.2" fill="#ffd27a"/>' +
+      '<circle cx="41" cy="12" r="3.2" fill="#fff2a8"/></g>' +
+      '<g fill="#fff8d6" opacity=".35"><circle cx="7" cy="15" r="6"/><circle cx="15" cy="18.5" r="6"/><circle cx="24" cy="12.5" r="6"/><circle cx="33" cy="9" r="6"/><circle cx="41" cy="12" r="6"/></g>'
+  };
+
   function shopTabHtml() {
     const lv = levelFor(state.gardenXp).level;
     let html = '<div style="font-size:12px;color:#8a7358;margin-bottom:8px;">Cozy touches for your garden. Each one is yours forever.</div>';
@@ -6332,7 +6352,9 @@
       const owned = !!state.decor[d.id];
       const locked = lv < d.level;
       // Decor 2.0: a picture of the actual decoration, so you know what you're getting.
-      const thumb = DECOR_ART[d.id] ? decorSpriteSvg(d.id, "cg-shop-art") : '<span class="cg-shop-emoji">' + d.icon + '</span>';
+      const thumb = DECOR_ART[d.id] ? decorSpriteSvg(d.id, "cg-shop-art")
+        : SHOP_ONLY_ART[d.id] ? '<svg class="cg-shop-art" viewBox="0 0 48 40" aria-hidden="true">' + SHOP_ONLY_ART[d.id] + '</svg>'
+        : '<span class="cg-shop-emoji">' + d.icon + '</span>';
       html += '<div class="frpg-row cg-shop-row' + (locked ? ' locked' : '') + '">' +
         '<div class="cg-shop-thumb">' + thumb + '</div>' +
         '<div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:13px;">' + d.name + (owned ? " ✓" : "") + '</div>' +
