@@ -5395,6 +5395,7 @@
       ".cg-track span{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;font-size:10px;font-weight:700;color:#b3a083;}",
       ".cg-track b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#f6efe0;border:2px solid #efe3c9;font-size:14px;}",
       ".cg-track .done{color:#5a8f3e;}",
+      ".cg-track-art{width:24px;height:24px;overflow:visible;}",
       ".cg-track .done b{background:#e4f2d8;border-color:#a7d08c;}",
       ".cg-track .now{color:#4a3a28;}",
       ".cg-track .now b{background:#fff3c4;border-color:#f2c35b;box-shadow:0 0 0 3px rgba(242,195,91,.3);}",
@@ -6250,10 +6251,13 @@
   }
 
   // Seed -> Sprout -> Bud -> Bloom dots, with the current stage lit up.
-  function stageTrackHtml(st) {
+  // Dec 19: the four growth steps now show tiny drawings of THIS flower at
+  // each stage (the same plantSvg as the big picture), instead of emoji.
+  function stageTrackHtml(st, flowerId) {
     let s = '<div class="cg-track">';
     STAGES.forEach(function (stg, i) {
-      s += '<span class="' + (i < st ? "done" : i === st ? "now" : "") + '"><b>' + stg.icon + '</b>' + stg.name + '</span>';
+      const pic = flowerId ? plantSvg(flowerId, i, "cg-track-art") : stg.icon;
+      s += '<span class="' + (i < st ? "done" : i === st ? "now" : "") + '"><b>' + pic + '</b>' + stg.name + '</span>';
     });
     return s + '</div>';
   }
@@ -6348,7 +6352,7 @@
           '<div class="cg-detail-latin">' + (f ? f.latin : "") + '</div>' +
           '<div class="frpg-flavor">' + (COZY_NOTES[p.flowerId] || "") + '</div>' +
           '</div></div>' +
-          stageTrackHtml(st) +
+          stageTrackHtml(st, p.flowerId) +
           '<div class="cg-science"><b>🔬 ' + STAGES[st].name + ':</b> ' + STAGE_SCIENCE[st] + '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
           (st === 3 ? '<button class="frpg-btn gold cg-big" id="cg-harvest">💐 Harvest bloom</button>' : '<button class="frpg-btn primary cg-big" id="cg-water">💧 Water (5)</button>') +
