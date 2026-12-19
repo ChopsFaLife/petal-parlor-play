@@ -87,6 +87,78 @@
       align-items: center;
     }
 
+
+    /* ===== Glow & motion pass (Dec 19) =====================================
+       Chris asked for "dynamic, animated, glittering and glowing all
+       throughout". Everything here is decoration only: nothing changes how
+       the game plays, and phones set to "reduce motion" get it all switched
+       off (see the media query at the end). */
+
+    /* 1. Floating light: glowing motes and a few petals drift up behind the
+          menus. isolation:isolate lets the layer (z-index:-1) sit above the
+          shell's background but behind every button and panel. */
+    #app-shell { isolation: isolate; }
+    #pp-ambient { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    #pp-ambient i {
+      position: absolute; bottom: -12px; width: 7px; height: 7px; border-radius: 50%;
+      background: radial-gradient(circle, #fffbe6 0, #ffd76a 38%, rgba(255, 215, 106, 0) 70%);
+      opacity: 0; animation: ppMote linear infinite;
+    }
+    #pp-ambient i.petal {
+      width: 10px; height: 7px; border-radius: 70% 30% 70% 30%;
+      background: linear-gradient(135deg, #ffd1df, #f48fb1); box-shadow: 0 0 6px rgba(249, 168, 196, .7);
+    }
+    @keyframes ppMote {
+      0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+      12% { opacity: .95; }
+      85% { opacity: .6; }
+      100% { transform: translate(var(--dx, 30px), -105vh) rotate(320deg); opacity: 0; }
+    }
+
+    /* 2. The title shimmers: a band of light sweeps across the gold letters. */
+    #screen-menu h1 {
+      background-image: linear-gradient(100deg, #fde68a 0%, #fbbf24 35%, #fffbea 48%, #fbbf24 60%, #fde68a 100%);
+      background-size: 260% 100%;
+      animation: ppTitle 6s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px rgba(255, 214, 120, .45)) drop-shadow(0 3px 8px rgba(0, 0, 0, .55));
+    }
+    @keyframes ppTitle { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+
+    /* 3. Menu buttons: a glint slides across each one in turn, and the main
+          ones breathe a soft glow in their own colour. */
+    #screen-menu .btn-game { overflow: hidden; }
+    #screen-menu .btn-game::after {
+      content: ''; position: absolute; top: -30%; bottom: -30%; left: -45%; width: 28%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent);
+      transform: skewX(-18deg); animation: ppShine 6s ease-in-out infinite; pointer-events: none;
+    }
+    #btn-open-journey::after { animation-delay: 1.2s !important; }
+    #btn-open-namedrop::after { animation-delay: 2.4s !important; }
+    #btn-open-zen::after { animation-delay: 3.6s !important; }
+    #btn-open-herbarium::after { animation-delay: 4.8s !important; }
+    @keyframes ppShine { 0%, 72% { left: -45%; } 100% { left: 135%; } }
+    #btn-open-blitz { animation: ppGlowGold 3.2s ease-in-out infinite; }
+    #btn-open-journey { animation: ppGlowGreen 3.6s ease-in-out infinite; }
+    #btn-open-namedrop { animation: ppGlowRose 3.4s ease-in-out infinite; }
+    @keyframes ppGlowGold { 0%, 100% { box-shadow: 0 4px 0 #8f5b08, 0 8px 20px rgba(241, 182, 46, .32); } 50% { box-shadow: 0 4px 0 #8f5b08, 0 8px 34px rgba(255, 205, 70, .7); } }
+    @keyframes ppGlowGreen { 0%, 100% { box-shadow: 0 4px 0 #0d3a24, 0 8px 18px rgba(23, 92, 58, .35); } 50% { box-shadow: 0 4px 0 #0d3a24, 0 8px 32px rgba(70, 210, 130, .55); } }
+    @keyframes ppGlowRose { 0%, 100% { box-shadow: 0 4px 0 #5e152a, 0 8px 18px rgba(196, 63, 98, .32); } 50% { box-shadow: 0 4px 0 #5e152a, 0 8px 32px rgba(255, 110, 150, .6); } }
+
+    /* 4. The three crest flowers glow like jewels, one after another. */
+    #menu-flower-crest > div { animation: ppHalo 3.6s ease-in-out infinite; }
+    #menu-flower-crest > div:nth-child(2) { animation-delay: -1.2s; }
+    #menu-flower-crest > div:nth-child(3) { animation-delay: -2.4s; }
+    @keyframes ppHalo { 0%, 100% { box-shadow: 0 0 0 rgba(252, 211, 77, 0), 0 10px 15px -3px rgba(0, 0, 0, .3); } 50% { box-shadow: 0 0 18px rgba(252, 211, 77, .55), 0 10px 15px -3px rgba(0, 0, 0, .3); } }
+
+    /* 5. The match board's frame breathes a faint green glow while you play. */
+    #board-frame { animation: ppBoard 5s ease-in-out infinite; }
+    @keyframes ppBoard { 0%, 100% { filter: drop-shadow(0 0 0 rgba(140, 230, 170, 0)); } 50% { filter: drop-shadow(0 0 10px rgba(140, 230, 170, .35)); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #pp-ambient, #screen-menu .btn-game::after { display: none; }
+      #screen-menu h1, #btn-open-blitz, #btn-open-journey, #btn-open-namedrop, #menu-flower-crest > div, #board-frame { animation: none !important; }
+    }
+
     /* Play-store polish (Dec 18): give <body> the real screen height.
        100dvh = "dynamic viewport height", the visible screen even while a
        phone's address bar slides in and out. Plain 100% is the fallback for
@@ -260,6 +332,25 @@
 </head>
 <body>
   <div id="app-shell">
+    <!-- Glow & motion pass (Dec 19): the floating-light layer (styles above). -->
+    <div id="pp-ambient" aria-hidden="true"></div>
+    <script>
+      // Fill the floating-light layer: 16 glowing motes and 6 petals, each
+      // with its own start spot, speed, delay and sideways drift, so the
+      // movement never looks like a repeating pattern.
+      (function () {
+        var box = document.getElementById("pp-ambient");
+        for (var i = 0; i < 22; i++) {
+          var el = document.createElement("i");
+          if (i % 4 === 3) el.className = "petal";
+          el.style.left = ((i * 37) % 100) + "%";
+          el.style.animationDuration = (11 + (i * 7) % 9) + "s";
+          el.style.animationDelay = (-((i * 3.1) % 18)).toFixed(1) + "s";
+          el.style.setProperty("--dx", (((i * 53) % 90) - 45) + "px");
+          box.appendChild(el);
+        }
+      })();
+    </script>
     <!-- ========================================================= -->
     <!-- SCREEN 1: MAIN MENU                                       -->
     <!-- ========================================================= -->
@@ -3303,6 +3394,18 @@
             life: 0.45 + Math.random() * 0.35,
             maxLife: 0.8
           });
+          // Glow pass (Dec 19): every third bit is a glowing four-point star.
+          if (i % 3 === 0) {
+            this.particles.push({
+              x: gx, y: gy,
+              vx: Math.cos(angle + 0.6) * speed * 0.8,
+              vy: Math.sin(angle + 0.6) * speed * 0.8 - 1.4,
+              size: 4 + Math.random() * 4,
+              rot: 0, vrot: (Math.random() - 0.5) * 4,
+              color: '#fffbe6', star: true,
+              life: 0.6 + Math.random() * 0.4, maxLife: 1.0
+            });
+          }
         }
       }
 
@@ -3653,7 +3756,17 @@
           ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
+          if (p.star) {
+            // A glowing sparkle: 'lighter' adds its light to what's under it.
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.shadowColor = '#ffe9a3';
+            ctx.shadowBlur = 12;
+            const r = p.size, q = p.size * 0.28;
+            ctx.moveTo(0, -r); ctx.lineTo(q, -q); ctx.lineTo(r, 0); ctx.lineTo(q, q);
+            ctx.lineTo(0, r); ctx.lineTo(-q, q); ctx.lineTo(-r, 0); ctx.lineTo(-q, -q); ctx.closePath();
+          } else {
+            ctx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
+          }
           ctx.fill();
           ctx.restore();
         }
