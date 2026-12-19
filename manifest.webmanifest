@@ -2,7 +2,8 @@
   "id": "/petal-parlor-play/",
   "name": "Petal Parlor",
   "short_name": "Petal Parlor",
-  "description": "Cozy botanical match-3 & Living Herbarium",
+  "description": "A cozy flower match-3. Learn real flowers' common and scientific names and grow your own garden.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
@@ -10,18 +11,11 @@
   "orientation": "portrait",
   "background_color": "#0f231c",
   "theme_color": "#0f231c",
+  "categories": ["games", "education"],
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

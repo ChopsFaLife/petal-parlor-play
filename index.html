@@ -7,6 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Petal Parlor — Botanical Match-3</title>
+  <!-- Play-store polish (Dec 18): the manifest file existed but nothing
+       pointed to it, so phones never offered "Install app". These lines link
+       it, give the page a description (used by search and link previews) and
+       give browsers/home screens the flower icon. -->
+  <meta name="description" content="Petal Parlor: a cozy flower match-3 where you learn the common and scientific names of real flowers and grow your own garden." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
 
   <!-- Tailwind CSS -->
   <style>/* inlined: tailwind.min.css */
@@ -64,13 +72,30 @@
       align-items: center;
     }
 
+    /* Play-store polish (Dec 18): give <body> the real screen height.
+       100dvh = "dynamic viewport height", the visible screen even while a
+       phone's address bar slides in and out. Plain 100% is the fallback for
+       older browsers that don't know dvh. */
+    body {
+      height: 100%;
+      height: 100dvh;
+    }
+
     /* Mobile-first portrait shell */
     #app-shell {
       position: relative;
       width: 100%;
       max-width: 480px;
-      height: 100dvh;
-      max-height: 100dvh;
+      /* Play-store polish (Dec 18): this used to be 100dvh. The garden dock
+         (flora-rpg section below) adds about 68px of padding to the bottom of
+         <body> so it has its own strip. A 100dvh shell ignored that strip, so
+         the shell stuck out ~34px at the top AND the bottom: the top bar
+         (Menu button, Discovered counter) was cut off and the dock covered
+         the bottom of menus and the in-game hint bar.
+         100% means "the space left inside <body> after its padding", so the
+         shell now fits exactly between the top of the screen and the dock. */
+      height: 100%;
+      max-height: 100%;
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, #0f291e 0%, #0b1e16 55%, #081610 100%);
@@ -82,7 +107,9 @@
 
     @media (min-width: 520px) {
       #app-shell {
-        height: min(94dvh, 880px);
+        /* Desktop/tablet: a floating phone-shaped card. Percent (not dvh)
+           for the same reason as above: stay clear of the garden dock. */
+        height: min(94%, 880px);
         border-radius: 28px;
       }
     }
@@ -6107,7 +6134,7 @@
       // and pale yellow text) to the cream / brown / green the garden uses.
       let html = '<div class="frpg-card" style="margin-bottom:10px;border-color:#e9b949;background:#fff6e0;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#a8741a;">🌸 Seasonal Bloom Pass (Tier ' + level + '/30)</strong><span style="font-size:11px;color:#4c8a3c;font-weight:700;">🌸 ' + pState.petals + ' Petals</span></div>' +
-        '<div style="font-size:11px;color:#6b5640;">Earn Petals from every match and Daily Contract. ' + (prem ? '<strong style="color:#a8741a;">Premium Track Active!</strong>' : 'Unlock Premium in the Store or with the Perennial Pass.') + '</div>' +
+        '<div style="font-size:11px;color:#6b5640;">Earn Petals from every match and Daily Contract. ' + (prem ? '<strong style="color:#a8741a;">Premium Track Active!</strong>' : 'Unlock the Premium Track for free in the Store.') + '</div>' +
         '</div>';
 
       html += '<div style="font-weight:800;font-size:12px;color:#4c8a3c;margin-bottom:6px;">📋 Daily Contracts (Resets Midnight)</div>';
@@ -6178,25 +6205,39 @@
       // either was picked. It's now "Store" (real-money items + themes).
       const vip = window.FloraStore && window.FloraStore.isFoundersPassActive && window.FloraStore.isFoundersPassActive();
       const rpgSt = window.FloraRPG ? window.FloraRPG.getState() : { goldenSeeds: 0 };
-      let html = '<div style="font-size:12px;color:#8a7358;margin-bottom:10px;">Ethical Conservatory Store — zero pay-to-win in Classic Blitz, zero forced ads.</div>';
+      // Play-store polish (Dec 18): this tab used to show real prices
+      // ($4.99 / $0.99 / $3.99), but no button ever charged anything: the
+      // Welcome Kit and Bloom Pass were handed out for free ("Preview Mode")
+      // and the Perennial Pass only worked with a secret code. Showing prices
+      // that don't charge would mislead players, and Google Play requires real
+      // digital purchases to go through Play Billing. So for the first Play
+      // release everything here is honestly labelled FREE, nothing is sold,
+      // and "Restore Purchases" is hidden (there is nothing to restore).
+      // The FloraStore/RevenueCat code above is left in place, unused, in case
+      // Chris decides to sell something later (that needs a Play payments
+      // profile + products in Play Console + the Capacitor Purchases plugin).
+      let html = '<div style="font-size:12px;color:#8a7358;margin-bottom:10px;">Conservatory Store: everything here is free. No ads, nothing to buy, no pay-to-win.</div>';
 
-      html += '<div class="frpg-card" style="margin-bottom:8px;border-color:#eab308;">' +
-        '<div style="display:flex;justify-content:space-between;"><strong>🌿 Perennial Pass</strong><span style="color:#a8741a;font-weight:800;">$4.99 (Once)</span></div>' +
-        '<div style="font-size:11px;color:#6b5640;">Permanently unlocks all Premium Season Passes, removes future ads, and grants the Perennial leaf emblem.</div>' +
-        '<button class="frpg-btn gold" id="shop-buy-founders" ' + (vip ? "disabled" : "") + '>' + (vip ? "Active Perennial 🌿" : "Unlock Perennial Pass") + '</button>' +
+      html += '<div class="frpg-card" style="margin-bottom:8px;">' +
+        '<div style="display:flex;justify-content:space-between;"><strong>🌱 Gardener\'s Welcome Kit</strong><span style="color:#4c8a3c;font-weight:800;">Free gift</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">One-time starter bundle: +250 Golden Seeds, +500 Dewdrops, & Terracotta Theme.</div>' +
+        '<button class="frpg-btn primary" id="shop-buy-welcome" ' + (pState.welcomeKitBought ? "disabled" : "") + '>' + (pState.welcomeKitBought ? "Claimed ✅" : "Claim Welcome Kit") + '</button>' +
         '</div>';
 
       html += '<div class="frpg-card" style="margin-bottom:8px;">' +
-        '<div style="display:flex;justify-content:space-between;"><strong>🌱 Gardener\'s Welcome Kit</strong><span style="color:#4c8a3c;font-weight:800;">$0.99</span></div>' +
-        '<div style="font-size:11px;color:#6b5640;">One-time starter bundle: +250 Golden Seeds, +500 Dewdrops, & Terracotta Theme.</div>' +
-        '<button class="frpg-btn primary" id="shop-buy-welcome" ' + (pState.welcomeKitBought ? "disabled" : "") + '>' + (pState.welcomeKitBought ? "Owned ✅" : "Get Welcome Kit") + '</button>' +
-        '</div>';
-
-      html += '<div class="frpg-card" style="margin-bottom:12px;">' +
-        '<div style="display:flex;justify-content:space-between;"><strong>🌸 Seasonal Bloom Pass (Premium)</strong><span style="color:#4c8a3c;font-weight:800;">$3.99</span></div>' +
-        '<div style="font-size:11px;color:#6b5640;">Unlocks all 30 Premium Track levels immediately (included with Perennial Pass).</div>' +
+        '<div style="display:flex;justify-content:space-between;"><strong>🌸 Seasonal Bloom Pass (Premium)</strong><span style="color:#4c8a3c;font-weight:800;">Free</span></div>' +
+        '<div style="font-size:11px;color:#6b5640;">Unlocks all 30 Premium Track rewards in the Pass.</div>' +
         '<button class="frpg-btn primary" id="shop-buy-pass" ' + (isVipOrPremium() ? "disabled" : "") + '>' + (isVipOrPremium() ? "Unlocked ✅" : "Unlock Premium Track") + '</button>' +
         '</div>';
+
+      // The Perennial Pass is now only a secret-key reward (the "Code" pill
+      // at the top of the garden). Show it as owned if the key was used.
+      if (vip) {
+        html += '<div class="frpg-card" style="margin-bottom:12px;border-color:#eab308;">' +
+          '<div style="display:flex;justify-content:space-between;"><strong>🌿 Perennial Pass</strong><span style="color:#a8741a;font-weight:800;">Active 🌿</span></div>' +
+          '<div style="font-size:11px;color:#6b5640;">Unlocked with a Perennial Key. Includes every Premium Season Pass and the Perennial leaf emblem.</div>' +
+          '</div>';
+      }
 
       html += '<div style="font-weight:800;font-size:12px;color:#4c8a3c;margin-bottom:6px;">🎨 Conservatory Themes (Earnable with Free Golden Seeds)</div>';
       THEMES.forEach(function (t) {
@@ -6208,35 +6249,21 @@
           '</div><button class="frpg-btn ' + (active ? "" : "primary") + '" data-theme-id="' + t.id + '" ' + (active ? "disabled" : "") + '>' + (active ? "Equipped" : owned ? "Equip" : "Unlock (🌱" + t.cost + ")") + '</button></div>';
       });
 
-      html += '<button class="frpg-btn" id="shop-restore" style="width:100%;margin-top:8px;">↻ Restore Purchases</button>';
       body.innerHTML = html;
 
-      document.getElementById("shop-buy-founders").onclick = function () {
-        if (window.FloraStore && window.FloraStore.getOfferings) {
-          toast("★ Store preview: Use the Code pill with your secret Perennial Key, or buy via Google Play once live!");
-        }
-      };
       document.getElementById("shop-buy-welcome").onclick = function () {
         pState.welcomeKitBought = true;
         if (pState.ownedThemes.indexOf("terracotta") === -1) pState.ownedThemes.push("terracotta");
         savePassState();
         addRpgCurrency(500, 250, 25);
-        toast("🌱 Welcome Kit Preview Applied! (+250 Seeds, +500 Dewdrops)");
+        toast("🌱 Welcome Kit claimed! (+250 Seeds, +500 Dewdrops)");
         renderCustomTab();
       };
       document.getElementById("shop-buy-pass").onclick = function () {
         pState.premiumPassUnlocked = true;
         savePassState();
-        toast("🌸 Premium Bloom Pass Unlocked (Preview Mode)!");
+        toast("🌸 Premium Bloom Track unlocked!");
         renderCustomTab();
-      };
-      document.getElementById("shop-restore").onclick = function () {
-        if (window.FloraStore && window.FloraStore.restorePurchases) {
-          window.FloraStore.restorePurchases().then(function () {
-            toast("↻ Purchases checked and restored.");
-            renderCustomTab();
-          });
-        }
       };
       body.querySelectorAll("[data-theme-id]").forEach(function (btn) {
         btn.onclick = function () {
@@ -7249,7 +7276,11 @@
 })();
 </script>
   <script>
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    // Register the offline helper (sw.js) on the website only.
+    // Play-store polish (Dec 18): skip it inside the Android app. There,
+    // window.Capacitor exists and the game files are already packed inside
+    // the app, so a service worker would only add a second, stale-prone cache.
+    if ("serviceWorker" in navigator && !window.Capacitor && (location.protocol === "https:" || location.hostname === "localhost")) {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("./sw.js").catch(function () {});
       });
