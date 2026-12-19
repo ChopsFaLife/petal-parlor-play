@@ -1008,33 +1008,55 @@
           }
 
           case 'ghost_orchid': {
-            // No leaves at all: grey-green roots cling to the bark and do the
-            // photosynthesis. The white flower floats with two long curling tails.
-            ctx.save();
+            // Dec 19 redraw: the ghost orchid looks like a little white dancer
+            // or a leaping frog floating in the dark swamp: no leaves at all
+            // (its grey-green roots hug the tree bark and do the photosynthesis),
+            // thin petals swept out like arms, and a frilly lip whose two long
+            // tails curl at the ends. It glows faintly, like moonlight.
+            ctx.save(); ctx.shadowBlur = 0;
+            // soft moonlight glow behind the flower
+            const glow = ctx.createRadialGradient(0, 4, 4, 0, 4, 70);
+            glow.addColorStop(0, 'rgba(220,255,240,.38)'); glow.addColorStop(1, 'rgba(220,255,240,0)');
+            ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 4, 70, 0, Math.PI * 2); ctx.fill();
+            // wavy roots behind
             ctx.lineCap = 'round';
-            [[-60, -40, -20, -8], [60, -46, 18, -10], [-64, 20, -16, 4], [58, 28, 16, 6]].forEach(function (r) {
-              ctx.beginPath(); ctx.moveTo(0, -30); ctx.quadraticCurveTo(r[2], r[3] - 30, r[0], r[1]);
-              ctx.strokeStyle = '#2e4a3a'; ctx.lineWidth = 6; ctx.stroke();
-              ctx.strokeStyle = '#8fb4a0'; ctx.lineWidth = 3.4; ctx.stroke();
+            [[-72, -52, -30, -60], [72, -50, 30, -62], [-74, 44, -40, 10], [74, 40, 42, 8]].forEach(function (r) {
+              ctx.beginPath(); ctx.moveTo(0, -28); ctx.bezierCurveTo(r[2], r[3], r[2] * 1.2, r[1] + 20, r[0], r[1]);
+              ctx.strokeStyle = '#263f32'; ctx.lineWidth = 5.4; ctx.stroke();
+              ctx.strokeStyle = '#7fa892'; ctx.lineWidth = 2.6; ctx.stroke();
             });
             ctx.restore();
             ctx.shadowBlur = 0;
-            ctx.save(); ctx.translate(0, -18);
-            // small upper petals and sepals
-            [-2.4, -0.75, -1.57].forEach((a) => { ctx.save(); ctx.rotate(a); this.drawPetal(ctx, 26, 6, '#e3f3ec', '#ffffff', '#33463d', null); ctx.restore(); });
-            // the big lip with its two long tails
-            ctx.beginPath(); ctx.moveTo(0, 0);
-            ctx.bezierCurveTo(-26, 6, -24, 26, -6, 30);
-            ctx.bezierCurveTo(-14, 50, -36, 62, -30, 84);
-            ctx.bezierCurveTo(-22, 66, -6, 52, 0, 36);
-            ctx.bezierCurveTo(6, 52, 22, 66, 30, 84);
-            ctx.bezierCurveTo(36, 62, 14, 50, 6, 30);
-            ctx.bezierCurveTo(24, 26, 26, 6, 0, 0);
-            const lip = ctx.createLinearGradient(0, 0, 0, 84); lip.addColorStop(0, '#ffffff'); lip.addColorStop(1, '#d6efe5');
-            ctx.fillStyle = lip; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#33463d'; ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, 4, 5, 0, Math.PI * 2); ctx.fillStyle = '#c9e6dc'; ctx.fill(); ctx.lineWidth = 1.6; ctx.stroke();
+            const W1 = '#ffffff', W2 = '#d8f1e6', OL = '#2f453b';
+            ctx.save(); ctx.translate(0, -26);
+            // the top sepal and two side petals: long, thin, swept like arms
+            [[-1.57, 32], [-2.7, 44], [-0.44, 44], [-3.2, 34], [0.06, 34]].forEach((p) => {
+              ctx.save(); ctx.rotate(p[0]); this.drawPetal(ctx, p[1], 5, W2, W1, OL, null); ctx.restore();
+            });
+            // the lip: a frilly heart-shaped apron and two long curling tails
+            ctx.beginPath(); ctx.moveTo(0, 2);
+            ctx.bezierCurveTo(-30, 2, -30, 30, -8, 34);
+            ctx.bezierCurveTo(-14, 54, -44, 60, -50, 88);       // left tail down
+            ctx.bezierCurveTo(-52, 100, -36, 102, -40, 92);     // curl at its tip
+            ctx.bezierCurveTo(-38, 74, -10, 64, 0, 40);
+            ctx.bezierCurveTo(10, 64, 38, 74, 40, 92);
+            ctx.bezierCurveTo(36, 102, 52, 100, 50, 88);        // curl at the other tip
+            ctx.bezierCurveTo(44, 60, 14, 54, 8, 34);
+            ctx.bezierCurveTo(30, 30, 30, 2, 0, 2);
+            const lip = ctx.createLinearGradient(0, 0, 0, 96); lip.addColorStop(0, W1); lip.addColorStop(1, '#cdeee0');
+            ctx.fillStyle = lip; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = OL; ctx.stroke();
+            // frilly edge marks on the apron
+            ctx.beginPath();
+            for (let a = 0.6; a < 2.6; a += 0.33) { ctx.moveTo(Math.cos(a) * 18, 18 + Math.sin(a) * 14); ctx.lineTo(Math.cos(a) * 24, 18 + Math.sin(a) * 18); }
+            ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(60,100,85,.45)'; ctx.stroke();
+            // the column (the flower's centre) with a hint of green
+            ctx.beginPath(); ctx.arc(0, 6, 5.5, 0, Math.PI * 2); ctx.fillStyle = '#bfe3cf'; ctx.fill(); ctx.lineWidth = 1.8; ctx.strokeStyle = OL; ctx.stroke();
             ctx.restore();
-            this.drawDewdrop(ctx, -14, -2, 3.2);
+            // a few floating sparkles of moonlight
+            [[-40, -40, 2.2], [44, -30, 1.8], [-48, 18, 1.6], [50, 30, 2]].forEach(function (s) {
+              ctx.beginPath(); ctx.arc(s[0], s[1], s[2], 0, Math.PI * 2); ctx.fillStyle = 'rgba(235,255,245,.9)'; ctx.fill();
+            });
+            this.drawDewdrop(ctx, -12, -6, 3.2);
             break;
           }
 
@@ -1207,45 +1229,74 @@
           }
 
           case 'red_rose': {
-            this.drawLeaves(ctx, [0.55, 2.55, -1.6], 62, 20, '#2f8249', '#133d21');
+            // Dec 19 redraw: a rose seen from the FRONT (three-quarter view),
+            // the way people picture a rose on a stem. It's built like paper
+            // cut-outs, back to front: dark back petals, the tight bud spiral,
+            // two petals hugging the bud, then the front petals, each with its
+            // top edge rolled back (the lighter rim).
+            const OUTL = '#3a0712';
+            // stem stub
+            ctx.save(); ctx.shadowBlur = 0; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(0, 34); ctx.quadraticCurveTo(7, 56, 3, 78);
+            ctx.lineWidth = 8; ctx.strokeStyle = '#12291a'; ctx.stroke();
+            ctx.lineWidth = 4.6; ctx.strokeStyle = '#3d8a46'; ctx.stroke();
+            ctx.restore();
+            // two leaves on the stem, below the head
+            ctx.save(); ctx.translate(3, 52); this.drawLeaves(ctx, [2.75, 0.4], 44, 15, '#2f8249', '#133d21'); ctx.restore();
             ctx.shadowBlur = 0;
-            // Concentric spiraling velvet rose petals
-            const rings = [
-              { count: 6, r: 42, rx: 32, ry: 25, c1: '#7a091e', c2: '#cf193a', off: 0 },
-              { count: 5, r: 30, rx: 27, ry: 21, c1: '#990c26', c2: '#e62246', off: 0.45 },
-              { count: 5, r: 19, rx: 20, ry: 16, c1: '#b81231', c2: '#ff4265', off: 1.0 },
-              { count: 4, r: 10, rx: 14, ry: 11, c1: '#d91c40', c2: '#ff708c', off: 1.5 }
-            ];
-            for (const ring of rings) {
-              for (let i = 0; i < ring.count; i++) {
-                ctx.save();
-                ctx.rotate((i * Math.PI * 2) / ring.count + ring.off);
-                ctx.translate(ring.r * 0.48, 0);
-                const g = ctx.createRadialGradient(-4, -4, 2, 0, 0, ring.rx);
-                g.addColorStop(0, ring.c2);
-                g.addColorStop(1, ring.c1);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, ring.ry, ring.rx, 0, 0, Math.PI * 2);
-                ctx.fillStyle = g;
-                ctx.fill();
-                ctx.lineWidth = 2.4;
-                ctx.strokeStyle = '#380510';
-                ctx.stroke();
-                ctx.restore();
-              }
-            }
-            // Inner tight rose spiral swirl
-            ctx.beginPath();
-            for (let t = 0; t < 16; t += 0.25) {
-              const rad = t * 0.72;
-              const x = Math.cos(t) * rad;
-              const y = Math.sin(t) * rad;
-              if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            }
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#5c0618';
-            ctx.stroke();
-            this.drawDewdrop(ctx, -18, -22, 4.5);
+            // green sepals curling out under the head
+            [-1.05, -0.35, 0.35, 1.05].forEach((a) => {
+              ctx.save(); ctx.translate(0, 30); ctx.rotate(Math.PI / 2 + a);
+              this.drawPetal(ctx, 30, 6.5, '#1d5a2c', '#4fa25a', '#12291a', null);
+              ctx.restore();
+            });
+            // petal(x, y, w, h, tilt, light, dark): base at the bottom, a wide
+            // wavy top edge, and a lighter rolled rim along that edge
+            const petal = (x, y, w, h, tilt, light, dark) => {
+              ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+              ctx.beginPath();
+              ctx.moveTo(-w * 0.18, h * 0.5);
+              ctx.bezierCurveTo(-w * 0.62, h * 0.3, -w * 0.6, -h * 0.3, -w * 0.4, -h * 0.48);
+              ctx.bezierCurveTo(-w * 0.2, -h * 0.6, -w * 0.05, -h * 0.42, 0, -h * 0.47);
+              ctx.bezierCurveTo(w * 0.08, -h * 0.58, w * 0.3, -h * 0.6, w * 0.42, -h * 0.46);
+              ctx.bezierCurveTo(w * 0.6, -h * 0.28, w * 0.6, h * 0.3, w * 0.18, h * 0.5);
+              ctx.closePath();
+              const g = ctx.createLinearGradient(0, -h * 0.5, 0, h * 0.5);
+              g.addColorStop(0, light); g.addColorStop(1, dark);
+              ctx.fillStyle = g; ctx.fill();
+              ctx.lineWidth = 2.3; ctx.strokeStyle = OUTL; ctx.stroke();
+              // rolled-back rim
+              ctx.beginPath();
+              ctx.moveTo(-w * 0.36, -h * 0.4);
+              ctx.bezierCurveTo(-w * 0.18, -h * 0.5, -w * 0.05, -h * 0.34, 0, -h * 0.39);
+              ctx.bezierCurveTo(w * 0.1, -h * 0.48, w * 0.28, -h * 0.5, w * 0.37, -h * 0.38);
+              ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(255,175,190,.7)'; ctx.lineCap = 'round'; ctx.stroke();
+              ctx.restore();
+            };
+            // 1. back petals
+            petal(-26, -30, 44, 46, -0.45, '#b0152f', '#5c0515');
+            petal(26, -30, 44, 46, 0.45, '#b0152f', '#5c0515');
+            petal(0, -40, 46, 40, 0, '#c01a36', '#6a0718');
+            // 2. the bud: a cone of curled petals with a spiral on top
+            petal(0, -24, 38, 40, 0, '#e8304f', '#8a0c24');
+            const spiral = () => { ctx.beginPath(); ctx.moveTo(-13, -38); ctx.bezierCurveTo(-12, -52, 14, -52, 14, -38);
+              ctx.bezierCurveTo(13, -28, -5, -28, -4, -38); ctx.bezierCurveTo(-3, -45, 7, -45, 6, -38); };
+            spiral(); ctx.lineWidth = 4.2; ctx.strokeStyle = OUTL; ctx.lineCap = 'round'; ctx.stroke();
+            spiral(); ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,150,170,.85)'; ctx.stroke();
+            // 3. side petals hugging the bud
+            petal(-24, -6, 40, 50, -0.32, '#ff3d5e', '#940d28');
+            petal(24, -6, 40, 50, 0.32, '#f72e51', '#8a0c24');
+            // 4. front petals, brightest because they catch the light; the
+            //    middle one overlaps the seam so it reads as one rose
+            petal(-18, 12, 38, 38, -0.2, '#ff5573', '#a3112d');
+            petal(18, 12, 38, 38, 0.2, '#ff4a69', '#9d102b');
+            petal(0, 18, 40, 36, 0, '#ff6680', '#a8142f');
+            // velvet sheen
+            ctx.save(); ctx.globalCompositeOperation = 'source-atop';
+            const sheen = ctx.createRadialGradient(-14, 8, 2, -14, 8, 18);
+            sheen.addColorStop(0, 'rgba(255,225,232,.3)'); sheen.addColorStop(1, 'rgba(255,225,232,0)');
+            ctx.fillStyle = sheen; ctx.beginPath(); ctx.arc(-14, 8, 18, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            this.drawDewdrop(ctx, 22, 16, 4.4);
             break;
           }
 
@@ -1419,24 +1470,72 @@
           }
 
           case 'marigold': {
-            this.drawLeaves(ctx, [0.7, 2.4, -2.2], 58, 16);
+            // Dec 19 redraw: an African marigold (Tagetes erecta) is a big
+            // ruffled pom-pom. Its florets pile up into a dome, so it's drawn
+            // as rings of fan-shaped petals with wavy (ruffled) ends: big and
+            // deep orange outside, smaller and golden towards the top.
+            // Marigold leaves are feathery (pinnate): a centre rib with little
+            // toothed leaflets in pairs, like a fern. Four fronds peek out.
+            [0.78, 2.36, -2.3, -0.82].forEach((a) => {
+              ctx.save(); ctx.rotate(a);
+              for (let k = 0; k < 5; k++) {
+                const x = 46 + k * 8, l = 13 - k * 1.5;
+                [-1, 1].forEach((side) => {
+                  ctx.save(); ctx.translate(x, 0); ctx.rotate(side * 0.75);
+                  this.drawPetal(ctx, l, l * 0.34, '#2a7a3c', '#5fb36a', '#12291a', null);
+                  ctx.restore();
+                });
+              }
+              ctx.beginPath(); ctx.moveTo(40, 0); ctx.lineTo(84, 0);
+              ctx.lineWidth = 3; ctx.strokeStyle = '#12291a'; ctx.stroke();
+              ctx.lineWidth = 1.4; ctx.strokeStyle = '#5fb36a'; ctx.stroke();
+              ctx.restore();
+            });
             ctx.shadowBlur = 0;
-            // Dense ruffled deep-orange pom-pom layers
-            const layers = [
-              { n: 16, r: 54, w: 16, c1: '#b53700', c2: '#ff7b00', off: 0 },
-              { n: 14, r: 42, w: 14, c1: '#d94800', c2: '#ff9514', off: 0.22 },
-              { n: 11, r: 30, w: 12, c1: '#f06400', c2: '#ffb82e', off: 0.45 },
-              { n: 8,  r: 18, w: 10, c1: '#ff7f00', c2: '#ffd24d', off: 0.1 }
+            // one frilly petal: a fan whose wide end has three ruffle bumps
+            const floret = (len, wid, c1, c2, edge) => {
+              const g = ctx.createLinearGradient(0, 0, len, 0);
+              g.addColorStop(0, c1); g.addColorStop(0.8, c2); g.addColorStop(1, edge);
+              ctx.beginPath(); ctx.moveTo(0, 0);
+              ctx.quadraticCurveTo(len * 0.55, -wid * 1.1, len * 0.84, -wid);
+              for (let b = 0; b < 3; b++) {
+                const y0 = -wid + (2 * wid * b) / 3, y1 = -wid + (2 * wid * (b + 1)) / 3;
+                ctx.quadraticCurveTo(len * 1.06, (y0 + y1) / 2, len * 0.84, y1);
+              }
+              ctx.quadraticCurveTo(len * 0.55, wid * 1.1, 0, 0);
+              ctx.fillStyle = g; ctx.fill();
+              ctx.lineWidth = 2; ctx.strokeStyle = '#5a1f02'; ctx.stroke();
+              // two ruffle creases
+              ctx.beginPath();
+              ctx.moveTo(len * 0.62, -wid * 0.3); ctx.lineTo(len * 0.86, -wid * 0.34);
+              ctx.moveTo(len * 0.62, wid * 0.3); ctx.lineTo(len * 0.86, wid * 0.34);
+              ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(130,40,0,.5)'; ctx.stroke();
+            };
+            const rings = [
+              { n: 12, len: 60, wid: 19, c1: '#c24300', c2: '#ff7f14', edge: '#e2490a', off: 0 },
+              { n: 11, len: 47, wid: 17, c1: '#da5900', c2: '#ff9a22', edge: '#f06a12', off: 0.29 },
+              { n: 9,  len: 34, wid: 15, c1: '#ec7300', c2: '#ffb532', edge: '#ff8a1a', off: 0.08 },
+              { n: 7,  len: 22, wid: 12, c1: '#f98d00', c2: '#ffcd46', edge: '#ffa524', off: 0.45 },
+              { n: 5,  len: 11, wid: 8,  c1: '#ffa50a', c2: '#ffe07a', edge: '#ffc23c', off: 0.2 }
             ];
-            for (const L of layers) {
-              for (let i = 0; i < L.n; i++) {
+            rings.forEach((R, k) => {
+              for (let i = 0; i < R.n; i++) {
                 ctx.save();
-                ctx.rotate((i * Math.PI * 2) / L.n + L.off);
-                this.drawPetal(ctx, L.r, L.w, L.c1, L.c2, '#4a1803', null, true);
+                // a little wobble so it looks grown, not stamped out
+                const j = Math.sin(i * 12.9898 + k * 78.233) * 0.07;
+                ctx.rotate((i * Math.PI * 2) / R.n + R.off + j);
+                floret(R.len * (1 + j), R.wid, R.c1, R.c2, R.edge);
                 ctx.restore();
               }
-            }
-            this.drawDewdrop(ctx, -18, 20, 4);
+            });
+            // dome shading: sunlit top-left, deeper orange bottom-right
+            const dome = ctx.createRadialGradient(-16, -18, 4, 0, 0, 62);
+            dome.addColorStop(0, 'rgba(255,245,180,.4)'); dome.addColorStop(0.5, 'rgba(255,200,80,0)'); dome.addColorStop(1, 'rgba(110,30,0,.25)');
+            // source-atop paints only on top of what's already drawn, so the
+            // shading never spills outside the flower as a pale halo
+            ctx.save(); ctx.globalCompositeOperation = 'source-atop';
+            ctx.fillStyle = dome; ctx.beginPath(); ctx.arc(0, 0, 60, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            this.drawDewdrop(ctx, -20, -18, 4.4);
             break;
           }
 
@@ -2013,60 +2112,53 @@
           }
 
           case 'king_protea': {
+            // Dec 19 redraw: South Africa's national flower. A huge bowl of
+            // stiff, pointed pink "bracts" (leaf-like petals) holds a fuzzy
+            // silvery dome of hundreds of tiny flowers. Drawn from the front:
+            // bracts fanning up behind, the hairy dome, then a cup of short
+            // bracts in front.
+            const OL = '#4a0f24';
+            this.drawLeaves(ctx, [2.2, 0.95], 56, 15, '#4f8a5b', '#1f4a2c');
             ctx.shadowBlur = 0;
-            // Crown-like spiky blush-pink outer bracts
-            for (let i = 0; i < 12; i++) {
-              ctx.save();
-              const a = -Math.PI + (i * Math.PI) / 11;
-              ctx.rotate(a);
-              const g = ctx.createLinearGradient(0, 0, 66, 0);
-              g.addColorStop(0, '#a82a52');
-              g.addColorStop(0.6, '#f2799b');
-              g.addColorStop(1, '#ffd1de');
-              ctx.beginPath();
-              ctx.moveTo(0, 12);
-              ctx.lineTo(14, -10);
-              ctx.lineTo(66, 0);
-              ctx.lineTo(14, 12);
-              ctx.closePath();
-              ctx.fillStyle = g;
-              ctx.fill();
-              ctx.lineWidth = 2.2;
-              ctx.strokeStyle = '#450d20';
-              ctx.stroke();
-              ctx.restore();
+            // one bract: long pointed leaf shape, rose at the base, pale tip,
+            // with a silvery edge like the real fuzz
+            const bract = (len, wid, c1, c2) => {
+              const g = ctx.createLinearGradient(0, 0, len, 0);
+              g.addColorStop(0, c1); g.addColorStop(0.7, c2); g.addColorStop(1, '#fff0f4');
+              ctx.beginPath(); ctx.moveTo(0, -wid * 0.6);
+              ctx.quadraticCurveTo(len * 0.55, -wid * 1.1, len, 0);
+              ctx.quadraticCurveTo(len * 0.55, wid * 1.1, 0, wid * 0.6);
+              ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+              ctx.lineWidth = 2.2; ctx.strokeStyle = OL; ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(len * 0.2, -wid * 0.55); ctx.quadraticCurveTo(len * 0.6, -wid * 0.75, len * 0.92, -1);
+              ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.stroke();
+            };
+            ctx.save(); ctx.translate(0, 26);
+            // back fan: two layers of tall bracts
+            for (let i = 0; i < 11; i++) { ctx.save(); ctx.rotate(-Math.PI + 0.12 + i * 0.29); bract(76, 12, '#b02856', '#f07c9f'); ctx.restore(); }
+            for (let i = 0; i < 10; i++) { ctx.save(); ctx.rotate(-Math.PI + 0.26 + i * 0.29); bract(62, 11, '#c83565', '#f794b2'); ctx.restore(); }
+            ctx.restore();
+            // the fuzzy dome of tiny flowers
+            ctx.save(); ctx.translate(0, -2);
+            const dome = ctx.createRadialGradient(-8, -12, 3, 0, 0, 34);
+            dome.addColorStop(0, '#fffaf6'); dome.addColorStop(0.7, '#f4dfe3'); dome.addColorStop(1, '#d8b4c0');
+            ctx.beginPath(); ctx.ellipse(0, 0, 32, 28, 0, Math.PI, 0); ctx.lineTo(32, 10); ctx.quadraticCurveTo(0, 22, -32, 10); ctx.closePath();
+            ctx.fillStyle = dome; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = OL; ctx.stroke();
+            // the soft hairs: short strokes pointing up and in, pink-tipped
+            for (let k = 0; k < 46; k++) {
+              const a = Math.PI + (k / 46) * Math.PI, r = 10 + (k * 7 % 18);
+              const x = Math.cos(a) * r * 1.4, y = Math.sin(a) * r * 1.1 + 4;
+              ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x * 0.82, y - 6);
+              ctx.lineWidth = 1.3; ctx.strokeStyle = k % 3 ? 'rgba(200,150,165,.8)' : 'rgba(240,120,155,.9)'; ctx.stroke();
             }
-            // Fuzzy domed cream-and-blush cone center
-            const cg = ctx.createRadialGradient(0, -10, 4, 0, 12, 42);
-            cg.addColorStop(0, '#fffdf5');
-            cg.addColorStop(0.65, '#f5d9d0');
-            cg.addColorStop(1, '#d17b8e');
-            ctx.beginPath();
-            ctx.moveTo(-32, 34);
-            ctx.bezierCurveTo(-36, -26, 36, -26, 32, 34);
-            ctx.quadraticCurveTo(0, 48, -32, 34);
-            ctx.fillStyle = cg;
-            ctx.fill();
-            ctx.lineWidth = 2.6;
-            ctx.strokeStyle = '#450d20';
-            ctx.stroke();
-            // Front overlapping blush bracts hugging base
-            for (const [bx, rot] of [[-22, -0.45], [0, 0], [22, 0.45]]) {
-              ctx.save();
-              ctx.translate(bx, 34);
-              ctx.rotate(rot);
-              ctx.beginPath();
-              ctx.moveTo(-14, 12);
-              ctx.lineTo(0, -28);
-              ctx.lineTo(14, 12);
-              ctx.closePath();
-              ctx.fillStyle = '#eb6c92';
-              ctx.fill();
-              ctx.lineWidth = 2.2;
-              ctx.strokeStyle = '#450d20';
-              ctx.stroke();
-              ctx.restore();
+            ctx.restore();
+            // front cup: short overlapping bracts round the base of the dome
+            for (let i = 0; i < 7; i++) {
+              const x = -33 + i * 11;
+              ctx.save(); ctx.translate(x, 36 - Math.abs(x) * 0.12); ctx.rotate(-Math.PI / 2 + x * 0.014);
+              bract(34, 9, '#d84675', '#ffb3c8'); ctx.restore();
             }
+            this.drawDewdrop(ctx, -14, -16, 4);
             break;
           }
 
@@ -5263,6 +5355,8 @@
       "@keyframes dcGlint{0%,70%{transform:translateX(0) skewX(-20deg);}100%{transform:translateX(150px) skewX(-20deg);}}",
       // Garden blooms: a soft breathing glow behind each flower and a
       // little four-point sparkle that winks on and off.
+      ".cg-budpulse{transform-box:fill-box;transform-origin:center bottom;animation:cgBudPulse 3.2s ease-in-out infinite;}",
+      "@keyframes cgBudPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.09);}}",
       ".cg-bloomglow{transform-box:fill-box;transform-origin:center;animation:cgBloomGlow 2.8s ease-in-out infinite;filter:blur(1.5px);}",
       "@keyframes cgBloomGlow{0%,100%{transform:scale(.85);opacity:.25;}50%{transform:scale(1.15);opacity:.55;}}",
       ".cg-twinkle{transform-box:fill-box;transform-origin:center;animation:cgTwinkleStar 2.4s ease-in-out infinite;}",
@@ -5310,7 +5404,7 @@
       // ---- Phone: the garden opens as a sheet from the bottom of the screen ----
       "@media (max-width:640px){#flora-rpg-overlay{align-items:flex-end;padding:0;}#flora-rpg-panel{max-width:none;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:none;padding-bottom:env(safe-area-inset-bottom,0px);animation:cgSheet .28s ease-out;}.frpg-head{padding-top:16px;position:relative;}.frpg-head::before{content:'';position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#d9c49a;}}",
       "@keyframes cgSheet{from{transform:translateY(40px);opacity:.4;}to{transform:none;opacity:1;}}",
-      "@media (prefers-reduced-motion:reduce){.cg-sway,.cg-bed.bloom,.cg-bee,.cg-visitor,.cg-firefly,.cg-cloudshade,.cg-fly,.cg-wings,.cg-ripple,.cg-fairy,.cg-lamp,.cg-detail-art .cg-head,#flora-rpg-panel{animation:none !important;}.cg-fly,.cg-cloudshade,.cg-bee{display:none;}}",
+      "@media (prefers-reduced-motion:reduce){.cg-sway,.cg-bed.bloom,.cg-bee,.cg-visitor,.cg-firefly,.cg-cloudshade,.cg-fly,.cg-wings,.cg-ripple,.cg-fairy,.cg-budpulse,.cg-lamp,.cg-detail-art .cg-head,#flora-rpg-panel{animation:none !important;}.cg-fly,.cg-cloudshade,.cg-bee{display:none;}}",
       // Visual pass 2: garden paths instead of tabs
       "#flora-rpg-panel .frpg-tabs{display:none !important;}",
       ".cg-paths{margin-top:12px;padding:10px 10px 12px;border-radius:16px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 0 2px,transparent 3px) 0 0/14px 13px,radial-gradient(circle at 70% 60%,rgba(120,95,60,.18) 0 2px,transparent 3px) 0 0/17px 15px,linear-gradient(#e9dcc0,#dccba6);border:2px solid #cdb68a;box-shadow:inset 0 2px 6px rgba(90,70,40,.18);}",
@@ -5536,9 +5630,16 @@
           '<path d="M32 56 C33 46 31 36 32 ' + top + '" stroke="#9bb8a4" stroke-width="1.4" fill="none"/>';
       }
       if (stage === 2) {
-        // Bud: a closed flower wrapped in green sepals.
-        s += '<ellipse cx="32" cy="' + (top - 3) + '" rx="4.6" ry="6.4" fill="' + look.petal + '"/>' +
-          '<path d="M27.4 ' + (top - 1) + ' q4.6 -9 9.2 0 q-4.6 4 -9.2 0z" fill="' + leafDark + '"/>';
+        // Bud (Dec 19 redraw): a teardrop of the flower's colour peeking out
+        // of a cup of three pointed green sepals, with a little shine.
+        const t = top;
+        s += '<g class="cg-budpulse">' +
+          '<path d="M32 ' + (t - 13) + ' C26 ' + (t - 7) + ' 26.5 ' + (t + 1) + ' 32 ' + (t + 2) + ' C37.5 ' + (t + 1) + ' 38 ' + (t - 7) + ' 32 ' + (t - 13) + 'z" fill="' + look.petal + '" stroke="' + (look.mid || look.petal) + '" stroke-width="1"/>' +
+          '<path d="M32 ' + (t - 12) + ' C30 ' + (t - 6) + ' 30.5 ' + (t - 1) + ' 32 ' + (t + 1) + '" stroke="' + (look.mid || '#000') + '" stroke-width=".7" fill="none" opacity=".7"/>' +
+          '<ellipse cx="29.6" cy="' + (t - 6) + '" rx="1.2" ry="2.6" fill="#fff" opacity=".55"/></g>' +
+          '<path d="M32 ' + (t + 4) + ' Q24 ' + (t + 2) + ' 25.5 ' + (t - 6) + ' Q29 ' + (t - 1) + ' 32 ' + (t + 1) + 'z" fill="' + leaf + '" stroke="#3f6a2c" stroke-width=".5"/>' +
+          '<path d="M32 ' + (t + 4) + ' Q40 ' + (t + 2) + ' 38.5 ' + (t - 6) + ' Q35 ' + (t - 1) + ' 32 ' + (t + 1) + 'z" fill="' + leafDark + '" stroke="#3f6a2c" stroke-width=".5"/>' +
+          '<path d="M32 ' + (t + 4) + ' Q30 ' + (t - 1) + ' 32 ' + (t - 4) + ' Q34 ' + (t - 1) + ' 32 ' + (t + 4) + 'z" fill="#6ea648" stroke="#3f6a2c" stroke-width=".4"/>';
       } else {
         // Bloom: the species' own flower head. Dec 19: the hand-inked board
         // art when there is one, otherwise the simple drawing (bloomSvg).
@@ -5678,15 +5779,24 @@
           '<ellipse rx="1.8" ry="1.2" fill="#e1b878" stroke="#7a5432" stroke-width=".4" transform="rotate(-25)"/>';
       } else if (stage === 1) {
         // Sprout: two round seed leaves (cotyledons) opening.
-        s += '<circle r="4" fill="#000" opacity=".15"/>' +
-          '<ellipse cx="-3" cy="0" rx="3.4" ry="2" fill="#86bd59"/><ellipse cx="3" cy="0" rx="3.4" ry="2" fill="#6ea648"/>' +
-          '<circle r=".9" fill="#4f7a32"/>';
+        // Dec 19: outlined, with a shine and the first tiny true leaf.
+        s += '<circle r="4.6" fill="#000" opacity=".15" cx="1" cy="1"/>' +
+          '<ellipse cx="-3.4" cy="0" rx="3.6" ry="2.2" fill="#8fc75f" stroke="#3f6a2c" stroke-width=".4"/><ellipse cx="3.4" cy="0" rx="3.6" ry="2.2" fill="#6ea648" stroke="#3f6a2c" stroke-width=".4"/>' +
+          '<ellipse cx="-4" cy="-.6" rx="1.6" ry=".6" fill="#fff" opacity=".45"/>' +
+          '<path d="M0 0 Q-1.2 -3 0 -4.6 Q1.2 -3 0 0z" fill="#a6d672" stroke="#3f6a2c" stroke-width=".35"/>';
       } else {
         s += '<circle r="12" fill="#000" opacity=".14" cx="1.5" cy="2"/>'; // shadow under the plant
         if (!art) s += topLeaves(look, stage);
         if (stage === 2) {
-          // Bud: green sepals wrapped round the coming petals.
-          s += '<circle r="3.6" fill="#5f9640"/><circle r="2" fill="' + look.petal + '" cx=".6" cy="-.6"/>';
+          // Bud (Dec 19 redraw): a fat bud in the flower's own colour, held
+          // in a star of five pointed green sepals, with a shine on top. It
+          // gently swells (cg-budpulse) like it's about to pop open.
+          let sep = '';
+          for (let q = 0; q < 5; q++) sep += '<path d="M0 0 L-2 -5.4 L0 -8.4 L2 -5.4Z" fill="' + (q % 2 ? '#5f9640' : '#4f8a38') + '" stroke="#2f5a22" stroke-width=".4" transform="rotate(' + (q * 72 + 36) + ')"/>';
+          s += sep + '<g class="cg-budpulse" style="animation-delay:-' + (k * 0.6).toFixed(1) + 's">' +
+            '<circle r="4.4" fill="' + look.petal + '" stroke="' + (look.mid || look.petal) + '" stroke-width=".8"/>' +
+            '<path d="M-3 -.4 Q0 -4.6 3 -.4 M-2.6 1.6 Q0 -1.4 2.6 1.6" stroke="' + (look.mid || '#000') + '" stroke-width=".55" fill="none" opacity=".8"/>' +
+            '<ellipse cx="-1.4" cy="-2" rx="1.4" ry=".8" fill="#fff" opacity=".7"/></g>';
         } else if (art) {
           // Dec 19: full bloom uses the same hand-inked flower as the match
           // board, with a soft pulsing glow and a sparkle behind it.
