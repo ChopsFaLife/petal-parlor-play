@@ -5040,7 +5040,9 @@
       visitorsGreeted: 0,
       visitor: null,
       dailyKey: "",
-      notesClaimed: []
+      notesClaimed: [],
+      basket: {},           // Dec 19: harvested blooms waiting to go in a bouquet
+      bouquets: []          // Dec 19: the bouquet album, newest first
     };
   }
 
@@ -5050,6 +5052,8 @@
     DECOR.forEach(function (d) { s.decor[d.id] = true; });
     const ids = ["sunflower", "rose", "lavender", "daisy", "red_poppy", "bluebell", "chamomile", "hibiscus", "thistle", "marigold", "jasmine", "ghost_orchid"];
     s.plots = ids.map(function (id, i) { return { flowerId: id, growth: i % 5 === 4 ? 40 : 999 }; });
+    s.basket = { sunflower: 3, rose: 3, lavender: 2, daisy: 4, hibiscus: 2, bluebell: 2, jasmine: 2 };
+    s.bouquets = [{ stems: ["rose", "daisy", "lavender", "rose", "daisy"], ribbon: "lilac", wrap: "blush", at: 0 }];
     return s;
   }
 
@@ -5262,7 +5266,10 @@
     state.dewdrops += dew;
     state.masteryXp[p.flowerId] = (state.masteryXp[p.flowerId] || 0) + 20;
     state.totalBlooms++;
-    let msg = "💐 Harvested " + (f ? f.name : "a bloom") + "! +" + dew + " 💧";
+    // Bouquet maker: the bloom goes into your flower basket.
+    state.basket = state.basket || {};
+    state.basket[p.flowerId] = (state.basket[p.flowerId] || 0) + 1;
+    let msg = "💐 Harvested " + (f ? f.name : "a bloom") + "! +" + dew + " 💧 · into your basket";
     if (state.totalBlooms % 3 === 0) { state.goldenSeeds += 1; msg += " · +1 🌱"; }
     state.plots[plotIdx] = { flowerId: p.flowerId, growth: 0 }; // replants itself, cozy style
     addGardenXp(20);
@@ -5507,6 +5514,29 @@
       "@keyframes dcGlint{0%,70%{transform:translateX(0) skewX(-20deg);}100%{transform:translateX(150px) skewX(-20deg);}}",
       // Garden blooms: a soft breathing glow behind each flower and a
       // little four-point sparkle that winks on and off.
+      // Bouquet maker (Dec 19)
+      ".bq-intro{font-size:12px;color:#8a7358;margin-bottom:8px;}",
+      ".bq-stage{display:flex;gap:10px;align-items:center;background:radial-gradient(circle at 35% 40%,#fff8ec,#f3e6cc);border:1px solid #ead9b6;border-radius:18px;padding:8px 10px;}",
+      ".bq-art{overflow:visible;}.bq-big{width:46%;max-width:180px;flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(80,50,20,.2));}",
+      ".bq-stage-names{flex:1;min-width:0;}.bq-count{font-size:11px;font-weight:800;color:#a8741a;margin-top:4px;}",
+      ".bq-name{font-size:12px;line-height:1.35;color:#5a4632;}.bq-name i{color:#8a7358;font-size:11px;}",
+      ".bq-label{font-weight:800;font-size:13px;margin:12px 0 6px;color:#5a4632;}",
+      ".bq-empty{font-size:12px;color:#8a7358;font-style:italic;}",
+      ".bq-basket{display:flex;flex-wrap:wrap;gap:6px;}",
+      ".bq-chip{display:flex;align-items:center;gap:4px;padding:4px 9px 4px 4px;border-radius:999px;border:1px solid #e3d3b2;background:#fffaf0;font-size:12px;font-weight:700;color:#5a4632;cursor:pointer;}",
+      ".bq-chip img{width:26px;height:26px;}.bq-chip em{font-style:normal;color:#a8741a;font-size:11px;}",
+      ".bq-chip:disabled{opacity:.4;cursor:default;}",
+      ".bq-swatches{display:flex;gap:8px;}",
+      ".bq-swatch{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);cursor:pointer;box-shadow:inset 0 -3px 6px rgba(0,0,0,.12);}",
+      ".bq-swatch.on{outline:3px solid #f5b82e;outline-offset:2px;}",
+      ".bq-actions{display:flex;gap:6px;margin-top:12px;}.bq-actions .frpg-btn{flex:1;margin:0;}",
+      ".bq-album{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}",
+      ".bq-card{background:#fffaf0;border:1px solid #ead9b6;border-radius:14px;padding:8px;text-align:center;}",
+      ".bq-card .bq-name{text-align:left;font-size:11px;}.bq-small{width:70%;}",
+      ".bq-card-title{font-weight:800;font-size:12px;color:#a8741a;margin:2px 0 4px;}",
+      ".bq-bob{transform-box:fill-box;transform-origin:center bottom;animation:bqBob 3.6s ease-in-out infinite;}",
+      "@keyframes bqBob{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg) translateY(-1px);}}",
+      "@media (prefers-reduced-motion:reduce){.bq-bob{animation:none;}}",
       ".cg-budpulse{transform-box:fill-box;transform-origin:center bottom;animation:cgBudPulse 3.2s ease-in-out infinite;}",
       "@keyframes cgBudPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.09);}}",
       ".cg-bloomglow{transform-box:fill-box;transform-origin:center;animation:cgBloomGlow 2.8s ease-in-out infinite;filter:blur(1.5px);}",
@@ -6537,7 +6567,7 @@
   // An emoji for each place. Anything new that another module adds later
   // still gets a signpost, with the plain wooden sign 🪧.
   const PLACE_ICONS = {
-    garden: "🌷", shop: "🧺", store: "🎁", almanac: "📖", notes: "📬",
+    garden: "🌷", shop: "🧺", bouquets: "💐", store: "🎁", almanac: "📖", notes: "📬",
     dossiers: "📜", pass: "🎟️", biomes: "🌍", quiz: "❓", events: "🎪"
   };
 
@@ -6610,6 +6640,170 @@
       '<circle cx="41" cy="12" r="3.2" fill="#fff2a8"/></g>' +
       '<g fill="#fff8d6" opacity=".35"><circle cx="7" cy="15" r="6"/><circle cx="15" cy="18.5" r="6"/><circle cx="24" cy="12.5" r="6"/><circle cx="33" cy="9" r="6"/><circle cx="41" cy="12" r="6"/></g>'
   };
+
+  // ===== Bouquet maker (Dec 19) =============================================
+  // Every bloom you harvest goes into your flower basket (state.basket, one
+  // count per kind of flower). In the Bouquets place you pick 3 to 7 stems
+  // from the basket, choose a ribbon and a wrapping paper, and tie them into a
+  // bouquet. Tied bouquets are kept in an album (state.bouquets, newest
+  // first), and every card lists the real names of the flowers in it, so the
+  // pretty part and the learning part go together.
+  const BQ_MIN = 3, BQ_MAX = 7, BQ_ALBUM_MAX = 24;
+  const RIBBONS = { pink: "#f472b6", gold: "#f5b82e", lilac: "#a78bfa", sky: "#60a5fa", ruby: "#e11d48" };
+  const WRAPS = {                     // [paper colour, its shadow/fold colour]
+    cream: ["#fbf3e2", "#e3cfa8"], blush: ["#ffd9e4", "#eea5bb"], mint: ["#d8f3e3", "#9fd2b5"],
+    kraft: ["#d9b88f", "#ad8553"], lavender: ["#e9ddff", "#bba4ee"]
+  };
+  // The bouquet you're making right now. Not saved: it's like flowers laid
+  // out on the table, and they go back in the basket if you close the game.
+  let bqDraft = { stems: [], ribbon: "pink", wrap: "cream" };
+  let bqUid = 0;
+
+  // Where each stem's flower sits in the bouquet (x, y in a 120 x 150 box),
+  // in the order they're added: centre first, then fanning out.
+  const BQ_SLOTS = [[60, 46], [41, 54], [79, 54], [51, 31], [69, 31], [28, 68], [92, 68]];
+
+  // Draws a bouquet as SVG. stems = list of flower ids.
+  function bouquetSvg(stems, ribbon, wrap, cls) {
+    const u = "bq" + (++bqUid);
+    const paper = WRAPS[wrap] || WRAPS.cream, rib = RIBBONS[ribbon] || RIBBONS.pink;
+    let s = '<svg class="' + (cls || "bq-art") + '" viewBox="0 0 120 150" aria-hidden="true">' +
+      '<defs><linearGradient id="' + u + 'w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + paper[1] + '"/>' +
+      '<stop offset=".45" stop-color="' + paper[0] + '"/><stop offset="1" stop-color="' + paper[1] + '"/></linearGradient></defs>';
+    // 1. the back of the paper cone, opening up behind the flowers
+    s += '<path d="M30 74 L14 34 Q60 14 106 34 L90 74Z" fill="' + paper[0] + '" stroke="' + paper[1] + '" stroke-width="1.4"/>';
+    // 2. stems, all gathered to one point inside the cone
+    stems.forEach(function (id, k) {
+      const p = BQ_SLOTS[k];
+      s += '<path d="M' + p[0] + ' ' + p[1] + ' Q' + ((p[0] + 60) / 2) + ' ' + (p[1] + 40) + ' 60 120" stroke="#4f8a38" stroke-width="2.2" fill="none"/>';
+    });
+    // 3. a little greenery tucked in round the edge
+    s += '<g fill="#5f9640" stroke="#3f6a2c" stroke-width=".6">' +
+      '<ellipse cx="33" cy="76" rx="11" ry="4.5" transform="rotate(-35 33 76)"/><ellipse cx="87" cy="76" rx="11" ry="4.5" transform="rotate(35 87 76)"/>' +
+      '<ellipse cx="60" cy="72" rx="4" ry="10" fill="#79b04f"/></g>';
+    // 4. the flowers, each bobbing very gently at its own pace
+    stems.forEach(function (id, k) {
+      const p = BQ_SLOTS[k], art = window.PPFlowerArt ? window.PPFlowerArt.url(id) : null;
+      s += '<g class="bq-bob" style="animation-delay:-' + (k * 0.55).toFixed(2) + 's">';
+      s += art ? '<image href="' + art + '" x="' + (p[0] - 17) + '" y="' + (p[1] - 17) + '" width="34" height="34"/>'
+        : '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(1.4)">' + bloomSvg(FLOWER_LOOKS[id] || { shape: "default" }, 0, 0) + '</g>';
+      s += '</g>';
+    });
+    // 5. the front of the paper cone, with two fold lines
+    s += '<path d="M24 68 Q60 86 96 68 L64 142 L56 142Z" fill="url(#' + u + 'w)" stroke="' + paper[1] + '" stroke-width="1.4"/>' +
+      '<path d="M44 78 L58 140 M76 78 L62 140" stroke="' + paper[1] + '" stroke-width=".9" opacity=".7"/>';
+    // 6. the ribbon: two loops, two tails and a knot
+    s += '<g stroke="rgba(0,0,0,.22)" stroke-width=".8">' +
+      '<path d="M60 112 C46 100 40 114 50 118Z" fill="' + rib + '"/><path d="M60 112 C74 100 80 114 70 118Z" fill="' + rib + '"/>' +
+      '<path d="M58 114 L50 134 L55 131 L57 136Z" fill="' + rib + '"/><path d="M62 114 L70 134 L65 131 L63 136Z" fill="' + rib + '"/>' +
+      '<circle cx="60" cy="113" r="3.6" fill="' + rib + '"/></g>' +
+      '<path d="M50 107 Q53 105 56 108" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>';
+    // 7. three small twinkles (the same twinkle as the garden blooms)
+    if (stems.length) {
+      [[20, 26, 0], [100, 24, 0.9], [104, 60, 1.7]].forEach(function (t) {
+        s += '<path class="cg-twinkle" d="M' + t[0] + ' ' + (t[1] - 4) + ' l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2z" fill="#fff6c8" style="animation-delay:-' + t[2] + 's"/>';
+      });
+    }
+    return s + '</svg>';
+  }
+
+  // How many of a flower are still in the basket, after the stems already
+  // laid out in the bouquet you're making.
+  function basketLeft(id) {
+    const used = bqDraft.stems.filter(function (x) { return x === id; }).length;
+    return ((state.basket || {})[id] || 0) - used;
+  }
+
+  // "Sunflower ×2 (Helianthus annuus) · Red Rose (Rosa rubiginosa)" as small lines.
+  function bouquetNamesHtml(stems) {
+    const counts = {}, order = [];
+    stems.forEach(function (id) { if (!counts[id]) order.push(id); counts[id] = (counts[id] || 0) + 1; });
+    return order.map(function (id) {
+      const f = getFlower(id);
+      return '<div class="bq-name"><b>' + (f ? f.name : id) + (counts[id] > 1 ? ' ×' + counts[id] : '') + '</b> <i>' + (f ? f.latin : '') + '</i></div>';
+    }).join("");
+  }
+
+  function bouquetTabHtml() {
+    const basket = state.basket || {};
+    const kinds = FLOWERS.filter(function (f) { return (basket[f.id] || 0) > 0; });
+    const n = bqDraft.stems.length;
+    let html = '<div class="bq-intro">Every bloom you harvest goes into your flower basket. Pick ' + BQ_MIN + ' to ' + BQ_MAX +
+      ' stems, a ribbon and a paper, then tie your bouquet.</div>';
+    // the bouquet on the table
+    html += '<div class="bq-stage">' + bouquetSvg(bqDraft.stems, bqDraft.ribbon, bqDraft.wrap, "bq-art bq-big") +
+      '<div class="bq-stage-names">' + (n ? bouquetNamesHtml(bqDraft.stems) : '<div class="bq-empty">Tap flowers in your basket to add them.</div>') +
+      '<div class="bq-count">' + n + ' / ' + BQ_MAX + ' stems</div></div></div>';
+    // the basket
+    html += '<div class="bq-label">🧺 Flower basket</div>';
+    if (!kinds.length) {
+      html += '<div class="bq-empty">Your basket is empty. Harvest blooms in your garden to fill it!</div>';
+    } else {
+      html += '<div class="bq-basket">';
+      kinds.forEach(function (f) {
+        const left = basketLeft(f.id), art = window.PPFlowerArt ? window.PPFlowerArt.url(f.id) : null;
+        html += '<button class="bq-chip" data-stem-add="' + f.id + '" ' + (left <= 0 || n >= BQ_MAX ? 'disabled' : '') + '>' +
+          (art ? '<img src="' + art + '" alt="">' : '') + '<span>' + f.name + '</span><em>×' + left + '</em></button>';
+      });
+      html += '</div>';
+    }
+    // ribbon and paper choices
+    html += '<div class="bq-label">🎀 Ribbon</div><div class="bq-swatches">' + Object.keys(RIBBONS).map(function (k) {
+      return '<button class="bq-swatch' + (bqDraft.ribbon === k ? ' on' : '') + '" data-ribbon="' + k + '" style="background:' + RIBBONS[k] + '" aria-label="' + k + ' ribbon"></button>';
+    }).join("") + '</div>';
+    html += '<div class="bq-label">📜 Paper</div><div class="bq-swatches">' + Object.keys(WRAPS).map(function (k) {
+      return '<button class="bq-swatch' + (bqDraft.wrap === k ? ' on' : '') + '" data-wrap="' + k + '" style="background:' + WRAPS[k][0] + ';border-color:' + WRAPS[k][1] + '" aria-label="' + k + ' paper"></button>';
+    }).join("") + '</div>';
+    html += '<div class="bq-actions">' +
+      '<button class="frpg-btn" id="bq-undo" ' + (n ? '' : 'disabled') + '>↩ Undo</button>' +
+      '<button class="frpg-btn" id="bq-clear" ' + (n ? '' : 'disabled') + '>Start over</button>' +
+      '<button class="frpg-btn primary" id="bq-tie" ' + (n >= BQ_MIN ? '' : 'disabled') + '>🎀 Tie the bouquet</button></div>';
+    // the album
+    const album = state.bouquets || [];
+    html += '<div class="bq-label">📔 Bouquet album (' + album.length + ')</div>';
+    if (!album.length) html += '<div class="bq-empty">Bouquets you tie are kept here.</div>';
+    else {
+      html += '<div class="bq-album">';
+      album.forEach(function (b, k) {
+        html += '<div class="bq-card">' + bouquetSvg(b.stems, b.ribbon, b.wrap, "bq-art bq-small") +
+          '<div class="bq-card-title">Bouquet ' + (album.length - k) + '</div>' + bouquetNamesHtml(b.stems) + '</div>';
+      });
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function tieBouquet() {
+    const stems = bqDraft.stems.slice();
+    if (stems.length < BQ_MIN) return;
+    // take the stems out of the basket
+    stems.forEach(function (id) { state.basket[id] = Math.max(0, (state.basket[id] || 0) - 1); });
+    const kinds = Object.keys(stems.reduce(function (o, id) { o[id] = 1; return o; }, {})).length;
+    // a mixed bouquet is worth more: 8 dewdrops a stem, plus 10 for each different flower
+    const dew = stems.length * 8 + kinds * 10;
+    state.dewdrops += dew;
+    state.bouquets = [{ stems: stems, ribbon: bqDraft.ribbon, wrap: bqDraft.wrap, at: Date.now() }].concat(state.bouquets || []).slice(0, BQ_ALBUM_MAX);
+    bqDraft.stems = [];
+    addGardenXp(15);
+    showToast("🎀 Bouquet tied and saved to your album! +" + dew + " 💧");
+    saveState();
+    renderModalContent();
+    renderHud();
+  }
+
+  function wireBouquetTab(body) {
+    body.querySelectorAll("[data-stem-add]").forEach(function (b) {
+      b.onclick = function () {
+        if (bqDraft.stems.length >= BQ_MAX || basketLeft(b.dataset.stemAdd) <= 0) return;
+        bqDraft.stems.push(b.dataset.stemAdd); renderModalContent();
+      };
+    });
+    body.querySelectorAll("[data-ribbon]").forEach(function (b) { b.onclick = function () { bqDraft.ribbon = b.dataset.ribbon; renderModalContent(); }; });
+    body.querySelectorAll("[data-wrap]").forEach(function (b) { b.onclick = function () { bqDraft.wrap = b.dataset.wrap; renderModalContent(); }; });
+    const un = document.getElementById("bq-undo"); if (un) un.onclick = function () { bqDraft.stems.pop(); renderModalContent(); };
+    const cl = document.getElementById("bq-clear"); if (cl) cl.onclick = function () { bqDraft.stems = []; renderModalContent(); };
+    const tie = document.getElementById("bq-tie"); if (tie) tie.onclick = tieBouquet;
+  }
 
   function shopTabHtml() {
     const lv = levelFor(state.gardenXp).level;
@@ -6695,6 +6889,7 @@
     if (activeTab !== "garden") arrangeMode = false;
     if (activeTab === "garden") body.innerHTML = gardenTabHtml();
     else if (activeTab === "shop") body.innerHTML = shopTabHtml();
+    else if (activeTab === "bouquets") body.innerHTML = bouquetTabHtml();
     else if (activeTab === "almanac") body.innerHTML = almanacTabHtml();
     else if (activeTab === "notes") body.innerHTML = notesTabHtml();
     else body.innerHTML = storiesTabHtml();
@@ -6722,6 +6917,7 @@
     const md = document.getElementById("cg-morning"); if (md) md.onclick = claimMorningDew;
     body.querySelectorAll("[data-goto]").forEach(function (b) { b.onclick = function () { goToPlace(b.dataset.goto); }; });
     updatePlaceBar();
+    if (activeTab === "bouquets") wireBouquetTab(body);
     body.querySelectorAll("[data-buy]").forEach(function (b) { b.onclick = function () { buyDecor(b.dataset.buy); }; });
     body.querySelectorAll("[data-claim-note]").forEach(function (b) { b.onclick = function () { claimNote(b.dataset.claimNote); }; });
     body.querySelectorAll("[data-adv-dossier]").forEach(function (b) { b.onclick = function () { advanceDossier(b.dataset.advDossier); }; });
@@ -6761,6 +6957,7 @@
       '  <div class="frpg-tabs">' +
       '    <button class="frpg-tab active" data-tab="garden">Garden</button>' +
       '    <button class="frpg-tab" data-tab="shop">Shop</button>' +
+      '    <button class="frpg-tab" data-tab="bouquets">Bouquets</button>' +
       '    <button class="frpg-tab" data-tab="almanac">Almanac</button>' +
       '    <button class="frpg-tab" data-tab="notes">Notes</button>' +
       '    <button class="frpg-tab" data-tab="dossiers">Stories</button>' +
