@@ -4038,12 +4038,12 @@
         let g;
         if (ctx.createConicGradient) {
           g = ctx.createConicGradient(0, 0, 0);
-          ['#ffd1e8', '#ffe9a8', '#c9f7d4', '#c8e6ff', '#e6d1ff', '#ffd1e8'].forEach((col, k, a) => g.addColorStop(k / (a.length - 1), col));
+          ['#ffa8d8', '#ffe27a', '#9ff0bd', '#9fd6ff', '#d2b0ff', '#ffa8d8'].forEach((col, k, a) => g.addColorStop(k / (a.length - 1), col));
         } else {
           g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
           g.addColorStop(0, '#fff6c8'); g.addColorStop(1, '#ffd1e8');
         }
-        ctx.globalAlpha = 0.55 + 0.15 * Math.sin(now * 0.004);
+        ctx.globalAlpha = 0.72 + 0.14 * Math.sin(now * 0.004);
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(0, 0, R * 0.92, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
